@@ -93,7 +93,8 @@ html.clip .arr,html.clip #hint,html.clip #cap,html.clip #pill{display:none}
 .pg>*{min-width:0;min-height:0}
 .pg[data-n="1"]{grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
 .pg[data-n="2"]{grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto auto auto auto}
-.pg[data-n="3"]{grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto auto auto auto}
+.pg[data-n="3"]{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto auto auto auto}
+.pg[data-n="3"]>.sech.s3{align-self:end}
 .pg[data-n="4"]{grid-template-rows:auto minmax(0,1fr) auto}
 .pg::before{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:
  linear-gradient(to bottom,transparent 49.6%,rgba(26,20,80,.08) 50%,rgba(255,255,255,.4) 50.3%,transparent 50.9%),
@@ -203,7 +204,7 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 .tocr{display:grid;grid-template-columns:34px 26px minmax(0,1fr);align-items:baseline;border-bottom:var(--hl) solid var(--ink);padding:8px 0 7px;font:500 12.5px/1.1 var(--sn);letter-spacing:.15em;text-transform:uppercase}
 .drop{float:left;width:94px;height:108px;margin:2px 12px 2px 0;position:relative}
 .drop>svg{position:absolute;inset:0;width:100%;height:100%}
-.tx .drop{width:52px;height:60px;margin:2px 8px 0 0}
+.tx .drop{width:62px;height:72px;margin:2px 9px 0 0}
 .cb{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;margin:4px 0;font:500 10px/1 var(--sn);text-transform:uppercase;letter-spacing:.14em}
 .cb .bw{display:flex;align-items:center;gap:8px;min-width:0}
 .cb em{font:600 21px/.6 "Caveat",cursive;font-style:normal;letter-spacing:0;text-transform:none;color:var(--ink);filter:url(#pen);flex:none;margin-top:-2px}
@@ -530,7 +531,7 @@ function crossword(){
    Every page is a grid: 12px between bands, 10px between boxes, 16px between columns, one 1.3px hairline, one row that absorbs the slack. */
 const foot=(n,t)=>`<div class="folio"><span>The Mail Call · ${t}</span><span>lob.com</span><span>${String(n).padStart(2,'0')}</span></div>`;
 const trys=(title,items,cls='panel')=>`<div class="${cls}">${title?`<div class="tbh tc">${title} ${arw()}</div>`:''}<div class="tb">${items.map(t=>`<div><div class="ic">${typeof t[0]=='function'?t[0]():icon(t[0])}</div><h4>${t[1]}</h4><div class="tx">${t[2]}</div></div>`).join('')}</div></div>`;
-const sec=(n,head,fs)=>`<div class="sech">${num(n)}<div class="an"${fs?` style="font-size:${fs}px"`:''}>${head}</div></div>`;
+const sec=(n,head,fs)=>`<div class="sech${n===3?' s3':''}">${num(n)}<div class="an"${fs?` style="font-size:${fs}px"`:''}>${head}</div></div>`;
 const stat=(big,lab,cls='rcard')=>`<div class="${cls} st"><div class="stat">${big}</div><div class="hr"></div><div class="tc">${lab}</div></div>`;
 const dtk=(art,big,lab,cw,v)=>`<div class="perf dtk${v?' v':''}"${cw?` style="--cw:${cw}px"`:''}><div class="in"><div class="cell">${art}</div><div class="txt"><div class="stat">${big}</div><div class="tc">${lab}</div></div></div></div>`;
 const tile=(art,big,cap,shape='scal')=>`<div class="fig"><div class="${shape} il">${art}</div><div class="fc">${big?`<b>${big}</b>`:''}${cap}</div></div>`;
@@ -590,7 +591,7 @@ ${foot(2,'Page two')}`,
 <div class="tkt"><span class="tc" style="font-size:15px;letter-spacing:.3em">Digital Fatigue</span></div>
 <div class="sech">${num(2)}<div style="display:flex;align-items:flex-end;gap:16px;white-space:nowrap"><span class="sf" style="font-size:30px;line-height:1.02;padding-bottom:3px">Give people<br>a reason to</span><span class="an" style="font-size:84px;line-height:.86">Keep reading</span></div></div>
 <div style="margin:0 -26px;display:flex;flex-direction:column"><div style="flex:1;position:relative;min-height:176px;max-height:228px"><div style="position:absolute;inset:0">${routeMap()}</div><div class="tc" style="position:absolute;left:26px;top:12px;font-size:9px;color:var(--card);letter-spacing:.22em">One piece of mail · three stops</div></div><div class="band c3" style="padding:0 26px;margin-top:-40px;position:relative">${dtk(art('herald','A sketch of a herald blowing a trumpet'),'27%','say mail stands out<br>from digital ads',52,1)}${dtk(art('lock','A sketch of a heart shaped padlock with keys'),'35%','more likely to<br>remember mail',52,1)}${dtk(art('runner','A sketch of a man running off with a bundle on a stick'),'54%','toss mail that<br>looks like a scam',52,1)}</div></div>
-<div class="tx cols2"><p>${dropCap('T')}oday's consumers are bombarded with hundreds, even thousands, of digital messages a day. As digital fatigue grows, the tactile quality of direct mail becomes even more impactful.</p><p>${hi('45%')} of people are turned off by mail with no clear value, and nearly half are tired of pushy language and manufactured deadlines. Lead with something genuinely useful instead, and the mailbox becomes a welcome break from the noise.</p></div>
+<div class="tx cols2"><p>${dropCap('T')}oday's consumers are bombarded with hundreds, even thousands, of digital messages a day. As digital fatigue grows, the tactile quality of direct mail becomes even more impactful. People sort their mail in seconds, so the pieces that earn a second look feel useful and personal.</p><p>${hi('45%')} of people are turned off by mail with no clear value, and nearly half are tired of pushy language and manufactured deadlines. Lead with something genuinely useful instead, and the mailbox becomes a welcome break from the noise. It is still one of the few places where a brand can earn someone's full, unhurried attention.</p></div>
 ${trys('',[
 [()=>art('coins','A sketch of an 1853 half dollar coin, front and back'),'Prove your value quickly','Make your mail something people actually want.'],
 [()=>art('chair','A sketch of an upholstered armchair'),'Skip the fake urgency','Give a real reason to act instead of just “act now” messaging.'],
