@@ -138,9 +138,9 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 .scal{--p:24px;--h:5.5px;--n:9px;background:var(--card);mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000),radial-gradient(circle var(--h) at 50% 0,#0000 95%,#000) 50% 0/var(--p) 100% round,radial-gradient(circle var(--h) at 50% 100%,#0000 95%,#000) 50% 0/var(--p) 100% round,radial-gradient(circle var(--h) at 0 50%,#0000 95%,#000) 0 50%/100% var(--p) round,radial-gradient(circle var(--h) at 100% 50%,#0000 95%,#000) 0 50%/100% var(--p) round;mask-composite:intersect}
 /* drawings on royal blue tiles are lifted toward periwinkle so they read like the light type on the tickets */
 .pg svg.art[role=img]{filter:none!important}
-/* on royal blue the drawings lose their white fill and the ink lines turn white */
-.pg .scal svg.art[role=img],.pg .tkt.lt svg.art[role=img]{filter:url(#whiteline)!important}
 .tkt.lt::before{display:none}
+/* a drawing cropped by its tile: bigger, anchored low, its bottom running off the edge */
+.il>.bleed{position:absolute;left:0;right:0;top:4px;bottom:-34px}.il>.bleed>svg{width:100%;height:100%}
 .cloud{--s:22px;background:var(--peri);mask:linear-gradient(#000 0 0) 50% 50%/calc(100% - var(--s)) 100% no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/var(--s) var(--s) round;color:#d2e0fd}
 .notch{--n:10px;mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000);mask-composite:intersect}
 .panel{background:transparent;border:var(--hl) solid var(--ink)}
@@ -389,7 +389,7 @@ function coinChar(){let m='';for(let k=0;k<24;k++){const a=k*Math.PI/12;m+=`M${(
 function mailmanChar(){return art('man','An engraving of a mail carrier with a full sack over his shoulder','xMidYMax meet')}
 /* ---- one drawing per idea, none repeated across the paper ---- */
 /* a dog sitting up with a letter in its mouth */
-function dogChar(){return art('dog','A sketch of a dog with a bow, carrying a letter in its mouth')}
+function dogChar(){return art('dog','A sketch of a dog with a bow, carrying a letter in its mouth','xMidYMin meet')}
 /* metal rimmed reading glasses */
 function eyeglasses(){return art('glasses','A sketch of round reading glasses')}
 /* a laptop with an inbox on screen */
@@ -524,7 +524,7 @@ const PG=[
 <p>Mail doesn't interrupt. It seamlessly blends into everyday life. Going to the mailbox is routine, a daily habit shared across demographics, geographies and generations. People check for mail, sort through the stack and, in just a few seconds, decide whether it's worth opening, reading or keeping.</p>
 <p><b>Your customers are already showing up to the mailbox. So give them something worth saving.</b> Turn the page for four ways to do it.</p></div>
 <div class="band c4">
-  ${[[dogChar(),'80%+','collect daily'],[eyeglasses(),'87%','read same day'],[laptopChar(),'70%','go online next'],[ruralMailbox(),'33%','keep it for later']].map(t=>tile(t[0],t[1],t[2])).join('')}
+  ${[[`<div class="bleed">${dogChar()}</div>`,'80%+','collect daily'],[eyeglasses(),'87%','read same day'],[laptopChar(),'70%','go online next'],[ruralMailbox(),'33%','keep it for later']].map(t=>tile(t[0],t[1],t[2])).join('')}
 </div>
 ${foot(1,'Front page')}`,
 
