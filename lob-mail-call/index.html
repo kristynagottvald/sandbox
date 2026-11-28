@@ -305,6 +305,21 @@ function qrBarrow(){const [w,h,du]=INKART.barrow;let q=0;const rnd=()=>{q=(q*930
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(!f(x,y)&&((x*7+y*13+x*y)%5<2))m+=`<path d="${sq(o+x*u+.4,o+y*u+.4,u-.8,1.1)}" fill="${INK}" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/>`}
   [[0,0],[7,0],[0,7]].forEach(([a,b])=>{const x=o+a*u,y=o+b*u;m+=`<path d="${sq(x+.5,y+.5,31,1.2)}${sq(x+4.5,y+4.5,23,1.2)}" fill="${INK}" fill-rule="evenodd" stroke="${INK}" stroke-width=".8"/><path d="${sq(x+8.5,y+8.5,15,1.2)}" fill="${INK}" stroke="${INK}" stroke-width=".8"/><path d="${sq(x-.6,y-.4,32.4,1)}" fill="none" stroke="${INK}" stroke-width=".5" opacity=".6"/>`});
   return `<svg class="art big" viewBox="${-w*.05} ${-h*.05} ${w*1.1} ${h*1.1}" width="100%" height="100%" role="img" aria-label="A sketch of a man wheeling a box with a QR code on it" preserveAspectRatio="xMidYMid meet"><defs><filter id="wbq" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs><image href="${du}" width="${w}" height="${h}"/><g transform="matrix(0.8820 -0.1541 0.2141 1.0532 127.5841 148.9908)" filter="url(#wbq)"><g filter="url(#pen)">${m}</g></g></svg>`}
+/* the crates scene with extra boxes stacked either side so it fills the wide tile (hand wobbled line work in the same navy) */
+function cratesScene(){const [w,h,du]=INKART.teas;let q=11;const r=()=>{q=(q*9301+49297)%233280;return q/233280-.5};
+  const j=(v,k=.9)=>(v+r()*k).toFixed(1);
+  const L=(x1,y1,x2,y2,wd=1.3,op=1)=>{wd*=1.35;return `<path d="M${j(x1)} ${j(y1)}L${j(x2)} ${j(y2)}" stroke-width="${wd.toFixed(2)}" opacity="${op}"/>`};
+  const box=(x,y,bw,bh)=>{let o='';
+    o+=L(x,y,x+bw,y)+L(x+bw,y,x+bw,y+bh)+L(x+bw,y+bh,x,y+bh)+L(x,y+bh,x,y);
+    o+=L(x-2,y-5,x+bw+2,y-5,1.5)+L(x-2,y-5,x-2,y,1.1)+L(x+bw+2,y-5,x+bw+2,y,1.1);
+    const m=Math.max(5,bw*.1);o+=L(x+m,y+m,x+bw-m,y+m,.9)+L(x+bw-m,y+m,x+bw-m,y+bh-m,.9)+L(x+bw-m,y+bh-m,x+m,y+bh-m,.9)+L(x+m,y+bh-m,x+m,y+m,.9);
+    for(let i=1;i<4;i++){const px=x+m+(bw-2*m)*i/4;o+=L(px,y+m+1,px,y+bh-m-1,.6,.75)}
+    for(let i=0;i<5;i++){const hy=y+bh*.3+i*bh*.13;o+=L(x+bw-m-8,hy,x+bw-m-1,hy,.5,.6)}
+    o+=L(x+bw*.5-6,y+bh*.5,x+bw*.5+6,y+bh*.5,.9,.7);
+    return o};
+  const g=(x1,x2)=>{let o='';for(let i=0;i<6;i++){const a=x1+r()*10+i*(x2-x1)/6;o+=L(a,h-4+r()*4,a+14+r()*14,h-4+r()*4,.7,.7)}return o};
+  const boxes=box(-72,206,68,h-6-206)+box(-134,222,58,h-6-222)+box(-64,160,52,40)+box(404,214,66,h-6-214)+box(476,228,60,h-6-228)+box(412,170,50,40)+g(-140,-4)+g(400,540);
+  return `<svg class="art" viewBox="-150 0 ${w+300} ${h}" width="100%" height="100%" role="img" aria-label="A sketch of two people by crates, one marked MAIL" preserveAspectRatio="xMidYMid meet"><defs><filter id="tcw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs><image href="${du}" width="${w}" height="${h}"/><g fill="none" stroke="${INK}" stroke-linecap="round" filter="url(#tcw)"><g filter="url(#pen)">${boxes}</g></g></svg>`}
 function qrChar(){let s='';const n=11;const f=(x,y)=>(x<4&&y<4)||(x>6&&y<4)||(x<4&&y>6);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fin=f(x,y);const on=fin?false:((x*7+y*13+x*y)%5<2);if(on)s+=`<rect x="${6+x*8}" y="${6+y*8}" width="8" height="8"/>`}
   [[0,0],[7,0],[0,7]].forEach(([a,b])=>{s+=`<path d="M${6+a*8} ${6+b*8}h32v32h-32ZM${10+a*8} ${10+b*8}v24h24v-24Z" fill-rule="evenodd"/><rect x="${14+a*8}" y="${14+b*8}" width="16" height="16"/>`});
@@ -550,7 +565,7 @@ ${foot(1,'Front page')}`,
   <div class="perf c" style="padding:13px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px">${star8(20)}<div class="sf" style="font-size:16px;line-height:1.2">“Your customers are already showing up to the mailbox. So give them something worth saving.”</div></div>
 </div>
 <div class="band c3">
-  ${[[`<div class="sm" style="inset:22px 17%">${art('eyes','A sketch of wide eyes behind wire rimmed glasses')}</div>`,'01','Check the mail'],[art('teas','A sketch of two people by crates, one marked MAIL'),'02','Sort the stack'],[`<div class="bleed" style="top:22px;bottom:-1px">${art('reader','A sketch of a woman holding up an open book','xMidYMax meet')}</div>`,'03','Open, read or keep?']].map(t=>tile(t[0],t[1],t[2])).join('')}
+  ${[[`<div class="sm" style="inset:22px 17%">${art('eyes','A sketch of wide eyes behind wire rimmed glasses')}</div>`,'01','Check the mail'],[cratesScene(),'02','Sort the stack'],[`<div class="bleed" style="top:22px;bottom:-1px">${art('reader','A sketch of a woman holding up an open book','xMidYMax meet')}</div>`,'03','Open, read or keep?']].map(t=>tile(t[0],t[1],t[2])).join('')}
 </div>
 ${sdiv()}
 ${sec(1,'Build on existing routines')}
