@@ -137,7 +137,9 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 /* stamp edge: straight sides with spaced round bites and notched corners (the old scallop is gone) */
 .scal{--p:24px;--h:5.5px;--n:9px;background:var(--card);mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000),radial-gradient(circle var(--h) at 50% 0,#0000 95%,#000) 50% 0/var(--p) 100% round,radial-gradient(circle var(--h) at 50% 100%,#0000 95%,#000) 50% 0/var(--p) 100% round,radial-gradient(circle var(--h) at 0 50%,#0000 95%,#000) 0 50%/100% var(--p) round,radial-gradient(circle var(--h) at 100% 50%,#0000 95%,#000) 0 50%/100% var(--p) round;mask-composite:intersect}
 /* drawings on royal blue tiles are lifted toward periwinkle so they read like the light type on the tickets */
-.pg svg.art[role=img]{filter:none!important}
+/* on blue the drawings drop their white and keep only navy lines; on white tiles and cards they stay as drawn */
+.pg svg.art[role=img]{filter:url(#navyline)}
+.pg .scal svg.art[role=img],.pg .tkt.lt svg.art[role=img],.pg .perf svg.art[role=img]{filter:none}
 /* a drawing cropped by its tile: bigger, anchored low, its bottom running off the edge */
 .il>.sm{position:absolute;inset:14px 26px}.il>.sm>svg{width:100%;height:100%}
 .il>.bleed{position:absolute;left:0;right:0;top:4px;bottom:-34px}.il>.bleed>svg{width:100%;height:100%}
@@ -222,6 +224,7 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 </div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="pen" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.72" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="navyline" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .102  0 0 0 0 .078  0 0 0 0 .314  -.45 -.885 -.165 1.4 0"/></filter>
 <filter id="whiteline" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.3 -.59 -.11 1.08 0"/></filter>
 <filter id="chalk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".1 .1 .14 .82 1 1 1"/><feFuncG type="table" tableValues=".08 .08 .12 .85 1 1 1"/><feFuncB type="table" tableValues=".31 .31 .36 .93 1 1 1"/></feComponentTransfer></filter>
 <filter id="lead" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .4  0 0 0 0 .62  -3 0 0 0 2.15" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="lt"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lt"/></feMerge></filter>
@@ -524,7 +527,7 @@ const PG=[
 <p>Mail doesn't interrupt. It seamlessly blends into everyday life. Going to the mailbox is routine, a daily habit shared across demographics, geographies and generations. People check for mail, sort through the stack and, in just a few seconds, decide whether it's worth opening, reading or keeping.</p>
 <p><b>Your customers are already showing up to the mailbox. So give them something worth saving.</b> Turn the page for four ways to do it.</p></div>
 <div class="band c4">
-  ${[[`<div class="bleed">${dogChar()}</div>`,'63%','every single day'],[eyeglasses(),'87%','read same day'],[laptopChar(),'70%','go online next'],[ruralMailbox(),'33%','keep it for later']].map(t=>tile(t[0],t[1],t[2])).join('')}
+  ${[[`<div class="bleed">${dogChar()}</div>`,'63%','every single day'],[`<div class="sm">${eyeglasses()}</div>`,'87%','read same day'],[laptopChar(),'70%','go online next'],[ruralMailbox(),'33%','keep it for later']].map(t=>tile(t[0],t[1],t[2])).join('')}
 </div>
 ${foot(1,'Front page')}`,
 
