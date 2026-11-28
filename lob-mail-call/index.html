@@ -532,7 +532,7 @@ function crossword(){
    Every page is a grid: 12px between bands, 10px between boxes, 16px between columns, one 1.3px hairline, one row that absorbs the slack. */
 const foot=(n,t)=>`<div class="folio"><span>The Mail Call · ${t}</span><span>lob.com</span><span>${String(n).padStart(2,'0')}</span></div>`;
 const trys=(title,items,cls='panel')=>`<div class="${cls}">${title?`<div class="tbh tc">${title} ${arw()}</div>`:''}<div class="tb">${items.map(t=>`<div><div class="ic">${typeof t[0]=='function'?t[0]():icon(t[0])}</div><h4>${t[1]}</h4><div class="tx">${t[2]}</div></div>`).join('')}</div></div>`;
-const sec=(n,head)=>`<div class="sech">${num(n)}<div class="an">${head}</div></div>`;
+const sec=(n,head,fs)=>`<div class="sech">${num(n)}<div class="an"${fs?` style="font-size:${fs}px"`:''}>${head}</div></div>`;
 const stat=(big,lab,cls='rcard')=>`<div class="${cls} st"><div class="stat">${big}</div><div class="hr"></div><div class="tc">${lab}</div></div>`;
 const dtk=(art,big,lab,cw,v)=>`<div class="perf dtk${v?' v':''}"${cw?` style="--cw:${cw}px"`:''}><div class="in"><div class="cell">${art}</div><div class="txt"><div class="stat">${big}</div><div class="tc">${lab}</div></div></div></div>`;
 const tile=(art,big,cap,shape='scal')=>`<div class="fig"><div class="${shape} il">${art}</div><div class="fc">${big?`<b>${big}</b>`:''}${cap}</div></div>`;
@@ -597,7 +597,7 @@ ${trys('',[
 [()=>art('medal','A sketch of a coin with a laurel-crowned head'),'Prove your value quickly','Make your mail something people actually want.'],
 [()=>art('chair','A sketch of an upholstered armchair'),'Skip the fake urgency','Give a real reason to act instead of just “act now” messaging.'],
 [signatureChar,'Make it personal','Personalization can make or break ROI. Mail should feel personal and relevant.']])}
-${sec(3,'Design for more than an immediate response')}
+${sec(3,'Design for impact',78)}
 <div style="display:grid;grid-template-columns:330px minmax(0,1fr);gap:var(--gc);align-items:center">
   ${dtk(pocketWatch(),'33%','value mail they can<br>return to later',76)}
   <div class="tx"><p>Useful mail is more likely to be read and kept. Give yours a longer life with information worth keeping: comparisons, deadlines, pricing, checklists, offers or discount codes turn mail into a resource people come back to.</p></div>
