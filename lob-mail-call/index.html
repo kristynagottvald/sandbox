@@ -491,10 +491,10 @@ function routeMap(){
   const win=`<g fill="${MAPB}" opacity=".55"><rect x="64" y="84" width="6" height="8"/><rect x="76" y="84" width="6" height="8"/><rect x="88" y="84" width="6" height="8"/><rect x="338" y="42" width="12" height="18"/><rect x="354" y="42" width="12" height="18"/><rect x="370" y="42" width="12" height="18"/><rect x="648" y="20" width="7" height="10"/></g>`;
   const E=(k,x,y,w,o=1)=>{const [iw,ih,du]=INKART[k],h=w*ih/iw;return `<image href="${du}" x="${(x).toFixed(1)}" y="${(y).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" opacity="${o}"/>`};
   const T=(k,x,yb,h,fl)=>{const [iw,ih]=INKART[k],w=h*iw/ih;return fl?`<g transform="translate(${x*2} 0) scale(-1 1)">${E(k,x-w/2,yb-h,w)}</g>`:E(k,x-w/2,yb-h,w)};
-  const trees=T('mt2',34,128,54)+T('mt5',62,130,42)+T('mt0',262,60,42)+T('mt2',172,70,34)+T('mt1',458,62,38)+T('mt3',600,126,32,1)+T('mt4',624,130,34)+T('mt0',262,198,52)+T('mt5',338,198,46,1)+T('mt1',566,198,52)+T('mt4',702,184,46)+T('mt3',736,188,34)+T('mt5',250,134,34,1);
-  const places=E('mfactory',20,32,96)+E('mmill',280,22,72)+E('mhouse',664,30,56)+E('mcoach',132,2,100)+E('mbA',380,32,58)+E('mbB',484,22,58)+E('mbC',560,102,34);
+  const trees=T('mt2',34,128,54)+T('mt5',62,130,42)+T('mt0',262,60,42)+T('mt1',458,62,38)+T('mt3',600,126,32,1)+T('mt4',624,130,34)+T('mt0',262,198,52)+T('mt5',338,198,46,1)+T('mt1',566,198,52)+T('mt4',702,184,46)+T('mt3',736,188,34)+T('mt5',250,134,34,1);
+  const places=E('mfactory',20,32,96)+E('mmill',280,22,72)+E('mhouse',664,30,56)+E('mcoach',150,6,70)+E('mbA',380,32,58)+E('mbC',560,102,34);
   const river=`M-10 228C60 210 120 214 170 190S250 120 300 112 380 140 440 128 520 70 560 58 640 40 700 10 760 -6 790 -10`;
-  const route=`M82 106C110 114 132 110 158 100S206 82 232 90 290 104 316 90 342 74 360 72C384 70 398 80 422 76S462 62 486 66 524 70 552 56 608 40 652 38`;
+  const route=`M82 106C110 114 132 112 158 106S206 100 232 102 290 112 316 98 342 78 360 72C384 70 398 80 422 76S462 62 486 66 524 70 552 56 608 40 652 38`;
   return svg('0 0 760 200',`<rect x="-200" y="-200" width="1160" height="600" fill="${MAPB}"/>
 <g filter="url(#pen)">
  <path d="${river}" fill="none" stroke="${DK2}" stroke-width="22" stroke-linecap="round" opacity=".9"/><path d="${river}" fill="none" stroke="${DK}" stroke-width="9" stroke-linecap="round" opacity=".7" transform="translate(4 3)"/>
@@ -502,10 +502,10 @@ function routeMap(){
  ${trees}
 </g>
 ${places}
-${dotted('M236 -10C232 40 248 80 240 120S228 180 236 220')}${dotted('M512 -10C506 40 520 90 510 140S500 190 506 220')}
+${dotted('M236 -10C232 40 248 80 240 120S228 180 236 220')}${dotted('M552 -10C546 40 560 90 550 140S540 190 546 220')}
 ${dotted('M-10 112C60 104 120 100 180 104S300 118 360 110 480 110 540 120 680 132 780 128')}${dotted('M400 -10C396 40 408 80 398 130S392 180 396 220')}
 
-${state(150,52,'ILLINOIS')}${state(452,22,'INDIANA')}${state(592,20,'OHIO')}
+${state(152,52,'ILLINOIS')}${state(318,14,'INDIANA')}${state(476,20,'OHIO')}${state(660,14,'PENNSYLVANIA')}
 <path d="${route}" fill="none" stroke="${CARD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"/>
 ${stop(82,106)}${stop(360,72)}${stop(652,38)}
 ${lab(122,74,'PRINT','PRINTED &amp; ADDRESSED')}${lab(372,98,'COMBINE','PRESORTED WITH OTHER MAIL')}${lab(638,64,'DELIVERY','IN THE MAILBOX','end')}
