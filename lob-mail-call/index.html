@@ -138,8 +138,8 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 .scal{--p:24px;--h:5.5px;--n:9px;background:var(--card);mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000),radial-gradient(circle var(--h) at 50% 0,#0000 95%,#000) 50% 0/var(--p) 100% round,radial-gradient(circle var(--h) at 50% 100%,#0000 95%,#000) 50% 0/var(--p) 100% round,radial-gradient(circle var(--h) at 0 50%,#0000 95%,#000) 0 50%/100% var(--p) round,radial-gradient(circle var(--h) at 100% 50%,#0000 95%,#000) 0 50%/100% var(--p) round;mask-composite:intersect}
 /* drawings on royal blue tiles are lifted toward periwinkle so they read like the light type on the tickets */
 .pg svg.art[role=img]{filter:none!important}
-.tkt.lt::before{display:none}
 /* a drawing cropped by its tile: bigger, anchored low, its bottom running off the edge */
+.il>.sm{position:absolute;inset:14px 26px}.il>.sm>svg{width:100%;height:100%}
 .il>.bleed{position:absolute;left:0;right:0;top:4px;bottom:-34px}.il>.bleed>svg{width:100%;height:100%}
 .cloud{--s:22px;background:var(--peri);mask:linear-gradient(#000 0 0) 50% 50%/calc(100% - var(--s)) 100% no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/var(--s) var(--s) round;color:#d2e0fd}
 .notch{--n:10px;mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000);mask-composite:intersect}
@@ -537,7 +537,7 @@ ${foot(1,'Front page')}`,
   <div class="perf c" style="padding:13px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px">${star8(20)}<div class="sf" style="font-size:16px;line-height:1.2">“Your customers are already showing up to the mailbox. So give them something worth saving.”</div></div>
 </div>
 <div class="band c3">
-  ${[[art('eyes','A sketch of wide eyes behind wire rimmed glasses'),'01','Check the mail'],[stackChar(),'02','Sort the stack'],[tiedLetter(),'03','Open, read or keep?']].map(t=>tile(t[0],t[1],t[2])).join('')}
+  ${[[`<div class="sm">${art('eyes','A sketch of wide eyes behind wire rimmed glasses')}</div>`,'01','Check the mail'],[stackChar(),'02','Sort the stack'],[tiedLetter(),'03','Open, read or keep?']].map(t=>tile(t[0],t[1],t[2])).join('')}
 </div>
 ${sdiv()}
 ${sec(1,'Build on existing routines')}
