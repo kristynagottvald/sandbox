@@ -94,7 +94,7 @@ html.clip .arr,html.clip #hint,html.clip #cap,html.clip #pill{display:none}
 .pg{text-align:left}
 .pg[data-n="1"]{grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
 .pg[data-n="2"]{grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto auto auto auto}
-.pg[data-n="3"]{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto auto auto auto}
+.pg[data-n="3"]{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto auto}
 .pg[data-n="3"]>.sech.s3{align-self:end}
 .pg[data-n="4"]{grid-template-rows:auto minmax(0,1fr) auto}
 .pg::before{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:
@@ -194,6 +194,10 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 .dtk .tc{font-size:9.5px;letter-spacing:.15em;line-height:1.35;text-align:left}
 .st .tc{font-size:10px;letter-spacing:.15em}
 .tb{display:grid;grid-template-columns:repeat(3,1fr)}
+.panel.open3{border-left:0;border-right:0;padding:12px 0}
+.panel.open3.nb{border-bottom:0;padding-bottom:4px}
+.open3 .tb>div:first-child{padding-left:0}
+.open3 .tb>div:last-child{padding-right:0}
 .tbh{display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 0 8px;margin:0 16px;border-bottom:var(--hl) solid var(--ink)}
 .tb>div{padding:10px 16px 12px;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:7px;align-content:start}
 .tb>div+div{border-left:var(--hl) solid var(--ink)}
@@ -596,7 +600,7 @@ ${foot(2,'Page two')}`,
 ${trys('',[
 [()=>art('coins','A sketch of an 1853 half dollar coin, front and back').replace('class="art"','class="art" style="transform:scale(1.14);transform-origin:left center;margin-left:-2px"'),'Prove your value quickly','Make your mail something people actually want. Lead with the offer or the useful detail.'],
 [()=>art('chair','A sketch of an upholstered armchair'),'Skip the fake urgency','Give a real reason to act instead of just “act now” messaging. A clear benefit beats a pushy deadline.'],
-[signatureChar,'Make it personal','Personalization can make or break ROI. Mail should feel personal and relevant, with the right name, offer and moment.']])}
+[signatureChar,'Make it personal','Personalization can make or break ROI. Mail should feel personal and relevant, with the right name, offer and moment.']],'panel open3')}
 ${sec(3,'Design for impact',78)}
 <div style="display:grid;grid-template-columns:330px minmax(0,1fr);gap:var(--gc);align-items:center">
   ${dtk(pocketWatch(),'33%','value mail they can<br>return to later',76)}
@@ -605,7 +609,7 @@ ${sec(3,'Design for impact',78)}
 ${trys('',[
 [()=>art('arm','A sketch of a raised arm swinging a hammer'),'Add staying power','Value that works now and later: reference guides, product details, incentives.'],
 [()=>art('album','A sketch of an open photo album'),'Make room to read','Letters and catalogs give you room to tell the story first glances miss.'],
-[()=>art('scissors','A sketch of a pair of tailor scissors'),'Make it memorable','Distinctive creative and inventive printing invite interaction on and offline.']])}
+[()=>art('scissors','A sketch of a pair of tailor scissors'),'Make it memorable','Distinctive creative and inventive printing invite interaction on and offline.']],'panel open3 nb')}
 ${foot(3,'Page three')}`,
 
 /* 4 · back page: the classifieds (one 4 column grid, 10px gutters) */
