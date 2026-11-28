@@ -167,7 +167,7 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 .ic{width:42px;height:42px;flex:none}
 .fig{display:flex;flex-direction:column;gap:7px}
 .fig>.il{flex:1;position:relative;min-height:72px}
-.il>svg{position:absolute;left:14px;top:9px;width:calc(100% - 28px);height:calc(100% - 18px)}
+.il>svg{position:absolute;left:10px;top:5px;width:calc(100% - 20px);height:calc(100% - 10px)}
 .fig>.fc{text-align:center;font:500 10px/1.25 var(--sn);letter-spacing:.17em;text-transform:uppercase}
 .fig>.fc b{display:block;font:300 25px/1 var(--sf);font-variation-settings:"opsz" 72;letter-spacing:-.01em;text-transform:none;margin-bottom:3px}
 .st{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 14px 12px}
@@ -219,7 +219,7 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 </div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="pen" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.72" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="chalk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .42 .8 .16 .3 -.04"/></filter>
+<filter id="chalk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".1 .1 .14 .82 1 1 1"/><feFuncG type="table" tableValues=".08 .08 .12 .85 1 1 1"/><feFuncB type="table" tableValues=".31 .31 .36 .93 1 1 1"/></feComponentTransfer></filter>
 <filter id="lead" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .4  0 0 0 0 .62  -3 0 0 0 2.15" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="lt"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lt"/></feMerge></filter>
 </defs></svg>
 <main id="stage" class="m-pages">
@@ -263,7 +263,7 @@ function obj(W,H,sil,feat,o={}){
    `<g mask="url(#${id}m)" fill="url(#${id}h)" stroke="none">${sil.replace(/ fill="none"/g,'')}</g><g mask="url(#${id}m)" fill="url(#${id}k)" stroke="none" opacity=".6">${sil.replace(/ fill="none"/g,'')}</g>`+
    `<g fill="${WH}" stroke="none" opacity=".92">${f}</g><g mask="url(#${id}m)" fill="${MNT}" stroke="none" opacity=".85">${f.split(WH).join(MNT)}</g>`+
    (ln?`<g fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity=".9">${ln}</g>`:'')+
-   `</g><g fill="none" stroke="${INK}" stroke-width="1.15" stroke-linejoin="round" opacity=".8" filter="url(#${id}v)">${bare}</g>`+
+   `</g><g fill="none" stroke="${INK}" stroke-width="${o.bold?1.9:1.15}" stroke-linejoin="round" opacity="${o.bold?1:.8}" filter="url(#${id}v)">${bare}</g>`+
    `<g fill="none" stroke="${INK}" stroke-width=".6" stroke-linejoin="round" opacity=".45" filter="url(#${id}w)" transform="translate(1.2 -.8)">${bare}</g></g>`;
   return svg(`0 0 ${W} ${H}`,`<defs>${defs}</defs>${body}`,o.label||'Illustration')}
 const F=`fill="${WH}" stroke="none"`,FS=(w)=>`fill="none" stroke="${WH}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
@@ -275,10 +275,10 @@ function envelopeChar(){return obj(110,96,`<rect x="6" y="14" width="98" height=
 function flyingEnvelope(){return obj(150,70,`<path d="M70 12L136 8L140 56L74 60Z"/>`,`<path d="M71 13L104 38L137 9" ${FS(3.4)}/>`,{g:[80,0,140,0],s:5,ground:false,label:'A flying envelope',line:`<path d="M6 22H58M14 34H60M2 46H62" stroke-width="2" opacity=".55"/>`})}
 function parcelChar(){return obj(110,100,`<rect x="8" y="22" width="94" height="72"/>`,
   `<rect x="46" y="22" width="18" height="72" ${F}/><rect x="8" y="35" width="94" height="3" ${F}/><rect x="72" y="58" width="24" height="24" ${F}/>`,{g:[30,0,96,24],s:31,label:'A parcel'})}
-function stackChar(){const r=(a,c)=>`transform="rotate(${a} ${c})"`;
-  return obj(120,110,`<rect x="14" y="70" width="90" height="26" ${r(-4,'59 83')}/><rect x="20" y="46" width="84" height="26" ${r(6,'62 59')}/><rect x="10" y="22" width="92" height="28" ${r(-8,'56 36')}/>`,
-  `<rect x="24" y="78" width="30" height="4" ${F} ${r(-4,'59 83')}/><rect x="84" y="74" width="12" height="14" ${F} ${r(-4,'59 83')}/><rect x="30" y="54" width="34" height="4" ${F} ${r(6,'62 59')}/><text x="70" y="44" font-family="Anton,Impact,sans-serif" font-size="13" ${F} ${r(-8,'56 36')}>SALE!</text><rect x="20" y="30" width="34" height="5" ${F} ${r(-8,'56 36')}/>`,
-  {g:[30,0,100,20],s:43,label:'A messy stack of junk mail'})}
+function stackChar(){return sketch(124,94,{s:23,label:'A sketch of a bundle of letters tied with string',
+  wash:`<path d="M14 30L96 18L108 44L24 58Z"/><path d="M14 62L24 58L108 44L110 54L24 70Z"/><path d="M12 74L24 70L110 54L112 64L24 82Z"/>`,
+  hatch:`<path d="M24 58L108 44L110 54L24 70Z"/><path d="M24 70L110 54L112 64L24 82Z"/>`,
+  lines:`<path d="M14 30L96 18L108 44L24 58Z"/><path d="M14 30L58 44L96 18"/><path d="M14 30L14 62L24 70M24 58V70M108 44L110 54L24 70"/><path d="M14 62L12 74L24 82L112 64L110 54M24 70V82"/><path d="M84 24l12 -2l2 9l-12 2Z"/><path d="M58 10C56 28 60 50 62 82M18 46C48 40 80 36 108 32"/><path d="M58 22C46 8 42 20 56 24C52 10 68 6 62 22M58 23L50 34M60 23L68 33"/>`})}
 function phoneChar(){let holes='';for(let k=0;k<10;k++){const a=(-60+k*28)*Math.PI/180;holes+=`<circle cx="${(60+15*Math.cos(a)).toFixed(1)}" cy="${(78+15*Math.sin(a)).toFixed(1)}" r="3.2" ${F}/>`}
   let coil='';for(let k=0;k<9;k++)coil+=`<ellipse cx="${(12+(k%2)*2).toFixed(1)}" cy="${40+k*6.5}" rx="5" ry="3.2"/>`;
   return obj(120,124,`<rect x="26" y="112" width="68" height="9"/><rect x="31" y="104" width="58" height="10"/><rect x="34" y="56" width="52" height="50"/><rect x="29" y="50" width="62" height="8"/><path d="M53 50V40H67V50Z"/><rect x="57" y="26" width="6" height="16"/><rect x="18" y="12" width="84" height="14" rx="7"/><path d="M14 8h12v22h-12Z"/><path d="M96 8h12v22h-12Z"/>`,
@@ -363,19 +363,19 @@ const hi=(t)=>{const k=++_hi,r=n=>{const x=Math.sin(k*12.9898+n*78.233)*43758.54
 /* front facing houses: a one storey ranch with a hipped roof, and a two storey house with its gable to the street */
 function ranchHouse(){return obj(124,84,`<path d="M3 38L26 12H98L121 38Z"/><rect x="8" y="36" width="108" height="46"/><rect x="88" y="4" width="10" height="18"/>`,
   `<rect x="16" y="48" width="26" height="18" ${F}/><rect x="82" y="48" width="26" height="18" ${F}/><rect x="54" y="50" width="16" height="32" ${F}/>`,
-  {g:[40,0,118,30],s:61,solid:'#e6ebfb',label:'A one storey house',line:`<path d="M29 48V66M16 57H42M95 48V66M82 57H108" stroke-width="1.4"/><path d="M46 82H78" stroke-width="2"/>`})}
+  {g:[40,0,118,30],s:61,bold:1,solid:'#e6ebfb',label:'A one storey house',line:`<path d="M29 48V66M16 57H42M95 48V66M82 57H108" stroke-width="1.4"/><path d="M46 82H78" stroke-width="2"/>`})}
 function twoStoryHouse(){return obj(112,152,`<path d="M4 62L56 10L108 62Z"/><rect x="12" y="58" width="88" height="92"/><rect x="78" y="14" width="12" height="34"/>`,
   `<circle cx="56" cy="42" r="8" ${F}/><rect x="22" y="72" width="22" height="26" ${F}/><rect x="68" y="72" width="22" height="26" ${F}/><rect x="22" y="112" width="22" height="26" ${F}/><rect x="66" y="108" width="22" height="42" ${F}/>`,
-  {g:[44,0,108,40],s:73,solid:'#e6ebfb',label:'A two storey house',line:`<path d="M33 72V98M22 85H44M79 72V98M68 85H90M33 112V138M22 125H44M56 34V50M48 42H64" stroke-width="1.4"/><path d="M8 104H104" stroke-width="2"/><circle cx="82" cy="130" r="1.8" fill="${INK}"/>`})}
+  {g:[44,0,108,40],s:73,bold:1,solid:'#e6ebfb',label:'A two storey house',line:`<path d="M33 72V98M22 85H44M79 72V98M68 85H90M33 112V138M22 125H44M56 34V50M48 42H64" stroke-width="1.4"/><path d="M8 104H104" stroke-width="2"/><circle cx="82" cy="130" r="1.8" fill="${INK}"/>`})}
 /* a boxy mail delivery truck, side on: tall cargo body, short sloped hood, stripe along the side, no logo */
 function mailTruck(){return obj(124,84,`<path d="M30 8H118V66H30Z"/><path d="M30 20H14L6 40V66H30Z"/><circle cx="26" cy="70" r="11"/><circle cx="98" cy="70" r="11"/>`,
   `<path d="M28 24H17L11 39H28Z" ${F}/><rect x="30" y="44" width="88" height="5" ${F}/><rect x="40" y="14" width="30" height="20" ${F}/><circle cx="26" cy="70" r="4.5" ${F}/><circle cx="98" cy="70" r="4.5" ${F}/>`,
-  {g:[40,0,120,20],s:83,solid:'#e6ebfb',label:'A mail delivery truck',line:`<path d="M30 8V66M78 14V62" stroke-width="1.3"/><path d="M60 52H70" stroke-width="2"/><rect x="2" y="56" width="6" height="5" stroke-width="1.2"/>`})}
+  {g:[40,0,120,20],s:83,bold:1,solid:'#e6ebfb',label:'A mail delivery truck',line:`<path d="M30 8V66M78 14V62" stroke-width="1.3"/><path d="M60 52H70" stroke-width="2"/><rect x="2" y="56" width="6" height="5" stroke-width="1.2"/>`})}
 /* sketched pines: jagged branch tiers drawn in dark graphite, a little lopsided each */
 function pineSil(cx,base,h,w,n){let L=[],R=[];const top=base-h*.96;for(let i=1;i<=n;i++){const y=top+(h*.92)*i/n,ww=w*(.25+.75*i/n)/2,j=((i*37)%5-2)*.6;
   L.push(`${(cx-ww+j).toFixed(1)},${y.toFixed(1)} ${(cx-ww*.42).toFixed(1)},${(y-2).toFixed(1)}`);R.unshift(`${(cx+ww*.42).toFixed(1)},${(y-2).toFixed(1)} ${(cx+ww-j).toFixed(1)},${y.toFixed(1)}`)}
   return `<polygon points="${cx},${top.toFixed(1)} ${L.join(' ')} ${R.join(' ')}"/><rect x="${cx-1.6}" y="${(base-h*.06).toFixed(1)}" width="3.2" height="${(h*.06).toFixed(1)}"/>`}
-function pinesChar(spec,W,H,sd){return obj(W,H,spec.map(t=>pineSil(...t)).join(''),'',{g:[0,0,W,0],b:[.05,.7],lo:.02,hi:.6,s:sd,dark:1,wob:3,label:'Pine trees',ground:false})}
+function pinesChar(spec,W,H,sd){return obj(W,H,spec.map(t=>pineSil(...t)).join(''),'',{g:[0,0,W,0],b:[.05,.7],lo:.02,hi:.6,s:sd,dark:1,wob:3,bold:1,label:'Pine trees',ground:false})}
 /* a rural mailbox at three quarters: rounded front, long side, post, and a striped flag raised */
 function ruralMailbox(){let st='';for(let i=0;i<6;i++)st+=`<path d="M86 ${14+i*9}l6 -4v5l-6 4Z" ${F}/>`;
   return obj(112,132,`<path d="M30 30L88 24A16 16 0 0 1 104 40V70L46 76V44A16 16 0 0 0 30 30Z"/><path d="M8 78V46A19 19 0 0 1 46 46V78Z"/><rect x="40" y="74" width="14" height="56"/><path d="M84 8h8v62h-8Z"/>`,
@@ -386,24 +386,33 @@ function coinChar(){let m='';for(let k=0;k<24;k++){const a=k*Math.PI/12;m+=`M${(
   return obj(80,78,`<ellipse cx="42" cy="41" rx="34" ry="32"/><ellipse cx="40" cy="38" rx="34" ry="32"/>`,`<ellipse cx="40" cy="38" rx="23" ry="21" ${F} opacity=".7"/>`,
   {g:[20,0,76,40],s:47,ground:false,label:'A coin',line:`<path d="${m}" stroke-width="1"/><path d="M49 29C46 24 33 24 32 31S48 38 48 45 34 53 30 46M40 21V55" stroke-width="2.6"/>`})}
 /* a mail carrier walking with a full sack of letters over one shoulder (pencil, like the old holiday card figures) */
-function mailmanChar(){return obj(104,140,`<path d="M30 16Q46 4 62 16L64 22H28Z"/><path d="M24 22H58L56 26H22Z"/><circle cx="45" cy="34" r="11"/><path d="M27 48Q45 42 63 48L70 98H20Z"/>
-<path d="M28 98h14l-2 28h-12Z"/><path d="M50 98h14l2 28h-14Z"/><rect x="22" y="124" width="22" height="9" rx="4"/><rect x="50" y="124" width="22" height="9" rx="4"/>
-<path d="M22 54L12 80L20 84L30 62Z"/><path d="M66 30C86 26 100 44 98 66S86 96 72 94 56 78 58 60 58 32 66 30Z"/>`,
-  `<circle cx="41" cy="31" r="4" ${F} opacity=".8"/><rect x="40" y="12" width="9" height="5" rx="1" ${F}/><rect x="62" y="22" width="14" height="10" ${F} transform="rotate(-18 69 27)"/><rect x="74" y="20" width="14" height="10" ${F} transform="rotate(12 81 25)"/><circle cx="45" cy="60" r="1.8" ${F}/><circle cx="45" cy="70" r="1.8" ${F}/><circle cx="45" cy="80" r="1.8" ${F}/>`,
-  {g:[30,0,100,40],s:89,label:'A mail carrier with a sack of letters',line:`<path d="M30 48L66 34" stroke-width="2.4"/><path d="M22 90H68" stroke-width="1.6"/><path d="M40 40Q45 43 50 40" stroke-width="1.4"/>`})}
+function mailmanChar(){return sketch(116,140,{s:17,label:'A pencil sketch of a mail carrier holding letters, with a leather satchel',
+  wash:`<path d="M42 32C41 46 44 56 52 60C58 63 64 61 68 56C72 50 73 42 72 32Z"/><path d="M32 90L58 84L64 106L38 112Z"/>`,
+  hatch:`<path d="M36 22C38 10 70 6 78 18L80 28H34Z"/><path d="M66 66C82 68 94 78 96 96L98 140H80C80 120 76 96 70 80Z"/><path d="M38 34C36 40 38 46 42 48L42 34Z"/>`,
+  dark:`<path d="M58 104C70 100 92 100 106 104L108 136C92 140 72 140 60 136Z"/><path d="M55 66H61L63 86L58 91L53 86Z"/><path d="M30 28H82L88 33H26Z"/>`,
+  lines:`<path d="M36 22C38 10 70 6 78 18L80 28H34Z"/><path d="M30 28H82L88 33H26Z"/><ellipse cx="57" cy="20" rx="5" ry="3"/><path d="M42 32C41 46 44 56 52 60C58 63 64 61 68 56C72 50 73 42 72 32"/><path d="M72 38C76 38 77 44 73 46"/><path d="M50 60L48 66M66 58L67 66"/><path d="M55 66H61L63 86L58 91L53 86Z"/><path d="M48 66C32 68 22 78 20 96L18 140M67 66C83 68 94 78 96 96L98 140"/><path d="M48 66L54 92L58 100M67 66L62 92L58 100"/><path d="M24 96C28 106 38 110 50 106L60 102"/><path d="M32 90L58 84L64 106L38 112Z"/><path d="M36 86L60 80L64 96"/><path d="M68 66L40 126"/><path d="M58 104C70 100 92 100 106 104L108 136C92 140 72 140 60 136Z"/><path d="M58 104C70 116 92 116 106 104"/>`,
+  fine:`<path d="M48 42h6M61 42h6M58 44L56 50H60M53 54Q58 56 63 54M46 50q2 4 4 5M40 24l30 -4M42 18l26 -4M38 96l20 -5M40 100l18 -4M30 110q4 10 2 24M88 82q2 20 0 40M76 76q4 10 2 20M84 112h10"/>`})}
 /* ---- one drawing per idea, none repeated across the paper ---- */
 /* a dog sitting up with a letter in its mouth */
-function dogChar(){return obj(120,112,`<ellipse cx="62" cy="74" rx="30" ry="22"/><rect x="40" y="80" width="11" height="28" rx="4"/><rect x="72" y="82" width="11" height="26" rx="4"/><circle cx="42" cy="44" r="18"/><path d="M28 46H14a7 7 0 0 0 0 14H30Z"/><path d="M46 28L60 20L58 48Z"/><path d="M90 66Q110 56 106 34" fill="none" stroke-width="7" stroke-linecap="round"/>`,
-  `<rect x="2" y="56" width="30" height="20" ${F} transform="rotate(-8 17 66)"/><path d="M3 57L17 68L31 55" ${FS(1.8)} transform="rotate(-8 17 66)"/>`,
-  {g:[40,0,112,30],s:101,label:'A dog carrying a letter in its mouth',line:`<circle cx="40" cy="40" r="2.6" fill="${INK}"/><circle cx="9" cy="51" r="2.4" fill="${INK}"/>`})}
+function dogChar(){return sketch(124,132,{s:3,label:'A pencil sketch of a terrier holding a letter in its mouth',
+  wash:`<path d="M40 30C46 18 78 16 84 28C90 44 90 60 82 74C76 84 68 88 62 88C56 88 48 84 42 74C34 60 34 44 40 30Z"/><path d="M28 84L94 77L97 100L31 107Z"/>`,
+  dark:`<path d="M42 30C32 20 18 22 12 30C16 34 24 36 30 44C34 40 38 36 42 34Z"/><path d="M82 28C92 18 106 20 112 28C108 32 100 34 94 42C90 38 86 34 82 32Z"/><path d="M40 40C44 35 58 37 60 46C58 56 46 58 40 52Z"/><path d="M84 40C80 35 66 37 64 46C66 56 78 58 84 52Z"/>`,
+  hatch:`<path d="M80 56C86 62 84 74 76 80L72 74C76 68 78 62 80 56Z"/><path d="M44 100C40 110 38 120 38 132H50C48 120 48 110 50 104Z"/><path d="M32 100L96 92L97 100L31 107Z"/>`,
+  solid:`<path d="M55 63C58 59 66 59 69 63C68 69 64 71 62 71C60 71 56 69 55 63Z"/><path d="M46 48C49 45 54 45 56 48C54 51 49 51 46 48Z"/><path d="M68 48C70 45 75 45 78 48C75 51 70 51 68 48Z"/>`,
+  lines:`<path d="M40 30C46 18 78 16 84 28"/><path d="M42 30C32 20 18 22 12 30C16 34 24 36 30 44C34 40 38 36 42 34"/><path d="M82 28C92 18 106 20 112 28C108 32 100 34 94 42C90 38 86 34 82 32"/><path d="M38 40C34 52 36 64 44 74C48 80 52 84 56 86M86 40C90 52 88 64 80 74C76 80 72 84 68 86"/><path d="M48 66C50 73 56 77 62 77C68 77 74 73 76 66"/><path d="M62 71V77"/><path d="M44 44C48 41 54 41 57 43M67 43C70 41 76 41 80 44"/><path d="M28 84L94 77L97 100L31 107Z"/><path d="M28 84L63 96L94 77"/><path d="M80 81l9 -1l1 8l-9 1Z"/><path d="M44 100C38 110 36 120 36 132M82 96C88 108 90 120 90 132"/>`,
+  fine:`<path d="M36 46l-4 2M35 54l-5 1M36 62l-5 1M88 46l4 2M89 54l5 1M88 62l5 1M58 22l1 -4M64 21l0 -4M70 22l1 -4M54 108l-1 7M60 112l-1 7M68 110l1 7M74 106l1 7M16 30l6 1M106 28l-6 1M58 64q2 -2 4 0"/><path d="M38 86h10M40 90h14M42 94h10"/>`})}
 /* metal rimmed reading glasses */
-function eyeglasses(){return obj(124,70,`<circle cx="36" cy="40" r="23"/><circle cx="88" cy="40" r="23"/>`,
-  `<path d="M22 32Q28 22 40 21" ${FS(3)}/><path d="M74 32Q80 22 92 21" ${FS(3)}/>`,
-  {g:[30,0,110,20],s:107,lo:.2,hi:1,ground:false,label:'A pair of metal rimmed glasses',line:`<circle cx="36" cy="40" r="23" stroke-width="3"/><circle cx="88" cy="40" r="23" stroke-width="3"/><path d="M59 36Q62 30 65 36" stroke-width="2.4"/><path d="M13 36L3 26M111 36L121 26" stroke-width="2.4"/>`})}
+function eyeglasses(){return sketch(140,80,{s:7,label:'A sketch of round reading glasses',
+  wash:`<path d="M18 38C18 30 26 27 36 29C46 31 48 37 46 45C44 53 36 54 28 52C22 50 18 44 18 38Z"/><path d="M78 36C80 30 90 28 98 31C106 34 106 42 103 49C100 56 90 57 84 55C78 52 76 44 78 36Z"/>`,
+  hatch:`<path d="M12 30L70 14C76 12 80 14 78 20L66 24Z"/><path d="M106 32L134 20C138 20 139 25 137 31L108 40Z"/>`,
+  lines:`<path d="M10 36C10 24 22 19 36 21C50 23 56 31 54 43C52 55 42 61 30 59C18 57 10 47 10 36Z"/><path d="M18 38C18 30 26 27 36 29C46 31 48 37 46 45C44 53 36 54 28 52C22 50 18 44 18 38Z"/><path d="M54 33C60 28 66 28 71 33"/><path d="M71 33C73 25 86 22 98 25C110 29 113 39 109 50C105 61 91 63 81 59C71 55 69 43 71 33Z"/><path d="M78 36C80 30 90 28 98 31C106 34 106 42 103 49C100 56 90 57 84 55C78 52 76 44 78 36Z"/><path d="M12 30L70 14C76 12 80 14 78 20"/><path d="M108 33L134 21C138 20 140 25 137 31"/><path d="M24 38l7 -6M26 44l11 -10M84 38l7 -6M86 44l11 -10" stroke-width="1"/>`})}
 /* a laptop with an inbox on screen */
-function laptopChar(){return obj(124,90,`<path d="M22 8H102V64H22Z"/><path d="M6 66H118L110 80H14Z"/>`,
-  `<rect x="28" y="14" width="68" height="44" ${F}/><rect x="52" y="70" width="20" height="4" ${F}/>`,
-  {g:[40,0,118,20],s:109,label:'A laptop',line:`<path d="M47 26H77V46H47ZM47 26L62 37L77 26" stroke-width="1.8"/>`})}
+function laptopChar(){let k='';for(let r=0;r<4;r++){const y0=67+r*2.8,y1=67+(r+1)*2.8;k+=`M${(39+r*.6).toFixed(1)} ${(y1+r*.4+2).toFixed(1)}L${(108+r*2).toFixed(1)} ${(y1-3.6).toFixed(1)}`}for(let c=1;c<10;c++){const x=40+c*7;k+=`M${x} ${(68-c*.4).toFixed(1)}L${(x+c*.5).toFixed(1)} ${(79-c*.4).toFixed(1)}`}
+  return sketch(132,100,{s:11,label:'A sketch of a laptop',
+  wash:`<path d="M30 62L112 58L128 80L20 88Z"/>`,
+  dark:`<path d="M40 11L112 8L107 53L36 57Z"/>`,
+  hatch:`<path d="M20 88L22 92L130 84L128 80Z"/>`,
+  lines:`<path d="M34 6L118 2L112 58L30 62Z"/><path d="M40 11L112 8L107 53L36 57Z"/><path d="M30 62L112 58L128 80L20 88Z"/><path d="M20 88L22 92L130 84L128 80"/><path d="M38 66L108 62L116 74L36 80Z"/><path d="M64 82L82 81L84 86L64 87Z"/>${`<path d="${k}" stroke-width=".8"/>`}`})}
 /* a wall calendar with today circled */
 function calendarChar(){return obj(100,100,`<rect x="10" y="16" width="80" height="78" rx="4"/><rect x="26" y="6" width="7" height="20" rx="3"/><rect x="67" y="6" width="7" height="20" rx="3"/>`,
   `<rect x="16" y="34" width="68" height="54" ${F}/>`,
@@ -429,6 +438,22 @@ function vintagePen(){return obj(120,70,`<g transform="rotate(-28 60 35)"><rect 
 /* a vintage signature in ink, with a flourish underneath */
 function signatureChar(){return `<svg viewBox="0 0 70 60" width="100%" height="100%" role="img" aria-label="A handwritten signature"><g filter="url(#pen)" fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 38C8 16 18 6 20 16S12 44 18 40 28 14 32 22 28 40 36 34 42 22 46 28 44 40 52 32 58 22 60 30 58 40 66 30" stroke-width="2"/><path d="M6 48C24 42 46 46 66 40" stroke-width="1.4"/><path d="M50 52l6 -4" stroke-width="2.6"/></g></svg>`}
+/* pen and pencil sketch: a light wash, hatched shadows, and every line drawn twice with a slightly different wobble,
+   like an ink drawing gone over by hand (the reference sketches: glasses, laptop, tied letters, the dog, the mail carrier) */
+function sketch(W,H,o){const id='s'+(++_u),sd=o.s||_u*5,wf=o.w||1;
+  const hp=(n,a,g,w)=>`<pattern id="${id}${n}" width="${g}" height="${g}" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M.3 0V${g}" stroke="${INK}" stroke-width="${w}"/></pattern>`;
+  const wob=(n,f,sc,k)=>`<filter id="${id}${n}" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="2" seed="${sd+k}"/><feDisplacementMap in="SourceGraphic" scale="${sc}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+  const defs=`<defs>${hp('h',-42,2.4,.5)}${hp('x',38,2.4,.45)}${hp('d',-60,1.6,.55)}${wob('a',.07,1.6,0)}${wob('b',.09,2.2,9)}${wob('c',.12,1.4,17)}</defs>`;
+  const L=o.lines||'',F2=o.fine||'';
+  return svg(`0 0 ${W} ${H}`,`${defs}<g filter="url(#pen)"><g filter="url(#${id}a)"><g fill="${WH}" stroke="none">${o.wash||''}</g><g fill="url(#${id}h)" stroke="none">${o.hatch||''}</g>
+<g stroke="none">${(o.dark||'').replace(/<path /g,`<path fill="url(#${id}h)" `)}${(o.dark||'').replace(/<path /g,`<path fill="url(#${id}x)" `)}</g><g fill="url(#${id}d)" stroke="none">${o.black||''}</g><g fill="${INK}" stroke="none">${o.solid||''}</g></g>
+<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="${(1.05*wf).toFixed(2)}" filter="url(#${id}a)">${L}</g><g stroke-width="${(.6*wf).toFixed(2)}" opacity=".7" filter="url(#${id}b)" transform="translate(.7 -.5)">${L}</g><g stroke-width="${(.45*wf).toFixed(2)}" opacity=".5" filter="url(#${id}c)" transform="translate(-.5 .6)">${L}</g>
+<g stroke-width=".55" opacity=".85" filter="url(#${id}b)">${F2}</g></g></g>`,o.label||'Illustration')}
+/* a single airmail letter tied with string, tilted */
+function tiedLetter(){return sketch(110,120,{s:29,label:'A sketch of an airmail letter tied with string',
+  wash:`<g transform="rotate(-28 55 60)"><path d="M24 18H86V102H24Z"/></g>`,
+  hatch:`<g transform="rotate(-28 55 60)"><path d="M66 26H80V42H66Z"/></g>`,
+  lines:`<g transform="rotate(-28 55 60)"><path d="M24 18H86V102H24Z"/><path d="M28 22H82V98H28Z" stroke-dasharray="4 3" stroke-width="2.2"/><path d="M66 26H80V42H66Z"/><circle cx="38" cy="34" r="7" stroke-width="1.1"/><path d="M34 32h8M34 36h8" stroke-width="1"/><path d="M55 18V102M24 60H86"/><path d="M55 60C42 46 38 58 54 60C42 72 50 76 55 60C62 74 70 70 56 60C70 58 68 46 55 60M55 60L46 74M56 60L66 74"/><path d="M38 80v12M42 82v10M46 80v12" stroke-width="1"/></g>`})}
 /* the front page picture: mail objects in front of a big pale 80 */
 const at=(s,x,y,w,h)=>s.replace('width="100%" height="100%"',`x="${x}" y="${y}" width="${w}" height="${h}"`);
 const flake=(x,y,r,o=1)=>{let d='';for(let k=0;k<6;k++){const a=k*Math.PI/3,c=Math.cos(a),n=Math.sin(a);d+=`M${x} ${y}L${(x+r*c).toFixed(1)} ${(y+r*n).toFixed(1)}`;const bx=x+r*.6*c,by=y+r*.6*n,b=r*.28;d+=`M${bx.toFixed(1)} ${by.toFixed(1)}L${(bx+b*Math.cos(a+.8)).toFixed(1)} ${(by+b*Math.sin(a+.8)).toFixed(1)}M${bx.toFixed(1)} ${by.toFixed(1)}L${(bx+b*Math.cos(a-.8)).toFixed(1)} ${(by+b*Math.sin(a-.8)).toFixed(1)}`}return `<path d="${d}" stroke="#eef3ff" stroke-width="${(r/7).toFixed(2)}" stroke-linecap="round" fill="none" opacity="${o}"/>`};
@@ -533,7 +558,7 @@ ${foot(1,'Front page')}`,
   <div class="perf c" style="padding:13px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px">${star8(20)}<div class="sf" style="font-size:16px;line-height:1.2">“Your customers are already showing up to the mailbox. So give them something worth saving.”</div></div>
 </div>
 <div class="band c3">
-  ${[[calendarChar(),'01','Check the mail'],[stackChar(),'02','Sort the stack'],[envelopeChar(),'03','Open, read or keep?']].map(t=>tile(t[0],t[1],t[2])).join('')}
+  ${[[calendarChar(),'01','Check the mail'],[stackChar(),'02','Sort the stack'],[tiedLetter(),'03','Open, read or keep?']].map(t=>tile(t[0],t[1],t[2])).join('')}
 </div>
 ${sdiv()}
 ${sec(1,'Build on existing routines')}
