@@ -139,6 +139,8 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 /* drawings on royal blue tiles are lifted toward periwinkle so they read like the light type on the tickets */
 .scal.il>svg,.tkt.lt svg[role=img],.scal svg svg[role=img]{filter:url(#chalk)}
 .pg svg.art[role=img]{filter:none!important}
+/* on royal blue the drawings lose their white fill and the ink lines turn white */
+.pg .scal svg.art[role=img],.pg .tkt.lt svg.art[role=img]{filter:url(#whiteline)!important}
 .tkt.lt::before{display:none}
 .cloud{--s:22px;background:var(--peri);mask:linear-gradient(#000 0 0) 50% 50%/calc(100% - var(--s)) 100% no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/var(--s) var(--s) round;color:#d2e0fd}
 .notch{--n:10px;mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000),radial-gradient(circle var(--n) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--n) at 100% 100%,#0000 97%,#000);mask-composite:intersect}
@@ -221,6 +223,7 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 </div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="pen" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.72" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="whiteline" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.3 -.59 -.11 1.08 0"/></filter>
 <filter id="chalk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".1 .1 .14 .82 1 1 1"/><feFuncG type="table" tableValues=".08 .08 .12 .85 1 1 1"/><feFuncB type="table" tableValues=".31 .31 .36 .93 1 1 1"/></feComponentTransfer></filter>
 <filter id="lead" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .4  0 0 0 0 .62  -3 0 0 0 2.15" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="lt"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lt"/></feMerge></filter>
 </defs></svg>
