@@ -170,7 +170,7 @@ html.clip .pg::before{background:linear-gradient(to bottom,transparent 49.6%,rgb
 .ic{width:42px;height:42px;flex:none}
 .fig{display:flex;flex-direction:column;gap:7px}
 .fig>.il{flex:1;position:relative;min-height:72px}
-.il>svg{position:absolute;left:10px;top:5px;width:calc(100% - 20px);height:calc(100% - 10px)}
+.il>svg{position:absolute;left:24px;top:14px;width:calc(100% - 48px);height:calc(100% - 28px)}
 .fig>.fc{text-align:center;font:500 10px/1.25 var(--sn);letter-spacing:.17em;text-transform:uppercase}
 .fig>.fc b{display:block;font:300 25px/1 var(--sf);font-variation-settings:"opsz" 72;letter-spacing:-.01em;text-transform:none;margin-bottom:3px}
 .st{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 14px 12px}
@@ -297,7 +297,7 @@ function qrBarrow(){const [w,h,du]=INKART.barrow;let q=0;const rnd=()=>{q=(q*930
   const sq=(x,y,s,k)=>`M${j(x,y,k)}L${j(x+s,y,k)}L${j(x+s,y+s,k)}L${j(x,y+s,k)}Z`;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(!f(x,y)&&((x*7+y*13+x*y)%5<2))m+=`<path d="${sq(o+x*u+.4,o+y*u+.4,u-.8,1.1)}" fill="${INK}" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/>`}
   [[0,0],[7,0],[0,7]].forEach(([a,b])=>{const x=o+a*u,y=o+b*u;m+=`<path d="${sq(x+.5,y+.5,31,1.2)}${sq(x+4.5,y+4.5,23,1.2)}" fill="${INK}" fill-rule="evenodd" stroke="${INK}" stroke-width=".8"/><path d="${sq(x+8.5,y+8.5,15,1.2)}" fill="${INK}" stroke="${INK}" stroke-width=".8"/><path d="${sq(x-.6,y-.4,32.4,1)}" fill="none" stroke="${INK}" stroke-width=".5" opacity=".6"/>`});
-  return `<svg class="art" viewBox="${-w*.12} ${-h*.12} ${w*1.24} ${h*1.24}" width="100%" height="100%" role="img" aria-label="A sketch of a man wheeling a box with a QR code on it" preserveAspectRatio="xMidYMid meet"><defs><filter id="wbq" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs><image href="${du}" width="${w}" height="${h}"/><g transform="matrix(0.8820 -0.1541 0.2141 1.0532 127.5841 148.9908)" filter="url(#wbq)"><g filter="url(#pen)">${m}</g></g></svg>`}
+  return `<svg class="art" viewBox="${-w*.05} ${-h*.05} ${w*1.1} ${h*1.1}" width="100%" height="100%" role="img" aria-label="A sketch of a man wheeling a box with a QR code on it" preserveAspectRatio="xMidYMid meet"><defs><filter id="wbq" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs><image href="${du}" width="${w}" height="${h}"/><g transform="matrix(0.8820 -0.1541 0.2141 1.0532 127.5841 148.9908)" filter="url(#wbq)"><g filter="url(#pen)">${m}</g></g></svg>`}
 function qrChar(){let s='';const n=11;const f=(x,y)=>(x<4&&y<4)||(x>6&&y<4)||(x<4&&y>6);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fin=f(x,y);const on=fin?false:((x*7+y*13+x*y)%5<2);if(on)s+=`<rect x="${6+x*8}" y="${6+y*8}" width="8" height="8"/>`}
   [[0,0],[7,0],[0,7]].forEach(([a,b])=>{s+=`<path d="M${6+a*8} ${6+b*8}h32v32h-32ZM${10+a*8} ${10+b*8}v24h24v-24Z" fill-rule="evenodd"/><rect x="${14+a*8}" y="${14+b*8}" width="16" height="16"/>`});
@@ -531,7 +531,7 @@ const PG=[
 <p>Mail doesn't interrupt. It seamlessly blends into everyday life. Going to the mailbox is routine, a daily habit shared across demographics, geographies and generations. People check for mail, sort through the stack and, in just a few seconds, decide whether it's worth opening, reading or keeping.</p>
 <p><b>Your customers are already showing up to the mailbox. So give them something worth saving.</b> Turn the page for four ways to do it.</p></div>
 <div class="band c4">
-  ${[[`<div class="bleed" style="top:18px;bottom:-48px">${dogChar()}</div>`,'63%','every single day'],[eyeglasses(),'87%','read same day'],[art('tent','A sketch of a pavilion tent'),'70%','go online next'],[art('trunk','A sketch of a studded travelling trunk'),'33%','keep it for later']].map(t=>tile(t[0],t[1],t[2])).join('')}
+  ${[[`<div class="bleed" style="top:10px;bottom:-40px">${dogChar()}</div>`,'63%','every single day'],[eyeglasses(),'87%','read same day'],[art('tent','A sketch of a pavilion tent'),'70%','go online next'],[art('trunk','A sketch of a studded travelling trunk'),'33%','keep it for later']].map(t=>tile(t[0],t[1],t[2])).join('')}
 </div>
 ${foot(1,'Front page')}`,
 
