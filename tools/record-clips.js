@@ -25,6 +25,15 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  // Lob Mail Call Engravings, the Mail Call front page in three versions side by side, each with a different engraving in the postage stamp (printer, train, type case): level at first, then each page lifts in turn
+  'lob-mail-call-engravings': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 2500, q: 42, run: async (p) => {
+    const t0 = Date.now(), show = (i) => p.evaluate((n) => window.__ev.show(n), i);
+    await at(t0, 1700, () => show(0));
+    await at(t0, 3200, () => show(1));
+    await at(t0, 4700, () => show(2));
+    await at(t0, 5700, () => show(-1));
+    await sleep(900);
+  } },
   // Lob Mail Call, a folded four page newspaper (Christmas market ticket sheet style, periwinkle stock) in 3D on royal blue: starts closed on the front page, the cover opens to the inside spread, the right leaf turns over to the back page, then it runs back through the inside spread to the closed front page
   'lob-mail-call': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 2000, q: 34, run: async (p) => {
     const t0 = Date.now(), go = (d, ms) => p.evaluate(([a, b]) => window.__np.go(a, b), [d, ms]);
