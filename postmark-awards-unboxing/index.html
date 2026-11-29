@@ -242,12 +242,12 @@ const rng = (seed) => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 42949
 function G(w, h) { const g = createGraphics(w, h); g.pixelDensity(1); return g; }
 const cv2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 function grain(c, w, h, n, seed, a1 = 0.1) { const r = rng(seed); for (let i = 0; i < n; i++) { c.fillStyle = r() < 0.5 ? 'rgba(255,255,255,' + (0.02 + r() * a1) + ')' : 'rgba(0,0,0,' + (0.03 + r() * a1) + ')'; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } }
-function kraftTex(w, h, base, seed, corr, lineA = 0.07) {
+function kraftTex(w, h, base, seed, corr, lineA = 0.035) {
   const g = G(w, h), c = g.drawingContext, r = rng(seed);
   c.fillStyle = 'rgb(' + base + ')'; c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 60; i++) { const x = r() * w, y = r() * h, rad = 60 + r() * 160, gr = c.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, r() < 0.5 ? 'rgba(70,40,10,.07)' : 'rgba(255,225,170,.07)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  for (let i = 0; i < 60; i++) { const x = r() * w, y = r() * h, rad = 60 + r() * 160, gr = c.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, r() < 0.5 ? 'rgba(70,40,10,.03)' : 'rgba(255,225,170,.03)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
   if (corr) for (let y = 0; y < h; y += corr) { c.fillStyle = 'rgba(60,35,10,' + lineA + ')'; c.fillRect(0, y, w, 1); c.fillStyle = 'rgba(255,230,180,' + lineA * 0.8 + ')'; c.fillRect(0, y + 1, w, 1); }
-  for (let i = 0; i < w * h / 360; i++) { c.fillStyle = r() < 0.5 ? 'rgba(90,55,20,.2)' : 'rgba(255,235,190,.2)'; c.fillRect(r() * w, r() * h, 2 + r() * 7, 1); }
+  for (let i = 0; i < w * h / 900; i++) { c.fillStyle = r() < 0.5 ? 'rgba(90,55,20,.07)' : 'rgba(255,235,190,.07)'; c.fillRect(r() * w, r() * h, 2 + r() * 7, 1); }
   return g;
 }
 function flatTex(w, h, rgb, seed, n = 5000) { const g = G(w, h), c = g.drawingContext; c.fillStyle = 'rgb(' + rgb + ')'; c.fillRect(0, 0, w, h); grain(c, w, h, n, seed, 0.09); return g; }
