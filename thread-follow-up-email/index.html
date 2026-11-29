@@ -51,8 +51,7 @@ a{color:inherit}
 .hero .stripes path{transform-box:view-box;transform-origin:0 120px;animation:sweep 4.8s var(--ease) infinite}
 .hero .stripes path:nth-child(2){animation-delay:.28s}.hero .stripes path:nth-child(3){animation-delay:.56s}.hero .stripes path:nth-child(4){animation-delay:.84s}
 @keyframes sweep{0%,100%{transform:rotate(.8deg)}50%{transform:rotate(-1.6deg)}}
-.hero .sw{position:absolute;right:-8%;top:-6%;width:62%;height:auto;color:var(--cream);opacity:.7;pointer-events:none}
-.hero>:not(.stripes):not(.sw){position:relative}
+.hero>:not(.stripes){position:relative}
 .hero h2{font:400 64px/.92 var(--serif);margin-top:14px}
 .hero h2 em{font-style:italic}
 
@@ -156,7 +155,6 @@ html body nav.back>div{margin-left:auto}
   </header>
 
   <section class="hero">
-    <svg class="sw" viewBox="653 -15 1627 958" aria-hidden="true"></svg>
     <svg class="stripes" viewBox="0 0 200 120" overflow="visible" fill="none" stroke="#141414" stroke-width="1.5" aria-hidden="true"><path d="M0 120 260 -6"/><path d="M0 120 260 39"/><path d="M0 120 260 86"/><path d="M0 120 260 111"/></svg>
     <div class="cap">Thread 2026 is a wrap</div>
     <h2><span class="wide">The talks<br>aren’t <em>over</em></span></h2>
