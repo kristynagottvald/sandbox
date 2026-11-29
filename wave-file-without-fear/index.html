@@ -1063,7 +1063,7 @@ Scene.prototype.draw = function (k, frame = 0) {
     const front = area < 0;
     if (V.dot(nrm, V.sub(E, P[0])) < 0) nrm = V.mul(nrm, -1);
     const lam = Math.max(0, V.dot(nrm, L));
-    const shade = clamp((0.36 + 0.74 * lam) * lf, 0, 1.1);
+    const shade = clamp((0.36 + 0.74 * lam) * lf * (o.foldDim ? mix(o.foldDim, 1, sstep(0.25, 0.9, ek)) : 1), 0, 1.1);
     // a sheet lying flat reads as white paper, not grey: lift its shading toward full brightness
     const shadeF = shade + (1.02 - shade) * Math.max(calm * 0.82, o.bright || 0);
     // expand slightly to hide hairline seams
@@ -1157,24 +1157,24 @@ const HOLD = 1.5, DUR = 2.6, FLAT = 1.6, REFOLD = 2.6, SEG = HOLD + DUR + FLAT +
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.2, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.58, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.22 };
-const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: null, yaw: -0.42, flatYaw: 0.22 }, heroOpt()));
+const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: null, yaw: -0.42, flatYaw: 0.22, foldDim: 0.8 }, heroOpt()));
 /* The photographed paper models (Figma) are what you see while a creature is folded; they cross-fade into the 3D sheet as it starts to unfold,
-   and back again as it refolds. Each photo is scaled and centred onto the 3D model's own box so the hand-off is seamless. bb = the paper's box inside the 1280x960 photo. */
-const PHOTOS = { dragon: { f: 'dragon', bb: [283, 205, 1061, 767] }, scorpion: { f: 'scorpion', bb: [211, 117, 1098, 817] }, snake: { f: 'cobra', bb: [388, 153, 997, 829] }, spider: { f: 'spider', bb: [185, 247, 1106, 813] } };
+   and back again as it refolds. Each photo is scaled and centred onto the 3D model's own box so the hand-off is seamless. st = the paper's area and centre of mass inside the 1280x960 photo, so the photo is matched to the 3D model by silhouette weight, not just its box. */
+const PHOTOS = { dragon: { f: 'dragon', st: [140656, 672.7, 450.7] }, scorpion: { f: 'scorpion', st: [168314, 703.3, 513.3] }, snake: { f: 'cobra', st: [173411, 636, 551.4] }, spider: { f: 'spider', st: [154631, 675.8, 473.4] } };
 const phEls = {}; document.querySelectorAll('#hero img.ph').forEach((el) => (phEls[el.dataset.c] = el));
 let curPh = null;
 function placePhoto(c) {
   const P = PHOTOS[c], el = phEls[c]; if (!P || !el) { curPh = null; return; }
   const sv = [scene.o.center, scene.o.centerAmt]; scene.o.center = true; scene.o.centerAmt = 1; scene.draw(0, 0); scene.o.center = sv[0]; scene.o.centerAmt = sv[1];
-  const W = stage.width, H = stage.height, d = stage.getContext('2d').getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1;
-  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-  if (x1 < 0) { curPh = null; return; }
-  const kk = stage.getBoundingClientRect().width / W, [bx0, by0, bx1, by1] = P.bb, sc = ((x1 - x0) / (bx1 - bx0) + (y1 - y0) / (by1 - by0)) / 2 * kk;
-  el.style.width = 1280 * sc + 'px'; el.style.left = ((x0 + x1) / 2) * kk - ((bx0 + bx1) / 2) * sc + 'px'; el.style.top = ((y0 + y1) / 2) * kk - ((by0 + by1) / 2) * sc + 'px';
+  const W = stage.width, H = stage.height, d = stage.getContext('2d').getImageData(0, 0, W, H).data; let n = 0, sx = 0, sy = 0;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 24) { n++; sx += x; sy += y; }
+  if (!n) { curPh = null; return; }
+  const kk = stage.getBoundingClientRect().width / W, sc = Math.sqrt((n * 4) / P.st[0]) * kk;
+  el.style.width = 1280 * sc + 'px'; el.style.left = (sx / n) * kk - P.st[1] * sc + 'px'; el.style.top = (sy / n) * kk - P.st[2] * sc + 'px';
   curPh = el;
 }
 function fadePhoto(k) {
-  const a = 1 - sstep2(0.03, 0.12, k), b = sstep2(0, 0.07, k);
+  const a = k < 0.006 ? 1 : k < 0.018 ? 0.5 : 0, b = k < 0.006 ? 0 : k < 0.018 ? 0.6 : 1;
   for (const e of Object.values(phEls)) e.style.opacity = e === curPh ? a : 0;
   stage.style.opacity = curPh ? b : 1;
 }
