@@ -1195,10 +1195,10 @@ Scene.prototype.draw = function (k, frame = 0) {
   // morph every layer on the CPU: staggered unfold, sway, a little lift while paper is in the air
   const sa = Math.sin(st * 1.35) * 0.075 * sw, sc = Math.cos(sa), ss = Math.sin(sa), lean = Math.sin(st * 1.35 - 0.7) * 0.045 * sw, breath = 1 + Math.sin(st * 2.7) * 0.012 * sw;
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  // one unbroken fold sequence: legs and wings tip over (0-0.30), the flat creature folds itself up flap by flap (0.15-0.50),
-  // and those same flaps open straight into the form (from 0.42), so something is always folding and nothing shrinks or pauses
-  const KS = 0.5, useSheet = o.origami && k > KS, kA = o.origami ? clamp(k / 0.3) : 0, swB = sw * (1 - kA);
-  const fc = clamp((k - 0.15) / 0.35), ffAt = 1 - clamp((k - 0.5) / 0.5), gS = mix(PKS, 1, sstep(1, 0.7, ffAt));
+  // one unbroken fold sequence: legs and wings tip over (0-0.30), the flat creature folds itself up flap by flap (0.14-0.38),
+  // and those same flaps open straight into the form (from 0.38), so something is always folding and nothing shrinks or pauses
+  const KS = 0.38, useSheet = o.origami && k > KS, kA = o.origami ? clamp(k / 0.3) : 0, swB = sw * (1 - kA);
+  const fc = clamp((k - 0.14) / 0.24), ffAt = 1 - clamp((k - 0.38) / 0.62), gS = mix(PKS, 1, sstep(1, 0.7, ffAt));
   let LY = this.layers;
   for (const ly of LY) ly.act = useSheet ? (this.sg || (this.sg = new Geo(mesh('sheet')))) : ly.gc;
   if (o.time != null) for (const ly of LY) { const m = ly.m; if (!m.live) continue; for (let i = 0; i <= m.lnu; i++) for (let j = 0; j <= m.lnv; j++) m.fold.set(m.live(i / m.lnu, j / m.lnv, o.time), (i * (m.lnv + 1) + j) * 3); }
@@ -1331,7 +1331,7 @@ const HOLD = 1.5, DUR = 4.4, FLAT = 1.4, REFOLD = 4.4, SEG = HOLD + DUR + FLAT +
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.9, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.58, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.95 };
-const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: 'rgba(0,14,104,.55)', bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0, flatPitch: 1.0, origami: true }, heroOpt()));
+const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: 'rgba(0,14,104,.55)', bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL;
