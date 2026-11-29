@@ -198,6 +198,16 @@ const APPS = {
   'porcupine-glitch': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#from=-1.8', ready: 1000, q: 55, run: async (p) => { await sleep(5800); } },
   // Postmark Awards unboxing in 3D: kraft mailer with the lid open, the purple box in its black die-cut slip sleeve lifts out and lands, the sleeve slides off, the lid lifts away and the stamp award rises out of its pocket in a burst of light, then it rewinds to the open mailer. p5 WEBGL, so p5: true; antialiasing is off in #clip so software GL keeps ~10 fps; __rewind() zeroes the loop clock when recording starts
   'postmark-awards-unboxing': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, p5: true, q: 68, run: async (p) => { await p.evaluate(() => window.__rewind && window.__rewind()); await sleep(6000); } },
+  'postmark-landing-mockup': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 2200, q: 42,
+    // desktop landing page scrolls from the hero to the intro and the category cards, then flips to the mobile view and scrolls its hero
+    run: async (p) => {
+      const t0 = Date.now(), sc = (y) => p.evaluate((v) => window.__pm.scroll(v), y);
+      await at(t0, 1700, () => sc(720));
+      await at(t0, 3100, () => sc(1700));
+      await at(t0, 4300, () => domClick(p, '#tog [data-v="mobile"]'));
+      await at(t0, 5400, () => sc(560));
+      await sleep(1500);
+    } },
   'postmark-awards-brand-visuals': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1500, q: 55, run: async (p) => { await sleep(5600); } },
   // Brickanta Enterprise Visuals, eight 1:1 squares in two rows of four: hero tile opening on the logo's 45 degree line, the schedule card on concrete, the shard mask, the logo lockup with its duotone shard, the example switcher, a static bar pattern, a thick icon grid and rising step lines
   'brickanta-enterprise-visuals': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip&from=0.8', ready: 1500, q: 58, run: async (p) => { await sleep(5800); } },
