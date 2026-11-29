@@ -44,6 +44,7 @@ h2.sec{font-size:60px;line-height:1.02;text-align:center;text-wrap:balance}
 /* HERO (new): full-bleed blue, paper creature stop motion */
 .hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;height:clamp(620px,calc(100vh - 97px - 72px),820px);isolation:isolate}
 .hero canvas.stage{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero .ph{position:absolute;left:0;top:0;z-index:1;max-width:none;height:auto;opacity:0;pointer-events:none;user-select:none}
 .hero .floor{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 100%);z-index:0}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
@@ -228,6 +229,7 @@ h2.sec{font-size:60px;line-height:1.02;text-align:center;text-wrap:balance}
 .art{border:2px solid #a9d3f7;background:var(--cream);text-decoration:none;display:block;position:relative}
 .art .ill{height:205px;position:relative;overflow:hidden}
 .art .ill canvas{position:absolute;inset:0;width:100%;height:100%}
+.art .ill img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .art{display:flex!important;flex-direction:column}
 .art .tx{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
 .art .more2{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:800 14px var(--sans);letter-spacing:.1em;text-transform:uppercase}
@@ -369,6 +371,10 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 
 <section class="hero" id="hero" aria-label="File without fear">
   <div class="floor"></div>
+  <img class="ph" data-c="dragon" src="img/creature-dragon.webp" alt="" width="1280" height="960">
+  <img class="ph" data-c="scorpion" src="img/creature-scorpion.webp" alt="" width="1280" height="960">
+  <img class="ph" data-c="snake" src="img/creature-cobra.webp" alt="" width="1280" height="960">
+  <img class="ph" data-c="spider" src="img/creature-spider.webp" alt="" width="1280" height="960">
   <canvas class="stage" id="stage" aria-label="Stop motion: a dragon folded from a CRA tax form unfolds into a flat sheet of paper"></canvas>
   <div class="wrap">
     <h1 class="serif"><span>File your taxes</span><span>without <em>fear</em></span></h1>
@@ -515,9 +521,9 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
     <h2 class="sec serif navy-t">Level up your tax knowledge</h2>
     <p class="sub">Stop the tax time terror before it starts. Check out our guides to get prepared.</p>
     <div class="arts" id="arts">
-      <a class="art" href="#" data-c="spider" data-f="T4A" data-cam="0.5,0.5,1.55" data-bg="#f2a8ff" data-sh="" data-name="T4A spider"><div class="ill"><canvas></canvas></div><div class="tx"><h3>2026 tax checklist: Get ready for tax season</h3><p>As we kick off the new year, it’s time to get your business ready for tax filing season. Follow these steps to get your books in shape.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="art" href="#" data-c="spider" data-f="T4A" data-ph="translateY(-4%) scale(1.45)" data-cam="0.5,0.5,1.55" data-bg="#f2a8ff" data-sh="" data-name="T4A spider"><div class="ill"><canvas></canvas></div><div class="tx"><h3>2026 tax checklist: Get ready for tax season</h3><p>As we kick off the new year, it’s time to get your business ready for tax filing season. Follow these steps to get your books in shape.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
       <a class="art" href="#" data-c="hydra" data-f="T2125" data-cam="0.5,0.74,1.55" data-bleed="1" data-bg="#001b65" data-sh="" data-name="Deductions hydra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>The ultimate guide to self-employed tax deductions</h3><p>Everything you need to know about tax deductions for the self-employed, common examples of what you can deduct, and how to maximize those deductions.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-      <a class="art" href="#" data-c="snake" data-f="GST34" data-cam="0.5,0.5,1.5" data-bg="#8a3ffc" data-sh="" data-name="GST/HST cobra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>5 reasons why you should file your taxes ASAP</h3><p>Although filing your taxes might not be top of mind right now, we’ve looked into the top reasons why filing your taxes now can benefit you, your business, and others.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="art" href="#" data-c="snake" data-f="GST34" data-ph="scale(1.3)" data-cam="0.5,0.5,1.5" data-bg="#8a3ffc" data-sh="" data-name="GST/HST cobra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>5 reasons why you should file your taxes ASAP</h3><p>Although filing your taxes might not be top of mind right now, we’ve looked into the top reasons why filing your taxes now can benefit you, your business, and others.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
     </div>
   </div>
 </section>
@@ -1152,17 +1158,38 @@ const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.2, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.58, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.22 };
 const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: null, yaw: -0.42, flatYaw: 0.22 }, heroOpt()));
+/* The photographed paper models (Figma) are what you see while a creature is folded; they cross-fade into the 3D sheet as it starts to unfold,
+   and back again as it refolds. Each photo is scaled and centred onto the 3D model's own box so the hand-off is seamless. bb = the paper's box inside the 1280x960 photo. */
+const PHOTOS = { dragon: { f: 'dragon', bb: [283, 205, 1061, 767] }, scorpion: { f: 'scorpion', bb: [211, 117, 1098, 817] }, snake: { f: 'cobra', bb: [388, 153, 997, 829] }, spider: { f: 'spider', bb: [185, 247, 1106, 813] } };
+const phEls = {}; document.querySelectorAll('#hero img.ph').forEach((el) => (phEls[el.dataset.c] = el));
+let curPh = null;
+function placePhoto(c) {
+  const P = PHOTOS[c], el = phEls[c]; if (!P || !el) { curPh = null; return; }
+  const sv = [scene.o.center, scene.o.centerAmt]; scene.o.center = true; scene.o.centerAmt = 1; scene.draw(0, 0); scene.o.center = sv[0]; scene.o.centerAmt = sv[1];
+  const W = stage.width, H = stage.height, d = stage.getContext('2d').getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) { curPh = null; return; }
+  const kk = stage.getBoundingClientRect().width / W, [bx0, by0, bx1, by1] = P.bb, sc = ((x1 - x0) / (bx1 - bx0) + (y1 - y0) / (by1 - by0)) / 2 * kk;
+  el.style.width = 1280 * sc + 'px'; el.style.left = ((x0 + x1) / 2) * kk - ((bx0 + bx1) / 2) * sc + 'px'; el.style.top = ((y0 + y1) / 2) * kk - ((by0 + by1) / 2) * sc + 'px';
+  curPh = el;
+}
+function fadePhoto(k) {
+  const a = 1 - sstep2(0.03, 0.12, k), b = sstep2(0, 0.07, k);
+  for (const e of Object.values(phEls)) e.style.opacity = e === curPh ? a : 0;
+  stage.style.opacity = curPh ? b : 1;
+}
+const sstep2 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL;
   const i = Math.floor(t / SEG), lt = t - i * SEG, n = (i + 1) % SEQ.length;
   const T1 = HOLD, T2 = T1 + DUR, T3 = T2 + FLAT;
   const refold = lt >= T3, key = refold ? n + 100 : i;
-  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw != null ? c.yaw : -0.42; scene.next(refold ? null : SEQ[n].f); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the next creature`); }
+  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw != null ? c.yaw : -0.42; placePhoto(c.c); scene.next(refold ? null : SEQ[n].f); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the next creature`); }
   const k = lt < T1 ? 0 : lt < T2 ? (lt - T1) / DUR : lt < T3 ? 1 : 1 - (lt - T3) / REFOLD;
   scene.o.texMix = refold ? 0 : Math.max(0, Math.min(1, (lt - T2 - 0.35) / (FLAT - 0.7)));
   const fr = Math.floor(t * 30);
-  scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr);
+  scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr); fadePhoto(Math.max(0, Math.min(1, k)));
   lastF = fr;
 }
 function tick(now) {
@@ -1179,7 +1206,7 @@ const rb = window.__rb = {
   seek(t) { T = t; show(t); },
 };
 window.__pp = rb;
-addEventListener('resize', () => { Object.assign(scene.o, heroOpt()); lastF = -1; show(T); });
+addEventListener('resize', () => { Object.assign(scene.o, heroOpt()); cur = -1; lastF = -1; show(T); });
 show(0);
 const vis = new IntersectionObserver((es) => es.forEach((e) => { if (CLIP) return; if (e.isIntersecting && !reduce) { if (!playing) rb.play(); } else rb.pause(); }), { threshold: 0.15 });
 document.fonts && document.fonts.ready.then(() => show(T));
@@ -1191,6 +1218,8 @@ if (reduce && !CLIP) rb.seek(0);
   document.querySelectorAll('.art').forEach((a) => {
     const ill = a.querySelector('.ill'), cv = a.querySelector('canvas');
     ill.style.background = a.dataset.bg;
+    const PH = PHOTOS[a.dataset.c];
+    if (PH) { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.src = 'img/creature-' + PH.f + '.webp'; im.style.transform = a.dataset.ph || ''; cv.replaceWith(im); return; }
     const cam = (a.dataset.cam || '0.5,0.5,1.95').split(',').map(Number);
     const sc = new Origami.Scene(cv, { creature: a.dataset.c, form: a.dataset.f, shadow: null, cx: cam[0], cy: cam[1], fov: cam[2], center: !a.dataset.bleed, centerY: 0.52, yaw: -0.42, flatYaw: -0.42, sway: 0 });
     const draw = () => sc.draw(0, 0);
