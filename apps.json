@@ -1,5 +1,14 @@
 [
   {
+    "id": "slub-linkedin",
+    "title": "Slub LinkedIn Page",
+    "category": "Mockup",
+    "url": "slub-linkedin/",
+    "thumbnail": "slub-linkedin/thumb.png",
+    "preview": "slub-linkedin/thumb.webp",
+    "alt": "A LinkedIn company page mockup for Slub: a black Slub logo over a three-panel banner (dotted dark panel, the line Reimagining how technology and human creativity intersect, lime slash pattern), the Follow button turns to Following, then the About tab opens with the company description and details."
+  },
+  {
     "id": "lob-mail-call-engravings",
     "title": "Lob Mail Call Engravings",
     "category": "Mockup",
