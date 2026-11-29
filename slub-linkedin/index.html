@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slub LinkedIn Page</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23000000%22/%3E%3Crect x=%2210%22 y=%2212%22 width=%2220%22 height=%2218%22 fill=%22%23a3f23a%22/%3E%3Crect x=%2234%22 y=%2212%22 width=%2220%22 height=%2218%22 fill=%22%23ffffff%22/%3E%3Crect x=%2210%22 y=%2234%22 width=%2220%22 height=%2218%22 fill=%22%23ffffff%22/%3E%3Crect x=%2234%22 y=%2234%22 width=%2220%22 height=%2218%22 fill=%22%23a3f23a%22/%3E%3C/svg%3E">
+<meta name="description" content="A LinkedIn company page mockup for Slub: logo, banner, tagline, follow button, tabs and the About section.">
+<style>
+:root{--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--sans:var(--ui);--li:#0a66c2;--lime:#a3f23a}
+*{box-sizing:border-box;margin:0}
+html{background:#000}
+body{min-height:100dvh;display:flex;flex-direction:column;background:#f4f2ee;color:rgba(0,0,0,.9);font:400 14px/1.4 var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+nav.back{flex:none;display:flex;align-items:center;gap:8px;height:49px;padding:0 20px;background:#000;border-bottom:1px solid #1c1c1c;font:400 13px/1.35 var(--sans);white-space:nowrap;overflow:hidden}
+nav.back a{color:#8d8d8d;text-decoration:none}nav.back a:hover,nav.back a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+nav.back span{color:#6e6e6e}nav.back b{font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){nav.back{padding:0 16px}nav.back .x{display:none}}
+/* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+/* phones: the bar's controls move to a panel (also a nav.back, so the page's own control styles still apply) under the visual */
+html body nav.back.sb-panel{position:static;height:auto;min-height:0;padding:12px 20px;justify-content:center;flex-wrap:wrap;border-bottom:0;border-top:1px solid rgba(255,255,255,.1);white-space:normal;overflow:visible;z-index:auto}
+html body nav.back.sb-panel>div{margin:0;flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0}
+html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-panel):not(:has(>div))>span{display:block}
+.lh{background:#fff;border-bottom:1px solid #e0dfdc;height:52px;display:flex;align-items:center;gap:14px;padding:0 16px}
+.lh .logo{width:34px;height:34px;border-radius:4px;background:var(--li);color:#fff;font:700 21px/34px var(--ui);text-align:center;letter-spacing:-1px;flex:none}
+.lh .search{background:#edf3f8;border-radius:4px;height:34px;width:280px;padding:0 12px;display:flex;align-items:center;font-size:14px;color:rgba(0,0,0,.6)}
+.lh .ico{margin-left:auto;display:flex;gap:26px}
+.lh .ico div{display:flex;flex-direction:column;align-items:center;font-size:12px;color:rgba(0,0,0,.6);gap:1px}
+.lh .ico i{width:22px;height:22px;border-radius:5px;background:rgba(0,0,0,.45)}
+.lh .ico .on{color:#000}.lh .ico .on i{background:#000}
+main{width:100%;max-width:1128px;margin:24px auto 40px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.pn{background:#fff;border:1px solid #e0dfdc;border-radius:8px;overflow:hidden}
+.cover{aspect-ratio:1128/191;background:#fff;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.id{position:relative;padding:0 24px 0}
+.av{width:128px;height:128px;border-radius:4px;border:4px solid #fff;margin-top:-64px;background:#000;display:block;position:relative;box-shadow:0 0 0 1px #e0dfdc}
+.id h1{font:600 24px/1.25 var(--ui);margin-top:12px}
+.id .tag{font-size:16px;line-height:1.4;margin-top:2px}
+.id .meta{font-size:14px;color:rgba(0,0,0,.6);margin-top:6px}
+.id .meta a{color:var(--li);font-weight:600;text-decoration:none}
+.btns{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}
+.btn{height:36px;padding:0 16px;border-radius:18px;font:600 16px var(--ui);border:1px solid var(--li);color:var(--li);background:#fff;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.btn.pri{background:var(--li);color:#fff}
+.btn.pri:hover{background:#004182}.btn:not(.pri):hover{background:#e8f3ff}
+.btn.pri.on{background:#fff;color:var(--li)}
+.btn.pri.on:hover{background:#e8f3ff}
+.tabs{display:flex;gap:4px;padding:0 12px;border-top:1px solid #e0dfdc;overflow-x:auto}
+.tabs button{border:0;background:none;padding:14px 12px 12px;font:600 16px var(--ui);color:rgba(0,0,0,.6);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button:hover{color:#000}
+.tabs button.on{color:#057642;border-bottom-color:#057642}
+.sec{padding:20px 24px;margin-top:8px}
+.sec h2{font:600 20px/1.3 var(--ui);margin-bottom:8px}
+.sec p{font-size:16px;line-height:1.5;white-space:pre-line}
+.sec dl{margin-top:16px;display:grid;grid-template-columns:140px 1fr;gap:12px 16px;font-size:15px}
+.sec dt{font-weight:600}.sec dd{color:rgba(0,0,0,.9)}.sec dd a{color:var(--li);text-decoration:none;font-weight:600}
+.post{padding:16px 24px}
+.post .h{display:flex;gap:8px;align-items:center}
+.post .h img{width:48px;height:48px;border-radius:2px}
+.post .h b{display:block;font-size:15px}.post .h small{color:rgba(0,0,0,.6);font-size:13px}
+.post p{margin:12px 0;font-size:15px}
+.post .im{margin:0 -24px;aspect-ratio:2000/367;overflow:hidden}.post .im img{width:100%;display:block}
+.panel[hidden]{display:none}
+.side .pn{padding:14px 16px}
+.side h3{font:600 16px var(--ui);margin-bottom:12px}
+.side .row{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}
+.side .row i{width:48px;height:48px;border-radius:2px;flex:none;display:grid;place-items:center;font:700 14px var(--ui);color:#fff;font-style:normal}
+.side .row b{display:block;font-size:14px;line-height:1.3}.side .row small{display:block;color:rgba(0,0,0,.6);font-size:12.5px;line-height:1.3}
+.side .row button{margin-top:6px;height:28px;padding:0 12px;border-radius:14px;border:1px solid rgba(0,0,0,.6);background:none;font:600 14px var(--ui);color:rgba(0,0,0,.6)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.lh .search,.lh .ico{display:none}}
+@media(max-width:640px){main{margin-top:0;padding:0}.pn{border-radius:0;border-left:0;border-right:0}.id{padding:0 16px}.av{width:96px;height:96px;margin-top:-48px}.sec,.post{padding:16px}.sec dl{grid-template-columns:1fr;gap:2px}.sec dd{margin-bottom:10px}.post .im{margin:0 -16px}.lh{padding:0 12px}}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Slub LinkedIn Page</b></nav>
+<header class="lh"><div class="logo">in</div><div class="search">Search</div><div class="ico"><div class="on"><i></i>Home</div><div><i></i>My Network</div><div><i></i>Jobs</div><div><i></i>Messaging</div><div><i></i>Me</div></div></header>
+<main>
+<div>
+<section class="pn">
+<div class="cover"><img src="cover.webp" alt="Slub banner: a dotted dark panel, the line Reimagining how technology and human creativity intersect, and a lime panel of slashes"></div>
+<div class="id">
+<img class="av" src="logo.png" alt="Slub logo">
+<h1>Slub</h1>
+<div class="tag">Reimagining how technology and human creativity intersect</div>
+<div class="meta">Software Development · Creative AI tools · <a href="#" onclick="return false">12,480 followers</a> · 11-50 employees</div>
+<div class="btns"><button class="btn pri" id="follow" aria-pressed="false">+ Follow</button><button class="btn">Visit website ↗</button><button class="btn">Message</button></div>
+</div>
+<div class="tabs" role="tablist"><button class="on" data-t="home" role="tab">Home</button><button data-t="about" role="tab">About</button><button data-t="posts" role="tab">Posts</button><button role="tab">Jobs</button><button role="tab">People</button></div>
+</section>
+
+<div class="panel" id="p-home">
+<section class="pn sec"><h2>Overview</h2><p>Slub builds expressive AI tools that give creators, studios, and brands new ways to shape ideas and bring visual stories to life. We focus on intuitive craft so people can move from raw concept to finished work without friction.</p></section>
+</div>
+<div class="panel" id="p-about" hidden>
+<section class="pn sec"><h2>About</h2><p>Slub builds expressive AI tools that give creators, studios, and brands new ways to shape ideas and bring visual stories to life. We focus on intuitive craft so people can move from raw concept to finished work without friction.</p>
+<dl><dt>Website</dt><dd><a href="#" onclick="return false">slub.ai</a></dd><dt>Industry</dt><dd>Software Development</dd><dt>Company size</dt><dd>11-50 employees</dd><dt>Specialties</dt><dd>AI tools, Creative software, Visual storytelling, Generative media</dd></dl></section>
+</div>
+<div class="panel" id="p-posts" hidden>
+<section class="pn post"><div class="h"><img src="logo.png" alt=""><div><b>Slub</b><small>12,480 followers · 2d</small></div></div><p>Reimagining how technology and human creativity intersect. More soon.</p><div class="im"><img src="cover.webp" alt=""></div></section>
+</div>
+</div>
+<aside class="side">
+<section class="pn"><h3>Pages people also viewed</h3>
+<div class="row"><i style="background:#1d1d1b">Rn</i><div><b>Runwell</b><small>Software Development<br>41,203 followers</small><button>+ Follow</button></div></div>
+<div class="row"><i style="background:#6a4cff">Pl</i><div><b>Plinth Studio</b><small>Design Services<br>8,917 followers</small><button>+ Follow</button></div></div>
+<div class="row"><i style="background:#e4572e">Fk</i><div><b>Fieldkit</b><small>Technology, Information and Internet<br>23,556 followers</small><button>+ Follow</button></div></div>
+</section>
+</aside>
+</main>
+<script>
+const CLIP=location.hash==='#clip';
+if(CLIP)document.body.classList.add('clip');
+const fb=document.getElementById('follow'),tabs=[...document.querySelectorAll('.tabs button[data-t]')];
+function follow(on){on=on===undefined?fb.getAttribute('aria-pressed')!=='true':on;fb.setAttribute('aria-pressed',on);fb.classList.toggle('on',on);fb.textContent=on?'✓ Following':'+ Follow'}
+function tab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));['home','about','posts'].forEach(k=>document.getElementById('p-'+k).hidden=k!==t)}
+fb.onclick=()=>follow();
+tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
+window.__sl={follow,tab};
+</script>
+</body>
+</html>

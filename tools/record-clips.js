@@ -25,6 +25,14 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  // Slub LinkedIn page: the company page with its three-panel banner and logo; Follow is clicked and turns to Following, then the About tab opens with the full details
+  'slub-linkedin': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 62, run: async (p) => {
+    const t0 = Date.now();
+    await at(t0, 1400, () => p.evaluate(() => window.__sl.follow(true)));
+    await at(t0, 3400, () => p.evaluate(() => window.__sl.tab('about')));
+    await at(t0, 5200, () => p.evaluate(() => window.__sl.tab('home')));
+    await sleep(900);
+  } },
   // Lob Mail Call Engravings, the Mail Call front page in three versions side by side, each with a different engraving in the postage stamp (printer, train, type case): level at first, then each page lifts in turn
   'lob-mail-call-engravings': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 2500, q: 42, run: async (p) => {
     const t0 = Date.now(), show = (i) => p.evaluate((n) => window.__ev.show(n), i);
