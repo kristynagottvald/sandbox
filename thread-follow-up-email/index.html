@@ -63,8 +63,10 @@ a{color:inherit}
 
 /* panel: solid cream, inset so the grid shows as stubs at both edges */
 .panel{background:var(--cream);margin:0 16px;padding:38px 24px 8px}
-.blk{padding-bottom:36px;margin-bottom:34px;border-bottom:1.5px solid var(--ink)}
-.blk:last-child{border-bottom:0;margin-bottom:0}
+/* each block's rule runs along the top of its label and out to the panel edge, so label and line are one shape */
+.blk{position:relative;margin-bottom:46px}
+.blk::before{content:"";position:absolute;top:0;left:0;right:-24px;height:1.5px;background:var(--ink)}
+.blk:last-child{margin-bottom:0}
 .eb{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 8px 5px;font:700 10.5px/1.25 var(--sans);letter-spacing:.17em;text-transform:uppercase}
 .blk h3{font:400 40px/.96 var(--serif);margin:18px 0 22px}
 .blk p{font:500 16px/1.62 var(--sans)}
