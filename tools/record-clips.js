@@ -220,6 +220,14 @@ const APPS = {
     await at(t0, 4000, () => to('#community', -120));
     await at(t0, 5200, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
   } },
+  // the post-conference email opens on its masthead tabs and yellow hero, then scrolls through the greeting, the keynote picture resolving out of its blur inside the scalloped cut-out, the arch cut-out and the closing card
+  'thread-follow-up-email': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 45, run: async (p) => {
+    const t0 = Date.now(), to = (sel, off) => p.evaluate(([s, o]) => window.scrollTo({ top: document.querySelector(s).getBoundingClientRect().top + scrollY - 90 + o, behavior: 'smooth' }), [sel, off]);
+    await at(t0, 900, () => to('.hi', 0));
+    await at(t0, 2000, () => to('.blk', 0));
+    await at(t0, 3600, () => to('.blk:nth-child(2)', 40));
+    await at(t0, 5000, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
+  } },
   // starts on the tile mosaic hero, then opens the Badges tile (it grows to fill the screen), the Thread logo shrinks it back, and the Motion tile opens and shrinks back
   'thread-brand-guidelines': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1800, q: 55, run: async (p) => {
     const t0 = Date.now(), k = (sel) => domClick(p, sel);

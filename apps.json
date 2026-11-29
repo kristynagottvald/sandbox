@@ -1,5 +1,14 @@
 [
   {
+    "id": "thread-follow-up-email",
+    "title": "Thread Follow-up Email",
+    "category": "Email",
+    "url": "thread-follow-up-email/",
+    "thumbnail": "thread-follow-up-email/thumb.png",
+    "preview": "thread-follow-up-email/thumb.webp",
+    "alt": "A mobile-width Thread 2026 follow-up email on a yellow grid: a black Thread Team mail header, a masthead with a filled black Thread 2026 tab and an outlined recapped tab standing on a thick black bar, a yellow hero reading The talking isn't over with sweeping hairlines, then a hairline-grid body that scrolls past a keynote photo resolving from a blur inside a scalloped cut-out with frosted strips, an arch cut-out portrait and a black Let's talk again card."
+  },
+  {
     "id": "postmark-landing-mockup",
     "title": "Postmark Landing Mockup",
     "category": "Mockup",
