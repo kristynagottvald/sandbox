@@ -26,3 +26,7 @@ Add an entry to the `APPS` table in `record-clips.js`:
 - `ready`: extra milliseconds to wait before recording, for apps that need time to start.
 
 Then add the app to `apps.json` with `thumbnail` (`thumb.png`) and `preview` (`thumb.webp`).
+
+## Fitting the Wave creature models to the photos
+
+`wave-file-without-fear/index.html` builds its four 3D paper creatures from the `SPECS` table (key points in pixels of the Figma photos in `wave-file-without-fear/img/creature-*.webp`). `fit-origami.js` adjusts those points, limb widths and panel folds with a bounded random search to maximise the silhouette overlap between the folded 3D sheet and the photo, in the hero's camera view. Run it once per creature (about 3 minutes for 1800 iterations), then paste the numbers from the `fit_<name>.json` it writes into `SPECS`.
