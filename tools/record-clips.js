@@ -59,7 +59,7 @@ const APPS = {
     await p.evaluate(() => window.__rb.play({ from: 12.4, speed: 1.05, loop: false, to: 18.35 }));
     await sleep(5800);
   } },
-  'wave-file-without-fear': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1200, q: 44, run: async (p) => {
+  'wave-file-without-fear': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1200, q: 44, http: true, run: async (p) => {
     await p.evaluate(() => window.__rb.seek(8.4));
     await sleep(700);
     await p.evaluate(() => window.__rb.play({ from: 8.4, speed: 1.05, loop: false, to: 14.35 }));
