@@ -220,7 +220,7 @@ const APPS = {
     await at(t0, 4000, () => to('#community', -120));
     await at(t0, 5200, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
   } },
-  // the post-conference email opens on its masthead tabs and yellow hero, then scrolls through the greeting, the keynote picture resolving out of its blur inside the scalloped cut-out, the arch cut-out and the closing card
+  // the post-conference email opens on its masthead tabs and yellow hero, then scrolls through the greeting, the photos resolving out of their blur inside the scalloped and arch cut-outs and swapping on a loop and the closing card
   'thread-follow-up-email': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 45, run: async (p) => {
     const t0 = Date.now(), to = (sel, off) => p.evaluate(([s, o]) => window.scrollTo({ top: document.querySelector(s).getBoundingClientRect().top + scrollY - 90 + o, behavior: 'smooth' }), [sel, off]);
     await at(t0, 900, () => to('.hi', 0));
