@@ -44,6 +44,7 @@ h2.sec{font-size:60px;line-height:1.02;text-align:center;text-wrap:balance}
 /* HERO (new): full-bleed blue, paper creature stop motion */
 .hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;height:clamp(620px,calc(100vh - 97px - 72px),820px);isolation:isolate}
 .hero canvas.stage{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero .ph{position:absolute;left:0;top:0;z-index:1;max-width:none;height:auto;opacity:0;pointer-events:none;user-select:none}
 .hero .floor{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 100%);z-index:0}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
@@ -228,6 +229,7 @@ h2.sec{font-size:60px;line-height:1.02;text-align:center;text-wrap:balance}
 .art{border:2px solid #a9d3f7;background:var(--cream);text-decoration:none;display:block;position:relative}
 .art .ill{height:205px;position:relative;overflow:hidden}
 .art .ill canvas{position:absolute;inset:0;width:100%;height:100%}
+.art .ill img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .art{display:flex!important;flex-direction:column}
 .art .tx{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
 .art .more2{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:800 14px var(--sans);letter-spacing:.1em;text-transform:uppercase}
@@ -369,6 +371,10 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 
 <section class="hero" id="hero" aria-label="File without fear">
   <div class="floor"></div>
+  <img class="ph" data-c="dragon" src="img/creature-dragon.webp" alt="" width="1280" height="960">
+  <img class="ph" data-c="scorpion" src="img/creature-scorpion.webp" alt="" width="1280" height="960">
+  <img class="ph" data-c="snake" src="img/creature-cobra.webp" alt="" width="1280" height="960">
+  <img class="ph" data-c="spider" src="img/creature-spider.webp" alt="" width="1280" height="960">
   <canvas class="stage" id="stage" aria-label="Stop motion: a dragon folded from a CRA tax form unfolds into a flat sheet of paper"></canvas>
   <div class="wrap">
     <h1 class="serif"><span>File your taxes</span><span>without <em>fear</em></span></h1>
@@ -515,9 +521,9 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
     <h2 class="sec serif navy-t">Level up your tax knowledge</h2>
     <p class="sub">Stop the tax time terror before it starts. Check out our guides to get prepared.</p>
     <div class="arts" id="arts">
-      <a class="art" href="#" data-c="spider" data-f="T4A" data-cam="0.5,0.5,1.3" data-bg="#f2a8ff" data-sh="" data-name="T4A spider"><div class="ill"><canvas></canvas></div><div class="tx"><h3>2026 tax checklist: Get ready for tax season</h3><p>As we kick off the new year, it’s time to get your business ready for tax filing season. Follow these steps to get your books in shape.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="art" href="#" data-c="spider" data-f="T4A" data-ph="translateY(-4%) scale(1.45)" data-cam="0.5,0.5,1.55" data-bg="#f2a8ff" data-sh="" data-name="T4A spider"><div class="ill"><canvas></canvas></div><div class="tx"><h3>2026 tax checklist: Get ready for tax season</h3><p>As we kick off the new year, it’s time to get your business ready for tax filing season. Follow these steps to get your books in shape.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
       <a class="art" href="#" data-c="hydra" data-f="T2125" data-cam="0.5,0.74,1.55" data-bleed="1" data-bg="#001b65" data-sh="" data-name="Deductions hydra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>The ultimate guide to self-employed tax deductions</h3><p>Everything you need to know about tax deductions for the self-employed, common examples of what you can deduct, and how to maximize those deductions.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-      <a class="art" href="#" data-c="snake" data-f="GST34" data-cam="0.5,0.5,2.2" data-bg="#8a3ffc" data-sh="" data-name="GST/HST cobra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>5 reasons why you should file your taxes ASAP</h3><p>Although filing your taxes might not be top of mind right now, we’ve looked into the top reasons why filing your taxes now can benefit you, your business, and others.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="art" href="#" data-c="snake" data-f="GST34" data-ph="scale(1.3)" data-cam="0.5,0.5,1.5" data-bg="#8a3ffc" data-sh="" data-name="GST/HST cobra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>5 reasons why you should file your taxes ASAP</h3><p>Although filing your taxes might not be top of mind right now, we’ve looked into the top reasons why filing your taxes now can benefit you, your business, and others.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
     </div>
   </div>
 </section>
@@ -612,6 +618,85 @@ function tube(f, v, w, wn, open = 0.86) {
 const pleat = (i) => (i % 2 ? 1.07 : 0.93);
 const pleatX = (i) => (i % 2 ? 1.2 : 0.8); // sharper, more angular pleats
 
+/* ---------- rigs: a creature built from rigid-looking parts, like a real folded model ----------
+   The sheet (a square grid) is tiled into rectangles, one per body part. Each part maps its own
+   (a, b) in 0..1 to a faceted limb (angular tube along a polyline), a faceted dome or a flat panel.
+   Key points are read straight off the photographed models (pixel coordinates), so the folded shape
+   follows the reference. The unfold engine below is unchanged. */
+const lerpN = (arr, a) => { const g = clamp(a) * (arr.length - 1), k = Math.min(arr.length - 2, Math.floor(g)); return mix(arr[k], arr[k + 1], g - k); };
+// piecewise-linear path with mitred frames; a is uniform per segment so cell rows line up with the bends
+function path(pts, n0) {
+  const n = pts.length - 1, T = [], VT = [], N = [], B = [];
+  for (let k = 0; k < n; k++) T.push(V.norm(V.sub(pts[k + 1], pts[k])));
+  pts.forEach((_, k) => VT.push(k === 0 ? T[0] : k === n ? T[n - 1] : V.norm(V.add(T[k - 1], T[k]))));
+  let nn = V.norm(V.sub(n0, V.mul(VT[0], V.dot(n0, VT[0]))));
+  VT.forEach((t, k) => { nn = V.norm(V.sub(nn, V.mul(t, V.dot(nn, t)))); N.push(nn); B.push(V.cross(nn, t)); });
+  return {
+    at(a) {
+      const g = clamp(a) * n, k = Math.min(n - 1, Math.floor(g)), t = g - k;
+      return { p: V.lerp(pts[k], pts[k + 1], t), n: V.norm(V.lerp(N[k], N[k + 1], t)), b: V.norm(V.lerp(B[k], B[k + 1], t)) };
+    },
+  };
+}
+// a point on the perimeter of a regular n-gon (b in 0..1): straight edges between corners, so tubes get flat faces
+function ngon(b, n, ph) {
+  const g = b * n, k = Math.floor(g), t = g - k, a0 = ph + (k / n) * 2 * Math.PI, a1 = ph + ((k + 1) / n) * 2 * Math.PI;
+  return [mix(Math.cos(a0), Math.cos(a1), t), mix(Math.sin(a0), Math.sin(a1), t)];
+}
+// faceted tapered tube along a polyline. radii: one per path point. ry squashes the second axis (flat limbs).
+function limb(pts, radii, sides, o = {}) {
+  const P = path(pts, o.n0 || [0, 0, 1]), ph = o.ph == null ? Math.PI / sides : o.ph, ry = o.ry == null ? 1 : o.ry, pl = o.pleat;
+  return { T: 1, f(a, b) {
+    const f = P.at(a), q = ngon(b, sides, ph);
+    let r = lerpN(radii, a); if (pl) r *= 1 + pl[1] * (Math.round(a * pl[0] * 2) % 2 ? -1 : 1);
+    return V.add(f.p, V.add(V.mul(f.b, q[0] * r), V.mul(f.n, q[1] * r * ry)));
+  } };
+}
+// flat folded panel (bilinear between four corners, a triangle if two corners coincide) with a crease down the middle
+function panel(c00, c01, c10, c11, fold = 0, o = {}) {
+  const N = V.norm(V.cross(V.sub(c01, c00), V.sub(c10, c00)));
+  return { T: o.T, f(a, b) {
+    const top = V.lerp(c00, c01, b), bot = V.lerp(c10, c11, b);
+    return V.add(V.lerp(top, bot, a), V.mul(N, fold * (1 - Math.abs(2 * b - 1)) * (1 - 0.4 * a)));
+  } };
+}
+// faceted ellipsoid: lat rings joined by straight bands (nl), n-gon around (ns); axis e1 runs pole to pole
+function dome(C, e1, e2, e3, ra, rb, rc, nl, ns, ph = 0, lat = [0, 1]) {
+  const ring = (k, b) => { const th = (lat[0] + (lat[1] - lat[0]) * (k / nl)) * Math.PI, q = ngon(b, ns, ph), s = Math.sin(th); return V.add(V.add(C, V.mul(e1, ra * Math.cos(th))), V.add(V.mul(e2, rb * s * q[0]), V.mul(e3, rc * s * q[1]))); };
+  return { f(a, b) { const g = clamp(a) * nl, k = Math.min(nl - 1, Math.floor(g)); return V.lerp(ring(k, b), ring(k + 1, b), g - k); } };
+}
+// tiles the grid: shelves of parts, each [id, width], with a shelf height; widths and heights are weights
+function rig(nu, nv, shelves, parts, o = {}) {
+  const H = shelves.reduce((s, sh) => s + sh.h, 0), rect = {}, owner = Array.from({ length: nu }, () => new Array(nv));
+  let i0 = 0, acc = 0;
+  for (const sh of shelves) {
+    acc += sh.h; const i1 = Math.round((acc / H) * nu), W = sh.c.reduce((s, c) => s + c[1], 0); let aw = 0, j0 = 0;
+    for (const [id, w] of sh.c) {
+      aw += w; const j1 = Math.round((aw / W) * nv); rect[id] = [i0, i1, j0, j1];
+      for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) owner[i][j] = id;
+      j0 = j1;
+    }
+    i0 = i1;
+  }
+  const lo = (x, x0, x1) => clamp((x - x0) / (x1 - x0));
+  return Object.assign({ nu, nv, unfoldFrom: [0.5, 0.5], smooth: true, rigid: true, init() {},
+    pose(u, v, ii, jj, ccu, ccv) {
+      // the rig is laid out transposed: its columns run down the printed form, so the printed lines cross each limb as on the real models
+      const i = jj, j = ii, cu = ccv, cv = ccu;
+      const id = owner[Math.min(nu - 1, Math.floor(cu * nu))][Math.min(nv - 1, Math.floor(cv * nv))], [i0, i1, j0, j1] = rect[id], P = parts[id];
+      return P.f(P.T ? lo(j, j0, j1) : lo(i, i0, i1), P.T ? lo(i, i0, i1) : lo(j, j0, j1), i, j);
+    } }, o, o.unfoldFrom ? { unfoldFrom: [o.unfoldFrom[1], o.unfoldFrom[0]] } : {});
+}
+// photo pixels -> world: P(px, py, depth). The camera looks down about 0.36 rad, so nearer points are lowered on screen; undo that here.
+function mapper(cx, gy, s) {
+  const P = (px, py, z = 0) => { const zw = z * s; return [(px - cx) * s, ((gy - py) * s + zw * 0.352) / 0.936, zw]; };
+  P.pts = (a) => a.map((q) => P(q[0], q[1], q[2]));
+  P.r = (a) => a.map((r) => r * s);
+  P.limb = (pts, radii, sides, o) => limb(P.pts(pts), P.r(radii), sides, o);
+  P.panel = (a, b, c, d, fold, o) => panel(P(...a), P(...b), P(...c), P(...d), fold * s, o);
+  return P;
+}
+
 /* ---------- creatures ---------- */
 function lotusShape(petals, rings, notch) {
   return {
@@ -629,74 +714,6 @@ function lotusShape(petals, rings, notch) {
   };
 }
 const CREATURES = {
-  dragon: {
-    // three-headed origami dragon: tall flat-folded necks with angular heads, two upright diamond wings,
-    // a low crouched body on small legs and a long tail trailing along the ground
-    nu: 30, nv: 15, unfoldFrom: [1, 0.5],
-    init() {
-      const neck = (x, z, top, lean) => spine([[x + 0.3, top, z], [x + 0.08, top + 0.03, z], [x, top - 0.12, z], [x + lean, top - 0.55, z * 0.85], [x * 0.6 + 0.05, 0.6, z * 0.5]], [0, 0, 1], 160);
-      this.necks = [neck(-0.32, 0.2, 1.42, 0.02), neck(0.02, -0.06, 1.62, -0.02), neck(0.34, 0.1, 1.38, 0.04)];
-      this.tail = spine([[-0.12, 0.38, 0], [-0.5, 0.2, 0.04], [-0.85, 0.1, -0.02], [-1.2, 0.05, 0.03], [-1.55, 0.02, 0]], [0, 1, 0]);
-    },
-    pose(u, v, i, j, cu, cv) { // mirrored so the dragon faces left; the paper is mirrored too so its print still reads
-      const q = this._pose(u, 1 - v, i, this.nv - j, cu, 1 - cv); return [-q[0], q[1], q[2]];
-    },
-    _pose(u, v, i, j, cu, cv) {
-      const SPLIT = 0.44, BODY = 0.6;
-      if (cu < SPLIT) { // necks + heads (head is the horizontal run at the top of each neck)
-        const k = Math.min(2, Math.floor(cv * 3)), vv = clamp((v - k / 3) * 3), s = clamp(u / SPLIT);
-        const f = this.necks[k].at(s), head = s < 0.28;
-        const w = (head ? mix(0.02, 0.13, Math.min(1, s / 0.16)) : 0.1) * pleat(i), wn = head ? 0.04 : 0.035;
-        let p = tube(f, vv, w, wn, 0.9);
-        if (head && Math.abs(vv - 0.5) < 0.2 && s > 0.12) p = V.add(p, [0, 0.07, 0]); // crest
-        return p;
-      }
-      if (cu < BODY) {
-        const a = (u - SPLIT) / (BODY - SPLIT), side = cv < 0.3 ? 1 : cv > 0.7 ? -1 : 0;
-        if (side) { // upright diamond wings, flat panels rising up and back
-          const t = side > 0 ? (0.3 - v) / 0.3 : (v - 0.7) / 0.3;
-          const root = [-0.02 - a * 0.26, 0.55, side * 0.12], span = [-0.46, 0.86, side * 0.3], chord = [-0.5, -0.12, 0];
-          const len = Math.max(0, 1 - Math.abs(t - 0.38) / 0.62); // diamond: widest a third of the way out
-          return V.add(root, V.add(V.mul(span, t), V.mul(chord, (a - 0.5) * len + 0.2 * t)));
-        }
-        const x = mix(0.34, -0.14, a), vv = (v - 0.3) / 0.4, ph = (vv - 0.5) * Math.PI * 1.6;
-        return [x, 0.4 + Math.cos(ph) * 0.18 + (i % 2 ? 0.02 : -0.01), Math.sin(ph) * 0.2];
-      }
-      const a = (u - BODY) / (1 - BODY), f = this.tail.at(a);
-      if (a < 0.2 && (cv < 0.22 || cv > 0.78)) { // back legs
-        const side = cv < 0.5 ? 1 : -1, t = side > 0 ? (0.22 - v) / 0.22 : (v - 0.78) / 0.22, root = f.p;
-        return V.lerp(root, [root[0] + 0.12, 0.0, side * 0.2], t);
-      }
-      const w = mix(0.15, 0.012, Math.pow(a, 0.8)) * pleatX(i);
-      return tube(f, v, w, w * 0.45, 0.85);
-    },
-  },
-  snake: {
-    nu: 34, nv: 10, unfoldFrom: [1, 0.5],
-    init() {
-      const pts = [[-0.08, 1.38, 0.52], [-0.18, 1.34, 0.32], [-0.2, 1.1, 0.12], [-0.08, 0.7, 0.04], [0.12, 0.36, 0.02]];
-      const c = [0.05, 0, -0.1];
-      for (let k = 0; k <= 22; k++) {
-        const q = k / 22, th = 0.9 + q * Math.PI * 2 * 1.55, r = 0.2 + q * 0.72;
-        pts.push([c[0] + Math.cos(th) * r, 0.1 + (1 - q) * 0.2, c[2] + Math.sin(th) * r * 0.8]);
-      }
-      this.sp = spine(pts, [1, 0, 0], 400);
-    },
-    width(u) {
-      if (u < 0.03) return mix(0.03, 0.11, u / 0.03);
-      if (u < 0.06) return 0.11;
-      if (u < 0.17) return mix(0.11, 0.2, Math.sin(((u - 0.06) / 0.11) * Math.PI)); // hood
-      if (u < 0.3) return mix(0.08, 0.1, (u - 0.17) / 0.13);
-      return mix(0.1, 0.01, Math.pow((u - 0.3) / 0.7, 1.4));
-    },
-    pose(u, v, i, j) {
-      const f = this.sp.at(u), w = this.width(u) * pleat(i);
-      const hood = u > 0.05 && u < 0.18 ? 0.45 : 1;
-      let p = tube(f, v, w * hood, w, 0.82);
-      if (i === 0) p = V.add(p, V.mul(f.t, -0.06));
-      return p;
-    },
-  },
   hydra: {
     nu: 30, nv: 15, unfoldFrom: [1, 0.5],
     init() {
@@ -715,59 +732,6 @@ const CREATURES = {
       return p;
     },
   },
-  scorpion: {
-    nu: 30, nv: 12, unfoldFrom: [1, 0.5],
-    init() {
-      // low segmented body facing left, tail arching up over the back with the sting pointing forward
-      this.sp = spine([[-0.78, 0.16, 0], [-0.55, 0.2, 0], [-0.2, 0.24, 0], [0.22, 0.24, 0], [0.55, 0.34, 0], [0.76, 0.66, 0], [0.74, 1.04, 0], [0.5, 1.3, 0], [0.18, 1.3, 0], [0.0, 1.12, 0]], [0, 0, 1], 300);
-    },
-    width(u) {
-      if (u < 0.04) return mix(0.08, 0.15, u / 0.04);
-      if (u < 0.12) return 0.16;
-      if (u < 0.42) return 0.23;
-      if (u < 0.9) return mix(0.12, 0.07, (u - 0.42) / 0.48);
-      if (u < 0.96) return 0.1; // venom bulb
-      return mix(0.1, 0.01, (u - 0.96) / 0.04);
-    },
-    pose(u, v, i, j, cu, cv) {
-      const band = 0.2, side = cv < band ? 1 : cv > 1 - band ? -1 : 0;
-      const sq = (x) => (x < 0.42 ? 0.55 : 1); // flatter body, round tail
-      if (side && cu < 0.15) { // pincers: arms reach forward, then broad claws
-        const a = side > 0 ? (band - v) / band : (v - (1 - band)) / band, root = tube(this.sp.at(0.12), side > 0 ? band : 1 - band, 0.16, 0.16, 0.8);
-        const uu = u / 0.15, arm = [-0.42 * a - 0.12 * a * a, 0.08 * Math.sin(Math.PI * a), side * (0.32 * a)];
-        const claw = a > 0.55 ? (a - 0.55) / 0.45 : 0;
-        return V.add(root, V.add(arm, [-(uu - 0.5) * 0.2 * (1 + claw * 1.4), (uu - 0.5) * 0.05, side * (uu - 0.5) * 0.3 * claw]));
-      }
-      if (side && cu > 0.16 && cu < 0.46) { // eight legs, four per side
-        const n = Math.min(3, Math.floor((cu - 0.16) / 0.075)), c = 0.16 + (n + 0.5) * 0.075, uu = c + (u - c) * 0.35;
-        const a = side > 0 ? (band - v) / band : (v - (1 - band)) / band, f = this.sp.at(uu), root = tube(f, side > 0 ? band : 1 - band, 0.23 * 0.55, 0.23, 0.8);
-        const out = 0.62 + n * 0.04, sweep = (n - 1.5) * 0.18;
-        return [root[0] + (sweep - 0.05) * a, root[1] * (1 - a) + Math.sin(Math.PI * a) * 0.22, root[2] + side * out * a];
-      }
-      const f = this.sp.at(u), w = this.width(u) * pleatX(i);
-      let p = tube(f, v, w * (u < 0.42 ? 0.55 : 1), w, 0.82);
-      if (u > 0.95 && j === this.nv / 2) p = V.add(p, V.mul(f.t, 0.12)); // the sting
-      if (i === 0) p = V.add(p, V.mul(f.t, -0.05));
-      return p;
-    },
-  },
-  spider: {
-    nu: 24, nv: 24, unfoldFrom: [0.5, 0.5],
-    init() {},
-    pose(u, v, i, j, cu, cv) {
-      const x = v - 0.5, y = u - 0.5, s = Math.min(1, Math.max(Math.abs(x), Math.abs(y)) * 2), th = Math.atan2(y, x);
-      const cs = Math.max(Math.abs(cv - 0.5), Math.abs(cu - 0.5)) * 2, cth = Math.atan2(cu - 0.5, cv - 0.5);
-      if (cs < 0.36) { // body: a faceted dome (abdomen behind a smaller head)
-        const r = s / 0.36, back = Math.cos(th) > 0 ? 1 : 0.62;
-        return [Math.cos(th) * r * 0.5 * back + 0.08, 0.5 + 0.32 * Math.sqrt(Math.max(0, 1 - r * r)) * back + ((i + j) % 2 ? 0.02 : 0), Math.sin(th) * r * 0.36];
-      }
-      // eight arched legs, one per sector, knees high, feet on the ground
-      const sec = Math.floor(((cth + Math.PI) / (2 * Math.PI)) * 8) % 8, c = -Math.PI + (sec + 0.5) * (Math.PI / 4);
-      const a = (s - 0.36) / 0.64, dth = Math.atan2(Math.sin(th - c), Math.cos(th - c)) * 0.3 * (1 - 0.6 * a), ang = c + dth;
-      const R = 0.42 + a * 1.0, H = a < 0.42 ? 0.5 + (a / 0.42) * 0.55 : 1.05 * (1 - (a - 0.42) / 0.58);
-      return [Math.cos(ang) * R * 1.05 + 0.08, H + ((i + j) % 2 ? 0.03 : -0.01) * a, Math.sin(ang) * R * 0.78];
-    },
-  },
 
   lotus: lotusShape(8, [[0, 0.36, 0.0, 0.34, 0.02, 1.05, 0, 2.2], [0.36, 0.7, 0.12, 0.78, 0.04, 0.72, Math.PI / 8, 1.6], [0.7, 1, 0.22, 1.18, 0.03, 0.3, 0, 1.25]], 0.42),
   // water lily: five broad, pointed petals per ring, opened wide and low
@@ -776,6 +740,119 @@ const CREATURES = {
   lotus3: lotusShape(12, [[0, 0.4, 0.0, 0.2, 0.02, 1.2, 0, 2.6], [0.4, 0.72, 0.1, 0.48, 0.04, 1.0, Math.PI / 12, 2.0], [0.72, 1, 0.2, 0.92, 0.03, 0.58, 0, 1.5]], 0.3),
 
 };
+
+/* ---------- the four photographed models ---------- */
+Object.assign(CREATURES, {
+  // dragon: single head with two horns and an open jaw on a tall neck, two swept wings, four legs, tail flicking up
+  dragon: (() => {
+    const P = mapper(540, 610, 0.0032), L = P.limb, leg = (pts, r) => L(pts, r.map((x) => x * 1.35), 4, { ry: 1 });
+    return rig(30, 30, [
+      { h: 12, c: [['torso', 12], ['neck', 8], ['tail', 16]] },
+      { h: 8, c: [['skull', 8], ['jaw', 4], ['hornA', 3], ['hornB', 3], ['fl1', 9], ['fl2', 9]] },
+      { h: 8, c: [['rl1', 9], ['rl2', 9], ['tailfin', 9], ['wingL2', 9]] },
+      { h: 8, c: [['wingRA', 12], ['wingRB', 12], ['wingL', 12]] },
+    ], {
+      torso: L([[385, 400, 0], [470, 415, 0], [545, 420, 0], [625, 445, 0]], [84, 104, 98, 70], 6, { ry: 0.8 }),
+      neck: L([[405, 410, 5], [390, 350, 8], [370, 300, 5], [352, 265, 0]], [66, 56, 48, 40], 6, { ry: 0.75 }),
+      tail: L([[610, 440, 0], [660, 470, 0], [715, 466, 0], [765, 420, 0], [795, 360, 0]], [60, 50, 40, 26, 12], 6, { ry: 0.6 }),
+      tailfin: P.panel([770, 405, 0], [824, 310, 0], [792, 408, 4], [824, 310, 0], 8),
+      skull: L([[400, 262, 0], [335, 250, 0], [270, 282, 0], [232, 292, 0]], [36, 38, 26, 4], 4, { ry: 0.9 }),
+      jaw: L([[340, 290, 0], [300, 312, 0], [262, 333, 0]], [16, 10, 2], 4),
+      hornA: L([[352, 232, -10], [370, 195, -10], [366, 168, -10]], [14, 9, 0], 4),
+      hornB: L([[395, 238, 12], [412, 200, 12], [424, 170, 12]], [18, 11, 0], 4),
+      fl1: leg([[385, 440, 25], [360, 500, 30], [335, 560, 30], [322, 578, 30]], [30, 22, 14, 3]),
+      fl2: leg([[440, 460, -25], [452, 520, -25], [440, 585, -25], [430, 612, -25]], [28, 20, 14, 3]),
+      rl1: leg([[570, 470, 30], [590, 520, 35], [612, 565, 35], [600, 578, 35]], [34, 24, 14, 3]),
+      rl2: leg([[505, 475, -30], [522, 525, -30], [536, 565, -30], [530, 580, -30]], [30, 22, 14, 3]),
+      wingRA: P.panel([565, 195, 30], [845, 272, 80], [585, 300, 45], [780, 330, 70], 46),
+      wingRB: P.panel([585, 300, 45], [780, 330, 70], [555, 335, 25], [715, 388, 55], -30),
+      wingL: P.panel([440, 193, -40], [528, 282, -20], [450, 345, -30], [510, 330, -20], 26),
+      wingL2: P.panel([450, 345, -30], [510, 330, -20], [430, 360, -25], [480, 372, -20], 6),
+    }, { unfoldFrom: [0.17, 0.75] });
+  })(),
+
+  // scorpion: broad flat carapace, segmented abdomen, tail arching over with the sting hooked forward, two pincers, eight legs
+  scorpion: (() => {
+    const P = mapper(560, 690, 0.003), L = P.limb, leg = (pts, r) => L(pts, r, 4, { ry: 0.9 }), pad = [24, 20, 16, 3];
+    return rig(30, 30, [
+      { h: 12, c: [['carapace', 10], ['abdomen', 14], ['tail', 12]] },
+      { h: 8, c: [['sting', 4], ['armF', 5], ['armN', 5], ['fF1', 5], ['fF2', 5], ['fN1', 6], ['fN2', 6]] },
+      { h: 8, c: [['l1', 9], ['l2', 9], ['l3', 9], ['l4', 9]] },
+      { h: 8, c: [['l5', 9], ['l6', 9], ['l7', 9], ['l8', 9]] },
+    ], {
+      carapace: L([[430, 528, 60], [520, 478, 35], [602, 450, 15]], [52, 68, 76], 6, { ry: 1.6, pleat: [5, 0.04] }),
+      abdomen: L([[602, 450, 15], [690, 420, -15], [772, 380, -45]], [76, 68, 54], 8, { ry: 1.4, pleat: [7, 0.07] }),
+      tail: L([[772, 380, -45], [815, 326, -50], [838, 256, -50], [832, 186, -50], [795, 130, -45], [735, 108, -40]], [46, 42, 38, 34, 30, 28], 4, { ry: 1.1, pleat: [6, 0.07] }),
+      sting: L([[735, 108, -40], [692, 134, -35], [655, 200, -30], [646, 244, -30]], [30, 27, 14, 0], 4, { ry: 1.1 }),
+      armF: L([[452, 505, 10], [392, 490, -20], [338, 502, -40]], [34, 32, 40], 4, { ry: 1.3 }),
+      fF1: L([[338, 500, -40], [262, 538, -40], [188, 608, -30]], [52, 38, 3], 4, { ry: 0.6 }),
+      fF2: L([[338, 506, -40], [284, 590, -40], [204, 656, -30]], [40, 30, 3], 4, { ry: 0.6 }),
+      armN: L([[470, 505, 50], [500, 530, 65], [535, 556, 76]], [36, 38, 44], 4, { ry: 1.3 }),
+      fN1: L([[522, 556, 76], [470, 612, 82], [412, 656, 88]], [54, 38, 3], 4, { ry: 0.6 }),
+      fN2: L([[562, 566, 76], [492, 642, 86], [418, 692, 92]], [46, 32, 3], 4, { ry: 0.6 }),
+      l1: leg([[690, 520, 10], [730, 505, 30], [742, 545, 40], [752, 652, 50]], pad),
+      l2: leg([[740, 515, 5], [800, 456, 20], [815, 482, 30], [868, 612, 40]], pad),
+      l3: leg([[790, 470, -5], [850, 412, 0], [880, 456, 10], [946, 562, 20]], pad),
+      l4: leg([[760, 440, -30], [830, 410, -40], [860, 432, -40], [890, 500, -40]], pad),
+      l5: leg([[500, 472, -30], [452, 416, -50], [430, 432, -50], [404, 472, -45]], pad),
+      l6: leg([[470, 492, -25], [402, 422, -55], [378, 442, -55], [350, 484, -50]], pad),
+      l7: leg([[520, 522, 40], [466, 520, 52], [446, 548, 54], [430, 584, 56]], pad),
+      l8: leg([[560, 520, 30], [596, 548, 36], [600, 590, 40], [596, 636, 44]], pad),
+    }, { unfoldFrom: [0.17, 0.85] });
+  })(),
+
+  // cobra: faceted bowl of coils, a square column rising out of it, a flared hood behind a small flat head, thin tail over the rim
+  snake: (() => {
+    const P = mapper(545, 705, 0.003), L = P.limb, N = 9;
+    const rim = [[0.0, 0.74], [0.4, 0.82], [0.4, 0.6], [0.06, 0.56]]; // [height, radius] of the bowl wall: outside, over the rim, inside
+    const ring = { f(a, b) { // a: around the bowl (nonagon), b: across the wall
+      const q = ngon(a, N, Math.PI / N + 0.1), g = b * 3, k = Math.min(2, Math.floor(g)), t = g - k, h = mix(rim[k][0], rim[k + 1][0], t), r = mix(rim[k][1], rim[k + 1][1], t);
+      return [q[0] * r, h, q[1] * r * 0.95];
+    } };
+    return rig(30, 30, [
+      { h: 18, c: [['ring', 36]] },
+      { h: 8, c: [['column', 14], ['head', 8], ['tail', 14]] },
+      { h: 10, c: [['hoodA', 14], ['hoodB', 10], ['tongue', 12]] },
+    ], {
+      ring,
+      column: L([[505, 600, 10], [495, 520, 0], [498, 440, -5], [505, 365, -5], [490, 300, 0]], [98, 84, 74, 70, 66], 4, { ry: 0.62 }),
+      head: L([[512, 232, -8], [462, 214, 8], [420, 232, 20], [396, 258, 24]], [44, 42, 28, 4], 4, { ry: 1.35 }),
+      tail: L([[690, 585, 0], [735, 574, 0], [790, 556, 0], [855, 515, 0]], [40, 34, 22, 2], 4),
+      hoodA: P.panel([430, 232, -6], [668, 262, -42], [480, 372, -6], [650, 430, -30], 40),
+      hoodB: P.panel([480, 372, -6], [650, 430, -30], [566, 448, -10], [566, 448, -10], 16),
+      tongue: P.panel([396, 258, 24], [372, 280, 26], [398, 262, 24], [384, 292, 26], 2),
+    }, { unfoldFrom: [0.3, 0.5] });
+  })(),
+
+  // spider: big faceted abdomen, smaller faceted head with fangs, eight long angular legs with high knees
+  spider: (() => {
+    const P = mapper(550, 690, 0.003), L = P.limb, leg = (pts) => L(pts, [36, 33, 21, 3], 4, { ry: 0.85 });
+    const ax = (a, b) => V.norm(V.sub(P(...a), P(...b))), up = [0, 1, 0];
+    const frame = (e1) => { const e2 = V.norm(V.sub(up, V.mul(e1, V.dot(up, e1)))); return [e1, e2, V.cross(e1, e2)]; };
+    const eA = frame(ax([775, 285, -70], [515, 385, 0])), eT = frame(ax([515, 470, 40], [640, 330, -40]));
+    return rig(30, 30, [
+      { h: 14, c: [['abdomen', 18], ['thorax', 18]] },
+      { h: 8, c: [['r1', 9], ['r2', 9], ['r3', 9], ['r4', 9]] },
+      { h: 8, c: [['l1', 9], ['l2', 9], ['l3', 9], ['l4', 9]] },
+      { h: 6, c: [['fangA', 6], ['fangB', 6], ['palpA', 12], ['palpB', 12]] },
+    ], {
+      abdomen: dome(P(640, 318, -40), ...eA, 178 * 0.003, 124 * 0.003, 128 * 0.003, 7, 9, 0.3),
+      thorax: dome(P(528, 446, 20), ...eT, 100 * 0.003, 78 * 0.003, 82 * 0.003, 5, 6, 0.2),
+      fangA: L([[470, 488, 52], [452, 520, 58], [446, 548, 60]], [14, 9, 0], 4),
+      fangB: L([[500, 500, 52], [510, 528, 58], [516, 552, 60]], [14, 9, 0], 4),
+      palpA: L([[512, 468, 60], [482, 502, 70], [466, 536, 70]], [12, 9, 2], 4),
+      palpB: L([[548, 482, 58], [548, 520, 66], [560, 548, 68]], [12, 9, 2], 4),
+      r1: leg([[600, 445, 30], [640, 425, 50], [662, 490, 60], [672, 696, 65]]),
+      r2: leg([[640, 425, 20], [725, 392, 40], [765, 450, 55], [852, 668, 60]]),
+      r3: leg([[700, 385, -10], [795, 350, 10], [850, 410, 25], [945, 596, 40]]),
+      r4: leg([[735, 360, -50], [810, 330, -60], [860, 380, -60], [915, 480, -55]]),
+      l1: leg([[475, 405, 15], [392, 330, 25], [280, 395, 30], [165, 558, 35]]),
+      l2: leg([[465, 430, 30], [405, 392, 50], [340, 470, 60], [272, 642, 70]]),
+      l3: leg([[485, 392, -30], [410, 308, -55], [385, 340, -60], [340, 430, -70]]),
+      l4: leg([[505, 380, -40], [440, 300, -70], [430, 330, -75], [400, 405, -80]]),
+    }, { unfoldFrom: [0.2, 0.5] });
+  })(),
+});
 
 /* ---------- printed CRA forms (texture) ---------- */
 const FORMS = {
@@ -879,7 +956,7 @@ function build(kind) {
   const nu = C.nu, nv = C.nv, tris = [];
   const fr = rng(nu * 31 + nv);
   const relief = []; for (let i = 0; i <= nu; i++) { relief[i] = []; for (let j = 0; j <= nv; j++) relief[i][j] = (i === 0 || j === 0 || i === nu || j === nv ? 0.3 : 1) * (fr() < 0.55 ? 1 : -0.7) * (0.006 + fr() * fr() * 0.05); }
-  const jx = [], jz = []; for (let i = 0; i <= nu; i++) { jx[i] = []; jz[i] = []; for (let j = 0; j <= nv; j++) { const e = i === 0 || j === 0 || i === nu || j === nv ? 0.35 : 1; jx[i][j] = (fr() - 0.5) * 0.045 * e; jz[i][j] = (fr() - 0.5) * 0.045 * e; } }
+  const jx = [], jz = []; for (let i = 0; i <= nu; i++) { jx[i] = []; jz[i] = []; for (let j = 0; j <= nv; j++) { const e = i === 0 || j === 0 || i === nu || j === nv ? 0.35 : 1; jx[i][j] = (fr() - 0.5) * 0.045 * e * (C.rigid ? 0.12 : 1); jz[i][j] = (fr() - 0.5) * 0.045 * e * (C.rigid ? 0.12 : 1); } }
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
     const a = [i, j], b = [i + 1, j], c = [i + 1, j + 1], d = [i, j + 1];
     const quads = (i + j) % 2 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
@@ -981,11 +1058,12 @@ Scene.prototype.draw = function (k, frame = 0) {
   for (const it of list) {
     const { s, P, n } = it, t = tris[n];
     const area = (s[1][0] - s[0][0]) * (s[2][1] - s[0][1]) - (s[2][0] - s[0][0]) * (s[1][1] - s[0][1]);
+    if (area > -0.2 && area < 0.2) continue;
     let nrm = V.norm(V.cross(V.sub(P[1], P[0]), V.sub(P[2], P[0])));
     const front = area < 0;
     if (V.dot(nrm, V.sub(E, P[0])) < 0) nrm = V.mul(nrm, -1);
     const lam = Math.max(0, V.dot(nrm, L));
-    const shade = clamp((0.36 + 0.74 * lam) * lf, 0, 1.1);
+    const shade = clamp((0.36 + 0.74 * lam) * lf * (o.foldDim ? mix(o.foldDim, 1, sstep(0.25, 0.9, ek)) : 1), 0, 1.1);
     // a sheet lying flat reads as white paper, not grey: lift its shading toward full brightness
     const shadeF = shade + (1.02 - shade) * Math.max(calm * 0.82, o.bright || 0);
     // expand slightly to hide hairline seams
@@ -1007,7 +1085,7 @@ Scene.prototype.draw = function (k, frame = 0) {
         const e = (x0 * (u1 * v2 - u2 * v1) + x1 * (u2 * v0 - u0 * v2) + x2 * (u0 * v1 - u1 * v0)) / den;
         const f2 = (y0 * (u1 * v2 - u2 * v1) + y1 * (u2 * v0 - u0 * v2) + y2 * (u0 * v1 - u1 * v0)) / den;
         g.transform(a, b, c2, d, e, f2);
-        g.drawImage(tex, 0, 0);
+        { const bx = Math.max(0, Math.floor(Math.min(u0, u1, u2)) - 2), by = Math.max(0, Math.floor(Math.min(v0, v1, v2)) - 2), bw = Math.min(TS, Math.ceil(Math.max(u0, u1, u2)) + 2) - bx, bh = Math.min(TS, Math.ceil(Math.max(v0, v1, v2)) + 2) - by; if (bw > 0 && bh > 0) g.drawImage(tex, bx, by, bw, bh, bx, by, bw, bh); } // SUBRECT
         if (o.tint) { g.globalCompositeOperation = 'multiply'; g.fillStyle = o.tint; g.fillRect(0, 0, TS, TS); g.globalCompositeOperation = 'source-over'; }
         if (front && o.texMix > 0 && this.tex2) { g.globalAlpha = Math.min(1, o.texMix); g.drawImage(this.tex2, 0, 0); g.globalAlpha = 1; }
         g.setTransform(1, 0, 0, 1, 0, 0);
@@ -1070,27 +1148,48 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- hero: each creature sways, unfolds, lies perfectly still while its print turns into the next CRA form, then refolds into the next creature ---------- */
 const SEQ = [
-  { c: 'scorpion', z: 0.9, f: 'PD7A', name: 'The payroll scorpion', form: 'PD7A Statement of Account for Current Source Deductions' },
-  { c: 'dragon', f: 'T2', name: 'The T2 dragon', form: 'T2 Corporation Income Tax Return' },
-  { c: 'spider', z: 0.62, f: 'T5018', name: 'The T5018 spider', form: 'T5018 Summary of Contract Payments' },
-  { c: 'snake', f: 'T2125', name: 'The T2125 cobra', form: 'Statement of Business or Professional Activities' },
+  { c: 'scorpion', z: 0.78, yaw: -0.16, f: 'PD7A', name: 'The payroll scorpion', form: 'PD7A Statement of Account for Current Source Deductions' },
+  { c: 'dragon', z: 0.92, yaw: -0.2, f: 'T2', name: 'The T2 dragon', form: 'T2 Corporation Income Tax Return' },
+  { c: 'spider', z: 0.8, yaw: -0.14, f: 'T5018', name: 'The T5018 spider', form: 'T5018 Summary of Contract Payments' },
+  { c: 'snake', z: 0.72, yaw: -0.12, f: 'T2125', name: 'The T2125 cobra', form: 'Statement of Business or Professional Activities' },
 ];
 const HOLD = 1.5, DUR = 2.6, FLAT = 1.6, REFOLD = 2.6, SEG = HOLD + DUR + FLAT + REFOLD, TOTAL = SEG * SEQ.length;
 const stage = document.getElementById('stage');
 const mobile = () => innerWidth <= 820;
 const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.2, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.58, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.22 };
-const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: null, yaw: -0.42, flatYaw: 0.22 }, heroOpt()));
+const scene = new Origami.Scene(stage, Object.assign({ creature: 'scorpion', form: 'PD7A', shadow: null, yaw: -0.42, flatYaw: 0.22, foldDim: 0.8 }, heroOpt()));
+/* The photographed paper models (Figma) are what you see while a creature is folded; they cross-fade into the 3D sheet as it starts to unfold,
+   and back again as it refolds. Each photo is scaled and centred onto the 3D model's own box so the hand-off is seamless. st = the paper's area and centre of mass inside the 1280x960 photo, so the photo is matched to the 3D model by silhouette weight, not just its box. */
+const PHOTOS = { dragon: { f: 'dragon', st: [140656, 672.7, 450.7] }, scorpion: { f: 'scorpion', st: [168314, 703.3, 513.3] }, snake: { f: 'cobra', st: [173411, 636, 551.4] }, spider: { f: 'spider', st: [154631, 675.8, 473.4] } };
+const phEls = {}; document.querySelectorAll('#hero img.ph').forEach((el) => (phEls[el.dataset.c] = el));
+let curPh = null;
+function placePhoto(c) {
+  const P = PHOTOS[c], el = phEls[c]; if (!P || !el) { curPh = null; return; }
+  const sv = [scene.o.center, scene.o.centerAmt]; scene.o.center = true; scene.o.centerAmt = 1; scene.draw(0, 0); scene.o.center = sv[0]; scene.o.centerAmt = sv[1];
+  const W = stage.width, H = stage.height, d = stage.getContext('2d').getImageData(0, 0, W, H).data; let n = 0, sx = 0, sy = 0;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 24) { n++; sx += x; sy += y; }
+  if (!n) { curPh = null; return; }
+  const kk = stage.getBoundingClientRect().width / W, sc = Math.sqrt((n * 4) / P.st[0]) * kk;
+  el.style.width = 1280 * sc + 'px'; el.style.left = (sx / n) * kk - P.st[1] * sc + 'px'; el.style.top = (sy / n) * kk - P.st[2] * sc + 'px';
+  curPh = el;
+}
+function fadePhoto(k) {
+  const a = k < 0.006 ? 1 : k < 0.018 ? 0.5 : 0, b = k < 0.006 ? 0 : k < 0.018 ? 0.6 : 1;
+  for (const e of Object.values(phEls)) e.style.opacity = e === curPh ? a : 0;
+  stage.style.opacity = curPh ? b : 1;
+}
+const sstep2 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL;
   const i = Math.floor(t / SEG), lt = t - i * SEG, n = (i + 1) % SEQ.length;
   const T1 = HOLD, T2 = T1 + DUR, T3 = T2 + FLAT;
   const refold = lt >= T3, key = refold ? n + 100 : i;
-  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, c.f); scene.o.zoom = c.z || 1; scene.next(refold ? null : SEQ[n].f); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the next creature`); }
+  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw != null ? c.yaw : -0.42; placePhoto(c.c); scene.next(refold ? null : SEQ[n].f); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the next creature`); }
   const k = lt < T1 ? 0 : lt < T2 ? (lt - T1) / DUR : lt < T3 ? 1 : 1 - (lt - T3) / REFOLD;
   scene.o.texMix = refold ? 0 : Math.max(0, Math.min(1, (lt - T2 - 0.35) / (FLAT - 0.7)));
   const fr = Math.floor(t * 30);
-  scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr);
+  scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr); fadePhoto(Math.max(0, Math.min(1, k)));
   lastF = fr;
 }
 function tick(now) {
@@ -1107,7 +1206,7 @@ const rb = window.__rb = {
   seek(t) { T = t; show(t); },
 };
 window.__pp = rb;
-addEventListener('resize', () => { Object.assign(scene.o, heroOpt()); lastF = -1; show(T); });
+addEventListener('resize', () => { Object.assign(scene.o, heroOpt()); cur = -1; lastF = -1; show(T); });
 show(0);
 const vis = new IntersectionObserver((es) => es.forEach((e) => { if (CLIP) return; if (e.isIntersecting && !reduce) { if (!playing) rb.play(); } else rb.pause(); }), { threshold: 0.15 });
 document.fonts && document.fonts.ready.then(() => show(T));
@@ -1119,6 +1218,8 @@ if (reduce && !CLIP) rb.seek(0);
   document.querySelectorAll('.art').forEach((a) => {
     const ill = a.querySelector('.ill'), cv = a.querySelector('canvas');
     ill.style.background = a.dataset.bg;
+    const PH = PHOTOS[a.dataset.c];
+    if (PH) { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.src = 'img/creature-' + PH.f + '.webp'; im.style.transform = a.dataset.ph || ''; cv.replaceWith(im); return; }
     const cam = (a.dataset.cam || '0.5,0.5,1.95').split(',').map(Number);
     const sc = new Origami.Scene(cv, { creature: a.dataset.c, form: a.dataset.f, shadow: null, cx: cam[0], cy: cam[1], fov: cam[2], center: !a.dataset.bleed, centerY: 0.52, yaw: -0.42, flatYaw: -0.42, sway: 0 });
     const draw = () => sc.draw(0, 0);
