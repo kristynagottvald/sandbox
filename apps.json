@@ -1,5 +1,14 @@
 [
   {
+    "id": "granola-crunched",
+    "title": "Granola Crunched",
+    "category": "Mini Site",
+    "url": "granola-crunched/",
+    "thumbnail": "granola-crunched/thumb.png",
+    "preview": "granola-crunched/thumb.webp",
+    "alt": "A rebuild of Granola's Crunched year-in-review: a lime hero of giant black CRUNCHED letters torn away from the cream page with the headline Your year, Crunched. and a tilted pink sticker, then the deck of cream cards with dashed grid lines, hand-torn colour bands, die-cut stickers and a tear-off highlights pad, ending on the wrap-up tiles."
+  },
+  {
     "id": "lucky-mobile-booth",
     "title": "Lucky Mobile Booth",
     "category": "Mockup",
