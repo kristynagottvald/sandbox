@@ -384,7 +384,7 @@ function drawBook(ctx, ph) {
   // the bare quills stay pointed behind
   STAMPS.forEach((s, i) => { if (i === 3) return; ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(swing(i)); ctx.translate(-s.bx, -s.by); ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill(); ctx.restore(); });
   const sw = swing(3), tipY = BY - K * (BY - 174);
-  const stem = (clipTop) => { ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.scale(1.15, K); ctx.translate(-BX, -BY); ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[3]); ctx.fill(); ctx.restore(); };
+  const stem = () => { ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.fillStyle = BLACK; ctx.beginPath(); ctx.moveTo(-44, 70); ctx.lineTo(3, tipY - BY); ctx.lineTo(44, 70); ctx.closePath(); ctx.fill(); ctx.restore(); }; // one clean tapered quill that runs down into the body, so there is no seam
   stem(); // the one quill, extended
   // the book lies tilted across the quill's tip
   ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw * 0.5); ctx.translate(-BX, -BY);
