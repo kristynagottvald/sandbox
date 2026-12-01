@@ -376,7 +376,7 @@ function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac,
   const sc = o.still ? o.still.sc : p < 0.1 ? lerp(1.5, 1, easeOut(p / 0.1)) : p < 0.75 ? 1 : lerp(1, 1.5, ease((p - 0.75) / 0.25));
   const rot = o.still ? o.still.rot : p < 0.1 ? lerp(-0.14, 0, easeOut(p / 0.1)) : p < 0.75 ? 0 : lerp(0, -0.14, ease((p - 0.75) / 0.25));
   const R = cap * 0.6 * sc;
-  ringStamp(ctx, stampX, stampY, R, rot, shape('stamp'), o.ink || RED, 1.28);
+  ringStamp(ctx, stampX, stampY, R, rot, shape('stamp'), o.stamp || o.ink || RED, 1.28);
 }
 
 /* ===== 3. Repeating 2026 with a stamp for the zero ===== */
@@ -422,7 +422,7 @@ function loop(now) {
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
 surface(document.getElementById('cMascot'), 1000, 1000, drawMascot);
-surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
+surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, stamp: RED, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 surface(document.getElementById('cLogo2'), 1000, 1000, (c, W, H, t) => drawLogo(c, W, H, t, { still: STILL_O }));
 surface(document.getElementById('cYear'), 1000, 1000, drawYear);
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
