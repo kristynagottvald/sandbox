@@ -87,21 +87,17 @@ button{font:inherit;color:inherit}
 .hero{position:relative;overflow:hidden;background:var(--red);color:var(--ink);padding-bottom:230px}
 .strip{display:flex;justify-content:space-between;gap:12px;padding:26px var(--pad) 0;position:relative;z-index:2}
 .lock{display:flex;align-items:center;gap:16px;margin-top:46px}
-.lock .lob{font:400 44px/1 var(--black);letter-spacing:-.05em}
-.lock i{width:2px;height:56px;background:var(--ink)}
 .logoc{display:block;width:132px;height:132px;flex:none}
-.lock .logoc{width:200px;height:80px}
+.lock .logoc{width:250px;height:100px;margin-left:-4px}
 .hero-in{position:relative;z-index:2;padding:0 var(--pad)}
 h1 span{display:inline-block}
 h1{margin-top:28px;color:var(--ink);font-size:48px;line-height:.98}
 .hero p.lede{margin-top:26px;font-size:19px;line-height:1.5;max-width:34em}
 .hero p.lede em{font-style:normal;font-weight:700}
 .btns{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:26px;padding:20px 28px;font:700 17px/1 var(--cond);font-stretch:100%;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translate(-2px,-2px)}
-.btn.k{background:var(--ink);color:#fff}
-.btn.k::after{content:"";width:18px;height:18px;background:var(--red);clip-path:polygon(100% 0,100% 100%,0 100%)}
-.btn.w{background:#fff;color:var(--ink)}
+/* CTA buttons: the brand visuals caption style, a white bar with wide-tracked bold caps */
+.btn{display:inline-block;padding:20px 24px;background:#fff;color:var(--ink);font:700 13px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#fff}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
 .share .lab{opacity:.85;font-size:11px}
 .share button{display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0}
@@ -112,11 +108,6 @@ h1{margin-top:28px;color:var(--ink);font-size:48px;line-height:.98}
 /* the mascot sits on the hero background, bottom right */
 .mascot{position:absolute;z-index:1;right:-3vw;bottom:calc(min(78vw,340px) * -.1);width:min(78vw,340px);aspect-ratio:1/1;pointer-events:none}
 
-/* floating squares */
-.sq{position:absolute;z-index:1;width:22px;height:22px;background:rgba(255,255,255,.4);animation:drift 9s ease-in-out infinite alternate}
-.sq.r{background:var(--purple);opacity:.9}
-.sq:nth-of-type(1){left:62%;top:27%}.sq:nth-of-type(2){left:90%;top:42%;animation-delay:-3s;width:26px;height:26px}.sq:nth-of-type(3){left:38%;top:68%;animation-delay:-5s;width:18px;height:18px}.sq:nth-of-type(4){left:80%;top:12%;animation-delay:-7s;width:16px;height:16px}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(14px,-18px)}}
 
 /* ===== intro ===== */
 .intro{padding:56px var(--pad) 40px}
@@ -166,7 +157,6 @@ h1{margin-top:28px;color:var(--ink);font-size:48px;line-height:.98}
 .close h2{font-size:42px;line-height:.98}
 .yearc{display:block;width:100%;max-width:420px;aspect-ratio:1/1;margin:34px 0 0}
 .close .btns{margin-top:0}
-.close .btn.k::after{background:var(--red)}
 footer{background:var(--ink);color:#fff;padding:44px var(--pad) 40px}
 footer .logoc{width:150px;height:150px}
 footer nav{display:flex;flex-wrap:wrap;gap:14px 26px;margin:34px 0 28px}
@@ -181,13 +171,12 @@ footer small{display:block;font:400 12px/1.5 var(--sans);opacity:.55}
  .mascot{right:20px;bottom:-60px;width:470px}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0}
  .lock{margin-top:56px}
- .lock .lob{font-size:52px}.lock i{height:64px}.logoc{width:190px;height:190px}
- .lock .logoc{width:320px;height:128px}
+ .logoc{width:190px;height:190px}
+ .lock .logoc{width:380px;height:152px;margin-left:-6px}
  h1{font-size:98px;margin-top:36px}
  .hero p.lede{font-size:24px;max-width:27em;margin-top:34px}
  .btns{flex-direction:row;align-items:center;gap:20px;margin-top:42px}
- .btn{padding:22px 32px;font-size:19px}
- .sq{width:30px;height:30px}
+ .btn{padding:22px 28px;font-size:15px}
  .intro{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:48px;padding:104px var(--pad) 8px}
  .intro .tag{display:block;padding-top:10px}
  .intro>div p{font-size:30px;line-height:1.4;max-width:30em;margin-bottom:34px}
@@ -215,12 +204,10 @@ footer small{display:block;font:400 12px/1.5 var(--sans);opacity:.55}
 <body>
 
 <header class="hero" id="top">
- <i class="sq"></i><i class="sq r"></i><i class="sq"></i><i class="sq"></i>
  <div class="strip lab"><span>Lob</span><span>Postmark Awards—2026</span></div>
  <div class="hero-grid" style="position:relative;z-index:2;padding:0 var(--pad)">
   <div class="hero-in" style="padding:0">
-   <div class="lock"><span class="lob">lob</span><i></i>
-    <canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards logotype in black, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
+   <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards logotype in black, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
    </div>
    <h1 class="cond"><span>The inbox</span> <span>is full.</span> <span>The mailbox</span> <span>is wide open.</span></h1>
    <p class="lede">In a world of endless scrolling, nothing lands like something you can hold. The 2026 <em>Postmark Awards</em> celebrate the campaigns, creators and teams making direct mail worth opening, and worth keeping.</p>
@@ -284,6 +271,7 @@ footer small{display:block;font:400 12px/1.5 var(--sans);opacity:.55}
 
 <script>
 
+const STILL_O = { sc: 1.25, rot: -0.07 }; /* the O's stamp held halfway through its lift: angled, not animating */
 const MASCOT_FLAT = true; /* on the landing page the mascot has no white card behind it: transparent background, red stamps drawn white so they read on the red hero */
 const TAU = Math.PI * 2, PERIOD = 6, STILL_T = 0;
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
@@ -392,8 +380,8 @@ function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac,
   if (rows === 3) { ctx.fillStyle = PURPLE; ctx.fillText('2026', x0, y0 + 2 * lh); }
   // the O: lift, then stamp down (every 3 seconds)
   const p = (((t + 1) / 3) % 1 + 1) % 1;
-  const sc = p < 0.1 ? lerp(1.5, 1, easeOut(p / 0.1)) : p < 0.75 ? 1 : lerp(1, 1.5, ease((p - 0.75) / 0.25));
-  const rot = p < 0.1 ? lerp(-0.14, 0, easeOut(p / 0.1)) : p < 0.75 ? 0 : lerp(0, -0.14, ease((p - 0.75) / 0.25));
+  const sc = o.still ? o.still.sc : p < 0.1 ? lerp(1.5, 1, easeOut(p / 0.1)) : p < 0.75 ? 1 : lerp(1, 1.5, ease((p - 0.75) / 0.25));
+  const rot = o.still ? o.still.rot : p < 0.1 ? lerp(-0.14, 0, easeOut(p / 0.1)) : p < 0.75 ? 0 : lerp(0, -0.14, ease((p - 0.75) / 0.25));
   const R = cap * 0.6 * sc;
   ringStamp(ctx, stampX, stampY, R, rot, shape('stamp'), o.ink || RED, 1.28);
 }
@@ -441,8 +429,8 @@ function loop(now) {
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
 surface(document.getElementById('cMascot'), 1000, 1000, drawMascot);
-surface(document.getElementById('cLogo'), 1000, 400, (c, W, H, t) => drawLogo(c, W, H, t, { ink: BLACK, bg: false, rows: 2, frac: 0.97, x0f: 0.01 }));
-surface(document.getElementById('cLogo2'), 1000, 1000, drawLogo);
+surface(document.getElementById('cLogo'), 1000, 400, (c, W, H, t) => drawLogo(c, W, H, t, { ink: BLACK, bg: false, rows: 2, frac: 0.97, x0f: 0.01, still: STILL_O }));
+surface(document.getElementById('cLogo2'), 1000, 1000, (c, W, H, t) => drawLogo(c, W, H, t, { still: STILL_O }));
 surface(document.getElementById('cYear'), 1000, 1000, drawYear);
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
