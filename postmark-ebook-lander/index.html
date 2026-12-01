@@ -78,18 +78,14 @@ h1{margin-top:26px;font-size:calc(30px*var(--bs));line-height:1.05}
 .form .btn{width:100%;margin-top:26px;text-align:center}
 .form .thanks{display:none;margin-top:22px;padding:18px;background:var(--purple);color:#fff;font:700 15px/1.4 var(--sans)}
 .form.sent .thanks{display:block}.form.sent .fields{display:none}
-.mascot{display:none}
 
 /* ===== what's inside ===== */
 .inside{padding:64px var(--pad) 40px}
 .inside .tag{margin-bottom:22px}
 .inside .big{font-size:calc(26px*var(--bs));line-height:1.05}
 .inside .sub{margin-top:18px;font-size:20px;line-height:1.5;max-width:30em}
-.cover-wrap{display:flex;justify-content:center;padding:54px 0 30px}
-.cover{--pc:var(--paper);width:min(76vw,310px);aspect-ratio:3/4;background:var(--purple);color:#fff;padding:26px 24px;transform:rotate(-4deg);box-shadow:14px 14px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between}
-.cover .logoc{width:100%;height:auto;aspect-ratio:1000/620;margin:0 0 0 -2%}
-.cover .lab{font-size:10px;line-height:1.5}
-.cover .t{font:var(--bw) calc(22px*var(--bs))/1 var(--brut);text-transform:uppercase;letter-spacing:var(--bl)}
+.cover-wrap{display:flex;justify-content:center;padding:34px 0 10px}
+.mbook{display:block;width:min(94vw,560px);aspect-ratio:1/1}
 .crit{display:grid;gap:16px;margin-top:8px}
 .crit div{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:20px 22px}
 .crit h4{font:var(--bw) calc(20px*var(--bs))/1 var(--brut);letter-spacing:var(--bl);text-transform:uppercase;margin-bottom:10px}
@@ -142,7 +138,7 @@ footer span{opacity:.55}
 @media (min-width:900px){
  :root{--pad:56px}
  .strip .links{display:flex;font-size:14px}
- .hero{padding-bottom:110px}
+ .hero{padding-bottom:96px}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:72px;align-items:start}
  .tk span{font-size:calc(84px*var(--bs));padding:20px .5em 16px 0}
  .lock{margin-top:56px}.lock .logoc{width:240px;height:149px;margin-left:-4px}
@@ -152,12 +148,11 @@ footer span{opacity:.55}
  .btn{padding:22px 28px;font-size:15px}.btn.mini{padding:13px 18px;font-size:11px}
  .form{margin-top:132px;padding:38px 36px 40px;box-shadow:16px 16px 0 var(--sh)}
  .form h3{font-size:calc(26px*var(--bs))}
- .mascot{display:block;position:absolute;z-index:1;left:46%;bottom:-44px;width:330px;aspect-ratio:1/1;pointer-events:none}
  .inside{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:80px;padding:112px var(--pad) 40px;align-items:center}
  .inside .big{font-size:calc(44px*var(--bs))}
  .inside .sub{font-size:24px}
  .cover-wrap{padding:0;order:-1}
- .cover{width:340px}
+ .mbook{width:100%}
  .crit{grid-template-columns:1fr;margin-top:44px}
  .cats{padding:56px var(--pad) 130px}
  .cats h2{font-size:calc(60px*var(--bs));margin-bottom:56px}
@@ -198,7 +193,6 @@ footer span{opacity:.55}
    <div class="thanks" role="status">You're on the list. Day one of your playbook lands in your inbox.</div>
   </form>
  </div>
- <canvas class="mascot" id="cMascot" role="img" aria-label="A flat black porcupine with white and purple postage stamps stuck on the tips of its quills"></canvas>
 </header>
 
 <section class="inside" id="inside">
@@ -212,10 +206,7 @@ footer span{opacity:.55}
    <div><span class="n lab">Day 1 to 6</span><h4>Lessons</h4><p>What every winner learned sending mail at scale, ready to borrow for your own program.</p></div>
   </div>
  </div>
- <div class="cover-wrap"><div class="cover perf" role="img" aria-label="Ebook cover: Postmark Awards 2026, the winning playbook">
-  <canvas class="logoc" id="cCover" aria-hidden="true"></canvas>
-  <div><div class="lab">Lob · Free ebook</div><div class="t" style="margin-top:10px">The winning<br>playbook</div></div>
- </div></div>
+ <div class="cover-wrap"><canvas class="mbook" id="cMascot" role="img" aria-label="A flat black porcupine holding up the ebook on a single quill: a purple perforated booklet with the Postmark Awards 2026 lockup in its top left corner"></canvas></div>
 </section>
 
 <section class="cats" id="winners">
@@ -330,27 +321,30 @@ STAMPS.forEach((s, i) => {
   s.kind = 'r' + aw.toFixed(2) + 'k' + e + 'n' + bestN;
 });
 const pathFlat = (ctx, a) => { ctx.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]); ctx.closePath(); };
-function drawMascot(ctx, W, H, t) {
+function drawMascot(ctx, W, H, t, o = {}) {
+  const INK = o.ink || RED;
   if (!MASCOT_FLAT) { ctx.fillStyle = WHITE; ctx.fillRect(0, 0, W, H); }
   const ph = TAU * t / PERIOD, bob = 2.6 * Math.sin(ph * 2) + 1.1 * Math.sin(ph * 4 + 0.8); // a slow, slight plod
   ctx.save(); ctx.translate(0, bob);
   // the body plods up and down, but the feet stay planted: the legs are drawn from a still copy of the outline and run up inside the body, so no seam shows
   const LEGS = [[335, 775, 120, 100], [560, 775, 120, 100]], STEM = [[344, 690, 33, 96], [568, 690, 35, 96]];
   ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, 1100, 1100); LEGS.forEach((r) => ctx.rect(r[0], r[1] + 5, r[2], r[3])); ctx.clip('evenodd');
-  ctx.fillStyle = RED; ctx.beginPath(); pathFlat(ctx, BODY); ctx.fill(); ctx.restore();
-  ctx.save(); ctx.translate(0, -bob); ctx.fillStyle = RED; STEM.forEach((r) => ctx.fillRect(...r));
+  ctx.fillStyle = INK; ctx.beginPath(); pathFlat(ctx, BODY); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(0, -bob); ctx.fillStyle = INK; STEM.forEach((r) => ctx.fillRect(...r));
   ctx.beginPath(); LEGS.forEach((r) => ctx.rect(...r)); ctx.clip(); ctx.beginPath(); pathFlat(ctx, BODY); ctx.fill(); ctx.restore();
   // eye: white oval with a pupil that looks around and a blink
   const blink = (t % 3) > 2.2 && (t % 3) < 2.36 ? 0.12 : 1;
   ctx.fillStyle = WHITE; ctx.beginPath(); ctx.ellipse(EYE.c[0], EYE.c[1], EYE.rx, EYE.ry * blink, EYE.rot * Math.PI / 180, 0, TAU); ctx.fill();
   ctx.fillStyle = BLACK; ctx.beginPath(); ctx.ellipse(PUPIL.c[0] + 8 * Math.sin(ph), PUPIL.c[1], PUPIL.rx, PUPIL.ry * blink, PUPIL.rot * Math.PI / 180, 0, TAU); ctx.fill();
   // each quill, with its stamp fixed to it, swings a little about its base, irregularly (sums of whole-number cycles, so it still loops)
+  if (o.book) drawBook(ctx, ph);
+  else
   STAMPS.forEach((s, i) => {
     const sw = 0.022 * Math.sin(ph * 3 + i * 2.1) + 0.015 * Math.sin(ph * 5 + i * 4.3) + 0.009 * Math.sin(ph * 8 + i * 1.7);
     ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(sw); ctx.translate(-s.bx, -s.by);
-    ctx.fillStyle = RED; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill();
     ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.scale(s.hh, s.hh); ctx.fillStyle = MASCOT_FLAT && s.col === RED ? WHITE : s.col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
-    ctx.fillStyle = RED; ctx.beginPath(); pathFlat(ctx, s.notch); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); pathFlat(ctx, s.notch); ctx.fill();
     ctx.restore();
   });
   ctx.restore();
@@ -377,6 +371,22 @@ function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac,
   ringStamp(ctx, stampX, stampY, R, rot, shape('stamp'), o.ink || RED, 1.28);
 }
 
+
+/* ===== the ebook on a single quill: a perforated purple booklet with the Postmark lockup in its top left corner ===== */
+function drawBook(ctx, ph) {
+  const q = STAMPS[3], BX = 500, BY = 372, hh = 330, hw = hh * 0.76, cx = 500, cy = -118, rot = -0.1;
+  const sw = 0.022 * Math.sin(ph * 3 + 2.1) + 0.015 * Math.sin(ph * 5 + 4.3) + 0.009 * Math.sin(ph * 8 + 1.7);
+  ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.translate(-BX, -BY);
+  ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[3]); ctx.fill();
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  const paper = (dx, col) => { ctx.fillStyle = col; ctx.fillRect(-hw + dx, -hh + dx, 2 * hw, 2 * hh); };
+  paper(24, BLACK); paper(0, PURPLE);
+  const Wl = hw * 1.7; ctx.save(); ctx.translate(-hw + hw * 0.13, -hh + hh * 0.1 - Wl * 0.11); drawLogo(ctx, Wl, Wl * 0.62, 0, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0, still: STILL_O }); ctx.restore();
+  ctx.fillStyle = WHITE; ctx.font = '700 22px ' + SANS; ctx.letterSpacing = '3px'; ctx.textBaseline = 'alphabetic'; ctx.fillText('LOB · FREE EBOOK', -hw + hw * 0.13, hh * 0.58); ctx.font = '700 44px ' + SANS; ctx.letterSpacing = '-1px'; ctx.fillText('THE WINNING', -hw + hw * 0.13, hh * 0.74); ctx.fillText('PLAYBOOK', -hw + hw * 0.13, hh * 0.74 + 46);
+  ctx.restore();
+  ctx.restore();
+}
+
 /* ===== loop ===== */
 const surfaces = [];
 function surface(cv, W, H, draw) {
@@ -392,9 +402,8 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
-surface(document.getElementById('cMascot'), 1000, 1000, drawMascot);
+surface(document.getElementById('cMascot'), 1000, 1000, (c, W, H, t) => { c.save(); c.translate(178, 322); c.scale(0.66, 0.66); drawMascot(c, W, H, t, { ink: BLACK, book: true }); c.restore(); });
 surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
-surface(document.getElementById('cCover'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
 </script>
