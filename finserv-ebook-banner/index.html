@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finserv Ebook Banner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%234131f1%22/%3E%3Crect x=%2210%22 y=%2214%22 width=%2222%22 height=%2222%22 fill=%22%23d5da6e%22/%3E%3Crect x=%2232%22 y=%2236%22 width=%2222%22 height=%2214%22 fill=%22%23d045dc%22/%3E%3Crect x=%2232%22 y=%2214%22 width=%2222%22 height=%2222%22 fill=%22%238263fd%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#4131f1;--lav:#8263fd;--lime:#d5da6e;--pink:#d045dc;--paper:#f8f6f8;--ink:#163e44;
+--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:#0e0c2e;color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+nav.back{flex:none;display:flex;align-items:center;gap:8px;height:49px;padding:0 20px;background:#000;border-bottom:1px solid #1c1c1c;font:400 13px/1.35 var(--sans);white-space:nowrap;overflow:hidden}
+nav.back a{color:#8d8d8d;text-decoration:none}nav.back span{color:#6e6e6e}nav.back b{font-weight:500;color:#fff}
+.tog{margin-left:auto;display:flex;gap:6px;flex:none}
+.tog button{font:500 12px var(--sans);color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 13px;cursor:pointer}
+.tog button.on{background:#fff;color:#181716;border-color:#fff}
+/* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+/* phones: the bar's controls move to a panel under the visual (also a nav.back, so the page's own control styles still apply) */
+html body nav.back.sb-panel{position:static;height:auto;min-height:0;padding:12px 20px;justify-content:center;flex-wrap:wrap;border-bottom:0;border-top:1px solid rgba(255,255,255,.1);white-space:normal;overflow:visible;z-index:auto}
+html body nav.back.sb-panel>div{margin:0;flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0}
+html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-panel):not(:has(>div))>span{display:block}
+
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.fit{width:100%;max-width:1444px;aspect-ratio:1444/575;position:relative;overflow:hidden;background:var(--blue)}
+.stage{position:absolute;left:0;top:0;width:1444px;height:575px;transform-origin:0 0;background:var(--blue);overflow:hidden}
+body.clip main{padding:0}
+body.clip .fit{max-width:none}
+
+/* copy, from the Figma banner: EBOOK label + Messina Serif italic headline at x 853 */
+.copy{position:absolute;left:853px;top:185px;width:520px}
+.copy .tag{font:600 22px/29px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.copy h1{margin-top:22px;font:italic 400 72.255px/1.15 var(--serif);letter-spacing:-.72px;color:#fff;width:420px}
+
+/* layouts */
+.lay{position:absolute;opacity:0;pointer-events:none}
+.lay.on{opacity:1}
+.lay>*{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*26ms)}
+.lay:not(.on)>*{opacity:0;transform:scale(.86)}
+.lay.on>*{opacity:1;transform:none}
+.lay>*{position:absolute;overflow:hidden}
+
+/* barron's grid: 8 x 5 flush tiles, 92px cell */
+#b{left:64px;top:58px;width:736px;height:460px}
+.sq{background:var(--ink)}
+.sq.k{background:#0b2226}
+.sq.l{background:var(--lime)}
+.sq.v{background:#c9c3ff}
+.gl{display:flex;align-items:center;justify-content:center}
+.gl svg{display:block}
+
+/* duotone brand overlay: highlight colour behind, greyscale photo multiplied, shadow colour lightened over it */
+.ph{isolation:isolate;background:var(--h)}
+.ph i{position:absolute;inset:0;background-image:url(barrons.jpg);background-repeat:no-repeat;filter:grayscale(1) contrast(1.45) brightness(1.12);mix-blend-mode:multiply}
+.ph::after{content:"";position:absolute;inset:0;background:var(--s);mix-blend-mode:lighten}
+.duo-g{--h:#d5da6e;--s:#163e44}
+.duo-p{--h:#f6b8f2;--s:#7a1fa6}
+.duo-v{--h:#b7a8ff;--s:#2a1a9a}
+.duo-y{--h:#eef08a;--s:#4131f1}
+
+/* aa grid: laid out in the reference's 1200px art space and scaled */
+#a{left:30px;top:-75px;width:1200px;height:1200px;transform-origin:0 0;transform:scale(.547);overflow:visible}
+#a.lay:not(.on)>*{transform:scale(.9)}
+.stripes{background:var(--paper)}
+.stripes b{position:absolute;top:0;bottom:0;width:22px;background:var(--lime)}
+.cell{overflow:hidden}
+.aa{background:var(--pink);color:var(--ink);font:500 352px/1 var(--sans);letter-spacing:-.05em}
+.aa span{position:absolute;left:-4px;bottom:-38px;white-space:nowrap}
+.pill{border-radius:60px;display:flex;align-items:center;justify-content:center}
+svg.fr{overflow:visible}
+
+@media (max-width:640px){main{padding:12px}}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Finserv Ebook Banner</b>
+<div class="tog" id="tog" role="group" aria-label="Grid layout"><button data-l="b" class="on">Barron's grid</button><button data-l="a">Aa grid</button></div></nav>
+<main>
+  <div class="fit" id="fit">
+    <div class="stage" id="stage">
+      <div class="lay on" id="b"></div>
+      <div class="lay" id="a"></div>
+      <div class="copy"><div class="tag">Ebook</div><h1>Banking on the mailbox</h1></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+var IW=1200,IH=1176;
+function $(id){return document.getElementById(id)}
+/* heavily cropped photo tile from the Barron's cover: source rect in cover pixels, tile pixel size */
+function photo(el,duo,sx,sy,sw,sh,w,h){
+  el.className+=' ph '+duo;
+  var i=document.createElement('i'),k=Math.max(w/sw,h/sh);
+  i.style.backgroundSize=(IW*k)+'px '+(IH*k)+'px';
+  i.style.backgroundPosition=(-sx*k-(sw*k-w)/2)+'px '+(-sy*k-(sh*k-h)/2)+'px';
+  el.appendChild(i);
+}
+function put(root,n,x,y,w,h,cls,html,crop){
+  var d=document.createElement('div');
+  d.className=cls||'';d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.style.height=h+'px';
+  d.style.setProperty('--i',n);
+  if(html)d.innerHTML=html;
+  if(crop)photo(d,crop[0],crop[1],crop[2],crop[3],crop[4],w,h);
+  root.appendChild(d);return d;
+}
+var arrowDown='<svg width="60" height="150" viewBox="0 0 60 150"><path d="M22 0h16v100h22L30 148 0 100h22z" fill="#fff"/></svg>';
+var arrowDownK='<svg width="26" height="52" viewBox="0 0 26 52"><path d="M10 0h6v36h8L13 50 2 36h8z" fill="#0b2226"/></svg>';
+var pctUnused='<svg width="64" height="64" viewBox="0 0 64 64"><path d="M40 4h12L24 60H12zM16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24zm32 32a12 12 0 1 1 0 24 12 12 0 0 1 0-24z" fill="#fff"/></svg>';
+
+/* ---- Option 1: Barron's cover grid, 8 x 5 cells of 92px ---- */
+var B=$('b'),S=92,n=0;
+function bt(c,r,w,h,cls,html,crop){return put(B,n++,c*S,r*S,w*S,h*S,cls,html,crop)}
+bt(1,0,1,3,'sq v gl','<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center"><span style="position:absolute;top:10px;left:50%;transform:translateX(-50%) rotate(90deg);transform-origin:left top;margin-left:12px;font:500 15px var(--sans);color:#4131f1;letter-spacing:.08em;white-space:nowrap">5.3%</span><span style="margin-top:58px">'+arrowDown.replace('width="60" height="150"','width="40" height="100"')+'</span></div>');
+bt(2,0,2,2,'', '', ['duo-p',425,325,275,275]);
+bt(4,0,2,1,'', '', ['duo-g',560,125,330,165]);
+bt(6,0,1,1,'sq k');
+bt(4,1,1,2,'', '', ['duo-y',695,440,120,225]);
+bt(7,1,1,1,'sq l gl',arrowDownK);
+bt(0,2,1,1,'', '', ['duo-p',175,598,110,110]);
+bt(2,2,2,2,'', '', ['duo-v',400,660,330,330]);
+bt(6,2,2,2,'sq v gl','<svg width="120" height="120" viewBox="0 0 64 64"><path d="M40 4h12L24 60H12zM16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24zm32 32a12 12 0 1 1 0 24 12 12 0 0 1 0-24z" fill="#fff"/></svg>');
+bt(0,3,1,1,'sq k');
+bt(1,3,1,1,'sq');
+bt(4,3,2,1,'', '', ['duo-g',425,850,270,135]);
+bt(2,4,3,1,'', '', ['duo-y',240,985,370,123]);
+bt(6,4,1,1,'', '', ['duo-p',800,1070,120,120]);
+bt(7,4,1,1,'', '', ['duo-v',68,1070,115,115]);
+/* ---- Option 2: the Aa composition, 1200px art space ---- */
+var A=$('a'),m=0;
+function at(x,y,w,h,cls,html,crop){return put(A,m++,x,y,w,h,cls,html,crop)}
+/* dashed frame behind everything (pink dashes over lavender) */
+function frame(x,y,w,h){
+  return at(x,y,w,h,'',
+   '<svg class="fr" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'" fill="none" stroke="#8263fd" stroke-width="16"/><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'" fill="none" stroke="#d045dc" stroke-width="16" stroke-dasharray="19 19"/></svg>').style.overflow='visible';
+}
+frame(90,212,694,650);
+/* clover, splash and asterisk shapes inside it */
+at(90,212,694,650,'',
+ '<svg width="694" height="650" viewBox="90 212 694 650" style="display:block"><g fill="#d5da6e"><circle cx="198" cy="342" r="78"/><circle cx="348" cy="342" r="78"/><circle cx="198" cy="492" r="78"/><circle cx="348" cy="492" r="78"/><rect x="190" y="330" width="170" height="170"/></g>'+
+ '<g stroke="#d5da6e" stroke-linecap="round" fill="none"><path d="M520 395H715" stroke-width="58"/><path d="M505 360L485 330" stroke-width="50"/><path d="M570 345V300" stroke-width="56"/><path d="M605 365L655 305" stroke-width="52"/><path d="M640 372L700 350" stroke-width="46"/></g>'+
+ '<g stroke="#d5da6e" stroke-linecap="round" stroke-width="38"><path d="M265 715V600"/><path d="M265 715V830"/><path d="M265 715H140"/><path d="M265 715L180 630"/><path d="M265 715L180 800"/><path d="M265 715L350 630"/></g></svg>').style.overflow='visible';
+/* striped panel with header bar */
+var st=at(326,411,724,704,'stripes');
+[0,87,170,261,349,436,537,611,703].forEach(function(x){var b=document.createElement('b');b.style.left=x+'px';st.appendChild(b)});
+at(326,411,724,69,'','').style.background='#163e44';
+/* stepped swatch columns, some of them cropped photos */
+at(496,731,113,129,'cell','',null).style.background='#e6ea9c';
+at(496,860,113,125,'cell','',['duo-p',178,600,100,112]);
+at(496,985,113,130,'cell','',null).style.background='#163e44';
+at(609,731,114,129,'cell','',['duo-v',590,490,100,114]);
+at(609,860,114,125,'cell','',null).style.background='#d045dc';
+at(609,985,114,130,'cell','',['duo-g',868,640,110,125]);
+/* Aa tile */
+at(55,860,439,255,'aa','<span>Aa</span>');
+/* diamond tile */
+at(723,609,111,122,'gl','<svg width="76" height="76" viewBox="0 0 76 76"><path d="M38 6L70 38 38 70 6 38z" fill="none" stroke="#d5da6e" stroke-width="12"/></svg>').style.background='#8263fd';
+/* small dashed frame with the two pill arrows */
+frame(723,731,387,384);
+at(794,795,256,117,'pill','<svg width="170" height="60" viewBox="0 0 170 60"><path d="M4 30H160M134 6l26 24-26 24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>').style.background='#163e44';
+at(794,937,256,115,'pill','<svg width="170" height="60" viewBox="0 0 170 60"><path d="M166 30H10M36 6L10 30l26 24" fill="none" stroke="#163e44" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>').style.background='#d5da6e';
+
+/* ---- fit the 1444x575 stage to its box, layout toggle, clip hooks ---- */
+var fit=$('fit'),stage=$('stage');
+function size(){var s=fit.clientWidth/1444;stage.style.transform='scale('+s+')'}
+size();addEventListener('resize',size);
+if('ResizeObserver' in window)new ResizeObserver(size).observe(fit);
+var cur='b';
+function set(l){
+  cur=l;
+  $('b').classList.toggle('on',l==='b');$('a').classList.toggle('on',l==='a');
+  [].forEach.call(document.querySelectorAll('#tog button'),function(b){b.classList.toggle('on',b.dataset.l===l)});
+}
+[].forEach.call(document.querySelectorAll('#tog button'),function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+if(location.hash.indexOf('clip')>-1)document.body.classList.add('clip');
+window.__rb={set:set,get:function(){return cur}};
+})();
+</script>
+<script>/* sandbox project bar: on phones its controls move to a panel under the visual */
+(function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
+</script>
+</body>
+</html>
