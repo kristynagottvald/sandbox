@@ -98,15 +98,15 @@ function texFascia() {
   const gr = c.createLinearGradient(0, 0, FW, 0); gr.addColorStop(0, '#46bdee'); gr.addColorStop(1, '#38aee3');
   c.fillStyle = gr; c.fill();
   /* logo */
-  fitText(g, 'lucky', X(-98), Y(66), 76 * PX, '#f2fbff', 700);
-  fitText(g, 'mobile', X(-108), Y(36), 54 * PX, '#f2fbff', 600);
-  c.save(); c.translate(X(-62), Y(33)); c.lineWidth = 6; c.strokeStyle = '#f2fbff'; c.beginPath(); c.arc(0, 0, 4.5 * PX, 0, 7); c.stroke();
+  fitText(g, 'lucky', X(-84), Y(63), 104 * PX, '#f2fbff', 700);
+  fitText(g, 'mobile', X(-107), Y(33), 56 * PX, '#f2fbff', 600);
+  c.save(); c.translate(X(-44), Y(32)); c.lineWidth = 8; c.strokeStyle = '#f2fbff'; c.beginPath(); c.arc(0, 0, 5.5 * PX, 0, 7); c.stroke();
   c.beginPath(); c.arc(-1.7 * PX, -1.2 * PX, .55 * PX, 0, 7); c.arc(1.7 * PX, -1.2 * PX, .55 * PX, 0, 7); c.fillStyle = '#f2fbff'; c.fill();
   c.beginPath(); c.arc(0, .6 * PX, 2.6 * PX, .15 * Math.PI, .85 * Math.PI); c.stroke(); c.restore();
-  fitText(g, 'Lucky Mobile. Lucky Savings.™', X(62), Y(91), 78 * PX, 'rgba(235,248,255,.8)', 600);
-  bubble(g, X(70), Y(62), 34 * PX, 20 * PX, -.12, '#8ed39a', '#2a6f49', '#15553a', ['No', 'surprises.'], .22);
-  bubble(g, X(116), Y(48), 27 * PX, 27 * PX, -.1, '#ffd93d', '#8a6a00', '#3a2f00', ['No', 'credit', 'check.'], .2);
-  bubble(g, X(14), Y(44), 44 * PX, 22 * PX, -.2, '#eef4fa', '#1d3892', '#1d3892', ['No long-term', 'commitment.'], .2);
+  fitText(g, 'Lucky Mobile. Lucky Savings.™', X(88), Y(94), 92 * PX, 'rgba(235,248,255,.8)', 600);
+  bubble(g, X(88), Y(73), 32 * PX, 19 * PX, -.15, '#8ed39a', '#2a6f49', '#15553a', ['No', 'surprises.'], .22);
+  bubble(g, X(123), Y(58), 26 * PX, 26 * PX, -.12, '#ffd93d', '#8a6a00', '#3a2f00', ['No', 'credit', 'check.'], .2);
+  bubble(g, X(40), Y(46), 42 * PX, 24 * PX, -.25, '#eef4fa', '#1d3892', '#1d3892', ['No long-term', 'commitment.'], .2);
   return g;
 }
 function texEnd() {                              /* right end: blue wrap, lit recess with shelves and product boxes */
@@ -279,58 +279,57 @@ function draw() {
   drawingContext.depthMask(true);
 
   /* lit pass */
-  ambientLight(150, 152, 158);
+  ambientLight(138, 141, 148);
   directionalLight(255, 248, 238, 0.3, 0.8, -0.55);
-  directionalLight(120, 130, 150, -0.35, 0.35, 0.85);
+  directionalLight(210, 216, 228, -0.35, 0.35, 0.85);
   pointLight(70, 80, 90, 0, -260, 80);
 
-  /* front counter */
+  /* front counter, raised 6cm on a dark recessed plinth */
+  fill(52, 44, 40); B(-14, 0, 60, 236, 6, 70);
+  push(); translate(0, -6, 0);
   push(); fill(246, 248, 249); model(G.body); texture(T.fascia); model(G.front); pop();
   /* right end wrap with the lit recess */
   push(); translate(150.3, -69.5, 60); rotateY(HALF_PI); texture(T.end); plane(90, 71); pop();
   /* counter top: three hinged display lids, phones on stands, card reader, monitor */
   for (let i = 0; i < 3; i++) {
-    push(); translate(-108 + i * 60, -108, 86); rotateX(-0.2);
-    fill(88, 194, 240); box(56, 3, 40);
+    push(); translate(-108 + i * 60, -108, 86); rotateX(-0.38);
+    fill(72, 176, 228); box(56, 3, 40); push(); translate(0, 4, 20.5); fill(40, 150, 214); box(50, 9, 2); pop();
     translate(0, -1.7, 0); rotateX(HALF_PI); texture(T.panels[i]); plane(54, 38); pop();
   }
   for (let i = 0; i < 3; i++) { push(); translate(-120 + i * 24, -112, 52); rotateX(-0.35); fill(30, 32, 36); box(9, 14, 1.2); pop(); fill(210); B(-120 + i * 24, 105, 52, 5, 4, 4); }
   fill(28, 30, 34); B(78, 105, 78, 10, 3, 14);
   fill(120, 126, 134); B(94, 105, 50, 5, 30, 5); B(94, 105, 50, 20, 1.5, 14);
   fill(26, 28, 32); B(94, 136, 48, 62, 38, 3);
+  pop();
 
   /* back cabinet along the back of the booth */
-  push(); translate(5, 0, -145);
+  push(); translate(5, 0, -100);
   fill(30, 58, 150); B(0, 0, 0, 270, 88, 48); fill(246, 248, 249); B(0, 88, 0, 278, 4, 54);
-  fill(40, 60, 150); B(0, 92, -22, 278, 70, 4);
   fill(28, 30, 34); B(-55, 92, 0, 6, 34, 6); B(-55, 92, 0, 26, 2, 14); B(-55, 126, 0, 58, 34, 3);
   for (let i = 0; i < 5; i++) { fill(228); B(55 + i * 22, 92, 6, 8, 2, 5); fill(40); push(); translate(55 + i * 22, -99, 6); rotateX(-0.3); box(7, 12, 1); pop(); }
   pop();
   /* blue bench by the tower */
-  fill(32, 88, 176); B(-196, 0, 78, 86, 38, 52); fill(60, 170, 232); B(-196, 38, 78, 86, 10, 52);
+  fill(32, 88, 176); B(-196, 0, 78, 86, 38, 52); fill(48, 150, 218); B(-196, 38, 78, 86, 10, 52);
   /* tall sign tower and thin pillar */
-  push(); translate(-196, 0, -30); rotateY(0.38);
+  push(); translate(-182, 0, 0); rotateY(0.3);
   fill(24, 46, 128); B(0, 0, 0, 76, 238, 22); fill(34, 62, 150); B(0, 238, 0, 80, 6, 26);
   pop();
   push(); translate(178, 0, 72);
-  fill(26, 50, 136); B(0, 0, 0, 14, 188, 56); fill(34, 62, 150); B(0, 188, 0, 18, 5, 60);
+  fill(26, 50, 136); B(0, 0, 0, 14, 204, 56); fill(34, 62, 150); B(0, 204, 0, 18, 5, 60);
   pop();
 
   /* emissive pass: screens, signs, glow */
   noLights();
-  push(); translate(-196, 0, -30); rotateY(0.38);
-  pn(0, 142, 11.3, 58, 145, T.tower); pn(0, 225, 11.3, 62, 28, T.plate);
+  push(); translate(-182, 0, 0); rotateY(0.3);
+  pn(0, 142, 11.3, 58, 145, T.tower); pn(0, 228, 11.8, 62, 24, T.plate);
   pop();
   push(); translate(178, 0, 72);
-  pn(7.3, 104, 0, 46, 150, T.pillar, HALF_PI); pn(-7.3, 104, 0, 46, 150, T.pillar, -HALF_PI);
+  pn(7.3, 112, 0, 46, 164, T.pillar, HALF_PI); pn(-7.3, 112, 0, 46, 164, T.pillar, -HALF_PI);
   pop();
-  push(); translate(-50, -143, -145 + 1.6); texture(T.scrA); plane(54, 30); pop();
-  push(); translate(94, -155, 49.6); texture(T.scrA); plane(58, 34); pop();
-  push(); translate(5, -44, -145 + 24.2); texture(T.cab); plane(262, 80); pop();
+  push(); translate(-50, -143, -100 + 1.6); texture(T.scrA); plane(54, 30); pop();
+  push(); translate(94, -161, 49.6); texture(T.scrA); plane(58, 34); pop();
+  push(); translate(5, -44, -100 + 24.2); texture(T.cab); plane(262, 80); pop();
 
-  drawingContext.depthMask(false);
-  push(); translate(150, -2, 60); rotateX(HALF_PI); tint(255, 110); texture(T.glow); plane(120, 150); noTint(); pop();
-  drawingContext.depthMask(true);
 }
 
 /* recorder hooks: window.__bk.play() starts the camera swing from the first frame, seek(ms) jumps to a point on it */
