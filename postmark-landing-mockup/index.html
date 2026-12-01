@@ -352,11 +352,11 @@ function drawMascot(ctx, W, H, t) {
 /* ===== 2. Logotype ===== */
 function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac, x0f } for the one-colour lockup on a coloured background
   if (o.bg !== false) { ctx.fillStyle = BLACK; ctx.fillRect(0, 0, W, H); }
-  ctx.font = '600 100px ' + SANS; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '-3px';
+  ctx.font = '700 100px ' + SANS; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '-3px';
   const m = (s) => ctx.measureText(s).width, cap100 = ctx.measureText('H').actualBoundingBoxAscent;
   const ow100 = cap100 * 1.06, g100 = cap100 * 0.03, total = m('P') + ow100 + 2 * g100 + m('STMARK');
   const k = (W * (o.frac || 0.84)) / total, fs = 100 * k, cap = cap100 * k;
-  ctx.font = '600 ' + fs + 'px ' + SANS; ctx.letterSpacing = (-3 * k) + 'px';
+  ctx.font = '700 ' + fs + 'px ' + SANS; ctx.letterSpacing = (-3 * k) + 'px';
   const rows = o.rows || 3, ink = o.ink || WHITE, x0 = W * (o.x0f == null ? 0.08 : o.x0f), lh = cap * 1.14, y0 = (H - (cap + (rows - 1) * lh)) / 2 + cap, g = g100 * k, ow = ow100 * k;
   ctx.fillStyle = ink; ctx.fillText('P', x0, y0);
   const sx = x0 + ctx.measureText('P').width + g, stampX = sx + ow / 2, stampY = y0 - cap / 2;
