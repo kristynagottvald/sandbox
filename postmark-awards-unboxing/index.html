@@ -524,6 +524,7 @@ function setup() {
   if (HP.has('p')) { mode = 'manual'; Pm = Pshow = +HP.get('p'); }
   new ResizeObserver(() => resizeCanvas(holder.clientWidth, holder.clientHeight)).observe(holder);
   bindUI();
+  if (SOLO && window.IntersectionObserver) new IntersectionObserver((es) => { soloVisible = es[es.length - 1].isIntersecting; }).observe(holder);
 }
 function triFlush() {
   if (!FLAT.length) return;
@@ -542,7 +543,9 @@ function ovDraw(list, additive) {
   for (const q of list) { texture(q.tex); tint(q.rgb[0], q.rgb[1], q.rgb[2], q.a); beginShape(TRIANGLES); const c = q.c, uv = [[0, 0], [1, 0], [1, 1], [0, 1]]; for (const i of [0, 1, 2, 0, 2, 3]) vertex(c[i][0], -c[i][1], c[i][2], uv[i][0], uv[i][1]); endShape(); }
   if (additive) blendMode(BLEND); gl.depthMask(true); tint(255, 255, 255, 255);
 }
+let soloVisible = true;
 function draw() {
+  if (SOLO && !soloVisible) return; /* #award: idle while scrolled out of view */
   if (SOLO) clear(); else background(42, 21, 104); // deep brand purple #2A1568
   if (!texReady) return;
   const dt = Math.min(0.1, deltaTime / 1000);
