@@ -77,7 +77,7 @@ body.clip .fit{max-width:none}
 .stripes{background:var(--paper)}
 .stripes b{position:absolute;top:0;bottom:0;width:22px;background:var(--lime)}
 .cell{overflow:hidden}
-.aa{background:#c9c3ff}
+.aa{background:var(--pink)}
 
 .pill{border-radius:60px;display:flex;align-items:center;justify-content:center}
 svg.fr{overflow:visible}
@@ -148,11 +148,11 @@ function frame(x,y,w,h){
    '<svg class="fr" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'" fill="none" stroke="#8263fd" stroke-width="16"/><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'" fill="none" stroke="#d045dc" stroke-width="16" stroke-dasharray="19 19"/></svg>').style.overflow='visible';
 }
 frame(90,212,694,650);
-/* flat, solid finance glyphs in the percent sign's style: a dollar coin, a mailer and rising bars */
+/* Figma stickers inside it: a flat piggy bank in the percent sign's style, the blobby mailer and the dollar magnifier */
 at(90,212,694,650,'',
- '<svg width="694" height="650" viewBox="90 212 694 650" style="display:block"><circle cx="262" cy="392" r="128" fill="#d5da6e"/><text x="262" y="448" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="800" font-size="160" fill="#4131f1">$</text>'+
- '<rect x="490" y="262" width="240" height="140" fill="#c9c3ff"/><path d="M490 262H730L610 352z" fill="#4131f1"/>'+
- '<g fill="#fff"><rect x="135" y="730" width="48" height="100"/><rect x="198" y="672" width="48" height="158"/><rect x="261" y="610" width="48" height="220"/></g></svg>').style.overflow='visible';
+ '<svg width="694" height="650" viewBox="90 212 694 650" style="display:block"><g fill="#d045dc"><ellipse cx="235" cy="375" rx="125" ry="95"/><rect x="335" y="348" width="62" height="52" rx="12"/><path d="M215 300L262 262L292 312z"/><rect x="168" y="440" width="42" height="64" rx="8"/><rect x="252" y="440" width="42" height="64" rx="8"/></g><circle cx="318" cy="352" r="11" fill="#4131f1"/><rect x="190" y="320" width="64" height="14" rx="7" fill="#4131f1"/>'+
+ '<g fill="none" stroke="#c9c3ff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"><rect x="505" y="290" width="215" height="100" rx="22"/><path d="M515 300L612 360L710 300"/></g><circle cx="700" cy="268" r="20" fill="#d5da6e"/>'+
+ '<g stroke="#d5da6e" stroke-linecap="round"><path d="M168 770L128 822" stroke-width="36"/></g><circle cx="232" cy="702" r="98" fill="#d5da6e"/><circle cx="232" cy="702" r="76" fill="none" stroke="#4131f1" stroke-width="8"/><text x="232" y="740" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="800" font-size="104" fill="#4131f1">$</text></svg>').style.overflow='visible';
 /* striped panel with header bar */
 var st=at(326,411,724,704,'stripes');
 [0,87,170,261,349,436,537,611,703].forEach(function(x){var b=document.createElement('b');b.style.left=x+'px';st.appendChild(b)});
