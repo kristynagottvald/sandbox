@@ -51,7 +51,7 @@ const CLIP = location.hash.indexOf('clip') > -1;
 if (CLIP) document.documentElement.classList.add('clip');
 const FONT = '"Fredoka","Nunito","Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif';
 const COL = { sky: [61, 180, 233], sky2: [112, 205, 242], navy: [29, 56, 146], navy2: [20, 40, 112], white: [245, 247, 248], dark: [28, 30, 34] };
-const HOME = { a: 0.5, e: 0.26, d: 640 };
+const HOME = { a: 0.55, e: 0.22, d: 560 };
 let camA = HOME.a, camE = HOME.e, camD = HOME.d, autoRot = !CLIP, dragging = false, clipMs = null, clipPlaying = false;
 let T = {}, G = {}, built = false;
 
@@ -67,21 +67,22 @@ function pathRound(ctx, pts, r) {            /* rounded polygon path through pts
   }
   ctx.closePath();
 }
-function fitText(g, str, cx, cy, w, col, weight) {   /* text centred at cx,cy whose width is w */
+function fitText(g, str, cx, cy, w, col, weight, bold) {   /* text centred at cx,cy whose width is w */
   const c = g.drawingContext; c.save(); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.font = (weight || 600) + ' 100px ' + FONT; const m = c.measureText(str).width;
-  const s = 100 * w / m; c.font = (weight || 600) + ' ' + s + 'px ' + FONT; c.fillText(str, cx, cy); c.restore(); return s;
+  const s = 100 * w / m; c.font = (weight || 600) + ' ' + s + 'px ' + FONT; if (bold) { c.lineJoin = 'round'; c.lineWidth = bold; c.strokeStyle = col; c.strokeText(str, cx, cy); } c.fillText(str, cx, cy); c.restore(); return s;
 }
-function bubble(g, cx, cy, w, h, rot, fill, stroke, txt, lines, tail) {
-  const c = g.drawingContext; c.save(); c.translate(cx, cy); c.rotate(rot);
-  c.beginPath(); c.moveTo(-w / 2 + h * .22, -h / 2);
-  c.arcTo(w / 2, -h / 2, w / 2, h / 2, h * .28); c.arcTo(w / 2, h / 2, -w / 2, h / 2, h * .28);
-  c.lineTo(w * (tail || .25), h / 2); c.lineTo(w * (tail || .25) - h * .2, h / 2 + h * .32); c.lineTo(w * (tail || .25) - h * .42, h / 2);
-  c.arcTo(-w / 2, h / 2, -w / 2, -h / 2, h * .28); c.arcTo(-w / 2, -h / 2, w / 2, -h / 2, h * .28); c.closePath();
-  c.fillStyle = fill; c.fill(); c.lineWidth = h * .06; c.strokeStyle = stroke; c.stroke();
-  const fs = Math.min(h * .72 / lines.length, w * .2); c.fillStyle = txt; c.textAlign = 'center'; c.textBaseline = 'middle';
+function bubble(g, cx, cy, w, h, rot, fill, stroke, txt, lines, tail, box) {
+  const c = g.drawingContext, r = box ? h * .04 : h * .3, tx = w * (tail || .25); c.save(); c.translate(cx, cy); c.rotate(rot);
+  c.beginPath(); c.moveTo(-w / 2 + r, -h / 2);
+  c.arcTo(w / 2, -h / 2, w / 2, h / 2, r); c.arcTo(w / 2, h / 2, -w / 2, h / 2, r);
+  c.lineTo(tx + h * .08, h / 2); c.lineTo(tx - h * .3, h / 2 + h * .34); c.lineTo(tx - h * .42, h / 2);
+  c.arcTo(-w / 2, h / 2, -w / 2, -h / 2, r); c.arcTo(-w / 2, -h / 2, w / 2, -h / 2, r); c.closePath();
+  c.fillStyle = fill; c.fill(); c.lineWidth = h * .07; c.lineJoin = 'round'; c.strokeStyle = stroke; c.stroke();
+  const fs = Math.min(h * .7 / lines.length, w * .2); c.fillStyle = txt; c.textAlign = 'left'; c.textBaseline = 'middle';
   c.font = '700 ' + fs + 'px ' + FONT;
-  lines.forEach((l, i) => c.fillText(l, 0, (i - (lines.length - 1) / 2) * fs * 1.02 - h * .02));
+  const lw = Math.max.apply(null, lines.map((l) => c.measureText(l).width));
+  lines.forEach((l, i) => c.fillText(l, -lw / 2, (i - (lines.length - 1) / 2) * fs * 1.04));
   c.restore();
 }
 function B(x, y0, z, w, h, d) { push(); translate(x, -(y0 + h / 2), z); box(w, h, d); pop(); }
@@ -91,90 +92,100 @@ function pn(x, y, z, w, h, tex, ry) { push(); translate(x, -y, z); if (ry) rotat
 const PX = 2048 / 300;                         /* fascia px per cm */
 const FW = 2048, FH = Math.round(105 * PX);
 function texFascia() {
-  const g = mk(FW, FH), c = g.drawingContext;
-  c.fillStyle = '#f6f8f9'; c.fillRect(0, 0, FW, FH);
+  const g = mk(FW, FH), c = g.drawingContext, CREAM = '#efe7d6', NAVY = '#16307e';
+  c.fillStyle = '#f4f6f6'; c.fillRect(0, 0, FW, FH);
   const X = (x) => (x + 150) * PX, Y = (y) => (105 - y) * PX;
   pathRound(c, [[X(-147), Y(3)], [X(111), Y(3)], [X(147), Y(35.5)], [X(147), Y(102)], [X(-147), Y(102)]], 62);
-  const gr = c.createLinearGradient(0, 0, FW, 0); gr.addColorStop(0, '#46bdee'); gr.addColorStop(1, '#38aee3');
+  const gr = c.createLinearGradient(0, 0, FW, 0); gr.addColorStop(0, '#58b3da'); gr.addColorStop(1, '#4ba8d3');
   c.fillStyle = gr; c.fill();
-  /* logo */
-  fitText(g, 'lucky', X(-84), Y(63), 104 * PX, '#f2fbff', 700);
-  fitText(g, 'mobile', X(-107), Y(33), 56 * PX, '#f2fbff', 600);
-  c.save(); c.translate(X(-44), Y(32)); c.lineWidth = 8; c.strokeStyle = '#f2fbff'; c.beginPath(); c.arc(0, 0, 5.5 * PX, 0, 7); c.stroke();
-  c.beginPath(); c.arc(-1.7 * PX, -1.2 * PX, .55 * PX, 0, 7); c.arc(1.7 * PX, -1.2 * PX, .55 * PX, 0, 7); c.fillStyle = '#f2fbff'; c.fill();
-  c.beginPath(); c.arc(0, .6 * PX, 2.6 * PX, .15 * Math.PI, .85 * Math.PI); c.stroke(); c.restore();
-  fitText(g, 'Lucky Mobile. Lucky Savings.™', X(88), Y(94), 92 * PX, 'rgba(235,248,255,.8)', 600);
-  bubble(g, X(88), Y(73), 32 * PX, 19 * PX, -.15, '#8ed39a', '#2a6f49', '#15553a', ['No', 'surprises.'], .22);
-  bubble(g, X(123), Y(58), 26 * PX, 26 * PX, -.12, '#ffd93d', '#8a6a00', '#3a2f00', ['No', 'credit', 'check.'], .2);
-  bubble(g, X(40), Y(46), 42 * PX, 24 * PX, -.25, '#eef4fa', '#1d3892', '#1d3892', ['No long-term', 'commitment.'], .2);
+  /* logo: cream, heavy, left aligned */
+  fitText(g, 'lucky', X(-74), Y(62), 100 * PX, CREAM, 700, 11);
+  fitText(g, 'mobile', X(-92), Y(41), 54 * PX, CREAM, 600);
+  c.save(); c.translate(X(-39), Y(28)); c.lineWidth = 9; c.strokeStyle = NAVY; c.fillStyle = NAVY; c.beginPath(); c.arc(0, 0, 8.6 * PX, 0, 7); c.stroke();
+  c.beginPath(); c.arc(-3 * PX, -2 * PX, 1.1 * PX, 0, 7); c.arc(3 * PX, -2 * PX, 1.1 * PX, 0, 7); c.fill();
+  c.lineCap = 'round'; c.beginPath(); c.arc(0, .6 * PX, 4.8 * PX, .12 * Math.PI, .88 * Math.PI); c.stroke(); c.restore();
+  fitText(g, 'Lucky Mobile. Lucky Savings.™', X(86), Y(94), 92 * PX, CREAM, 600);
+  bubble(g, X(86), Y(73), 34 * PX, 20 * PX, -.12, '#6fae6a', '#16307e', '#16307e', ['No', 'surprises.'], .22);
+  bubble(g, X(124), Y(58), 27 * PX, 27 * PX, -.1, '#f1dd2e', '#16307e', '#16307e', ['No', 'credit', 'check.'], .2);
+  bubble(g, X(40), Y(46), 44 * PX, 24 * PX, -.3, '#d4dde6', '#16307e', '#16307e', ['No', 'long-term', 'commitment.'], .78, true);
   return g;
 }
-function texEnd() {                              /* right end: blue wrap, lit recess with shelves and product boxes */
+function texEnd() {                              /* right end: blue wrap, lit recess with slat wall, phone cases above and boxes below */
   const W = 512, H = 416, g = mk(W, H), c = g.drawingContext;
-  c.fillStyle = '#f6f8f9'; c.fillRect(0, 0, W, H);
-  pathRound(c, [[10, 10], [W - 10, 10], [W - 10, H - 10], [10, H - 10]], 26); c.fillStyle = '#3cb2e8'; c.fill();
-  c.fillStyle = '#d6f1ff'; pathRound(c, [[60, 50], [W - 60, 50], [W - 60, H - 50], [60, H - 50]], 14); c.fill();
-  const cols = ['#5cbf72', '#ffd93d', '#3a8be0', '#f08a5d', '#ffffff', '#8c6be0'];
-  for (let s = 0; s < 3; s++) {
-    const y = 120 + s * 82; c.fillStyle = 'rgba(40,120,170,.55)'; c.fillRect(70, y + 52, W - 140, 5);
-    for (let i = 0; i < 6; i++) { c.fillStyle = cols[(i + s * 2) % 6]; c.fillRect(82 + i * 62, y + (i % 2 ? 6 : 0), 40, 52 - (i % 2 ? 6 : 0)); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(82 + i * 62 + 30, y + (i % 2 ? 6 : 0), 10, 52 - (i % 2 ? 6 : 0)); }
-  }
-  fitText(g, 'lucky', W / 2, 88, 120, '#2a8fc8', 700);
+  c.fillStyle = '#f4f6f6'; c.fillRect(0, 0, W, H);
+  pathRound(c, [[10, 10], [W - 10, 10], [W - 10, H - 10], [10, H - 10]], 30); c.fillStyle = '#4ba8d3'; c.fill();
+  c.fillStyle = '#e9f8ff'; pathRound(c, [[56, 60], [W - 56, 60], [W - 56, H - 44], [56, H - 44]], 40); c.fill();
+  c.fillStyle = '#58b8e6'; for (let i = 0; i < 7; i++) c.fillRect(74, 150 + i * 26, W - 148, 9);
+  for (let i = 0; i < 3; i++) { c.fillStyle = '#3a3f46'; c.fillRect(96 + i * 118, 84, 78, 64); c.fillStyle = '#6c737c'; c.fillRect(104 + i * 118, 94, 62, 18); }
+  const bx = ['#dff0c8', '#c9e6a8', '#eef6e2'];
+  for (let i = 0; i < 3; i++) { c.fillStyle = bx[i]; c.fillRect(100 + i * 112, 250, 84, 100); c.fillStyle = '#74b34a'; c.fillRect(100 + i * 112, 250, 84, 22); }
   return g;
 }
-function texPanel(k) {                           /* the three hinged display lids on the counter */
-  const g = mk(256, 256), c = g.drawingContext;
-  c.fillStyle = '#58c2f0'; c.fillRect(0, 0, 256, 256);
-  c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(0, 0, 256, 34);
-  if (k === 0) {            /* phone + SIM card */
-    c.fillStyle = '#fff'; pathRound(c, [[40, 70], [216, 70], [216, 210], [40, 210]], 10); c.fill();
-    c.fillStyle = '#1d3892'; pathRound(c, [[70, 90], [110, 90], [110, 190], [70, 190]], 8); c.fill();
-    c.fillStyle = '#58c2f0'; c.fillRect(76, 100, 28, 70);
-    c.fillStyle = '#ffd93d'; c.fillRect(140, 100, 52, 36); c.fillStyle = '#1d3892'; c.fillRect(150, 150, 40, 8); c.fillRect(150, 168, 28, 8);
-  } else if (k === 1) {     /* plan sheet with rows */
-    c.fillStyle = '#fff'; c.fillRect(34, 62, 188, 160);
-    c.fillStyle = '#1d3892'; c.fillRect(46, 74, 90, 12);
-    for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#e8f3fb' : '#cfe7f6'; c.fillRect(46, 100 + i * 20, 164, 15); }
-    c.fillStyle = '#ffd93d'; c.fillRect(150, 74, 60, 14);
-  } else {                  /* coverage map */
-    c.fillStyle = '#fff'; c.fillRect(34, 62, 188, 160);
-    c.fillStyle = '#f2dc2e'; c.beginPath(); c.moveTo(52, 190); c.lineTo(70, 120); c.lineTo(110, 100); c.lineTo(150, 84); c.lineTo(200, 100); c.lineTo(212, 150); c.lineTo(170, 190); c.lineTo(120, 206); c.closePath(); c.fill();
-    c.fillStyle = '#d7e8f5'; c.fillRect(44, 70, 40, 24); c.fillStyle = '#1d3892'; c.fillRect(48, 76, 26, 5);
+function texPanel(k) {                           /* top of each hinged lid: yellow bubble, white card with the content */
+  const g = mk(256, 512), c = g.drawingContext;
+  c.fillStyle = '#5cc0ea'; c.fillRect(0, 0, 256, 512);
+  bubble(g, 128, 80, 120, 52, 0, '#f1dd2e', '#16307e', '#16307e', k === 0 ? ['Switching', 'is easy!'] : k === 1 ? ['Pick your', 'plan'] : ["We've got", 'you covered'], .25);
+  c.fillStyle = '#f6f9fb'; c.fillRect(26, 170, 204, 250);
+  if (k === 0) {
+    c.strokeStyle = '#16307e'; c.setLineDash([6, 5]); c.lineWidth = 3; c.strokeRect(40, 190, 70, 120); c.setLineDash([]);
+    c.fillStyle = '#4aa9d4'; c.fillRect(130, 200, 70, 100); c.fillStyle = '#16307e'; c.fillRect(140, 214, 40, 6);
+  } else if (k === 1) {
+    c.fillStyle = '#16307e'; c.fillRect(40, 186, 100, 10);
+    for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? '#e5f0f8' : '#c9e1f1'; c.fillRect(40, 206 + i * 22, 176, 16); }
+  } else {
+    c.fillStyle = '#f2dc2e'; c.beginPath(); c.moveTo(44, 380); c.lineTo(60, 300); c.lineTo(110, 268); c.lineTo(160, 236); c.lineTo(210, 260); c.lineTo(214, 330); c.lineTo(160, 390); c.lineTo(100, 404); c.closePath(); c.fill();
+    c.fillStyle = '#9fc7e4'; c.fillRect(40, 182, 60, 38);
   }
-  /* little icon tab along the front lip */
-  c.fillStyle = '#1d3892'; c.fillRect(100, 230, 56, 6); c.fillRect(110, 238, 36, 4);
+  return g;
+}
+function texLip(k) {                             /* the lid's front lip that folds down over the fascia: navy line icon, stepped bottom */
+  const g = mk(256, 128), c = g.drawingContext;
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(256, 0); c.lineTo(256, 92); c.lineTo(236, 128); c.lineTo(20, 128); c.lineTo(0, 100); c.closePath();
+  c.fillStyle = '#6bc6ee'; c.fill();
+  c.strokeStyle = '#16307e'; c.lineWidth = 6; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (k === 0) { c.strokeRect(60, 40, 40, 62); c.beginPath(); c.arc(130, 62, 12, 0, 7); c.stroke(); c.strokeRect(156, 58, 26, 34); }
+  else if (k === 1) { c.strokeRect(96, 52, 22, 50); c.strokeRect(122, 36, 30, 66); c.strokeRect(78, 78, 18, 24); c.beginPath(); c.moveTo(70, 102); c.lineTo(186, 102); c.stroke(); }
+  else { c.beginPath(); c.moveTo(80, 90); c.lineTo(96, 50); c.lineTo(130, 40); c.lineTo(170, 58); c.lineTo(176, 92); c.lineTo(130, 102); c.closePath(); c.stroke(); }
   return g;
 }
 function texCabinet() {
   const g = mk(1024, 256), c = g.drawingContext;
-  c.fillStyle = '#1e3a96'; c.fillRect(0, 0, 1024, 256);
-  for (let i = 0; i < 6; i++) {
-    const x = 14 + i * 168; c.fillStyle = '#233f9f'; c.fillRect(x, 16, 156, 224);
-    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3; c.strokeRect(x, 16, 156, 224);
-    c.fillStyle = '#9fb4e6'; c.fillRect(x + 62, 30, 32, 5);
-  }
+  c.fillStyle = '#1c3d98'; c.fillRect(0, 0, 1024, 256);
+  const doors = [[10, 160], [180, 160], [350, 160], [520, 160], [690, 160], [860, 154]];
+  doors.forEach((d, i) => {
+    c.fillStyle = '#20449f'; c.fillRect(d[0], 14, d[1], 228); c.strokeStyle = 'rgba(0,0,20,.45)'; c.lineWidth = 3; c.strokeRect(d[0], 14, d[1], 228);
+    c.fillStyle = '#c9d2dc'; c.beginPath(); c.arc(d[0] + (i % 2 ? 24 : d[1] - 24), 38, 7, 0, 7); c.fill();
+  });
   return g;
 }
-function texTower() {                            /* tall navy sign tower's screen */
-  const g = mk(256, 640), c = g.drawingContext;
-  const gr = c.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#d9f3ff'); gr.addColorStop(1, '#a9e0fb');
-  c.fillStyle = gr; c.fillRect(0, 0, 256, 640);
-  c.fillStyle = 'rgba(255,255,255,.55)';
-  for (let i = 0; i < 28; i++) { const x = 20 + (i * 83) % 216, y = 20 + (i * 151) % 600, r = 10 + (i * 7) % 22; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
-  fitText(g, 'No surprises.', 128, 190, 190, '#15553a', 700);
-  fitText(g, 'Lucky', 128, 330, 180, '#2a8fc8', 700);
-  fitText(g, 'Savings', 128, 410, 200, '#2a8fc8', 700);
+function texTower() {                            /* sign tower front: logo on navy, big pale screen, sky-blue lower body */
+  const g = mk(256, 900), c = g.drawingContext;
+  c.fillStyle = '#16307e'; c.fillRect(0, 0, 256, 900);
+  c.fillStyle = '#0c1a4a'; c.beginPath(); c.arc(36, 46, 13, 0, 7); c.fill(); c.fillStyle = '#5b6fb0'; c.beginPath(); c.arc(33, 43, 4, 0, 7); c.fill();
+  fitText(g, 'lucky', 148, 92, 150, '#eef7fb', 700); fitText(g, 'mobile', 148, 140, 84, '#bfe6f8', 600);
+  const gr = c.createLinearGradient(0, 180, 0, 700); gr.addColorStop(0, '#d9e3e4'); gr.addColorStop(1, '#a9c3cb');
+  c.fillStyle = gr; pathRound(c, [[26, 190], [230, 190], [230, 690], [26, 690]], 10); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.38)'; c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 3;
+  for (let i = 0; i < 18; i++) { const x = 52 + (i % 3) * 66, y = 250 + Math.floor(i / 3) * 70; c.beginPath(); c.arc(x, y, 22, 0, 7); c.stroke(); c.beginPath(); c.arc(x - 7, y - 5, 2.6, 0, 7); c.arc(x + 7, y - 5, 2.6, 0, 7); c.fill(); }
+  c.fillStyle = '#4fb0e0'; c.fillRect(0, 710, 256, 190); c.fillStyle = '#7ccbef'; c.fillRect(0, 710, 256, 14); c.fillStyle = '#3b97c8'; c.fillRect(30, 770, 196, 100);
   return g;
+}
+function texOff() {
+  const g = mk(128, 80), c = g.drawingContext, gr = c.createLinearGradient(0, 0, 128, 80); gr.addColorStop(0, '#2a2f36'); gr.addColorStop(.5, '#14171b'); gr.addColorStop(1, '#23282e'); c.fillStyle = gr; c.fillRect(0, 0, 128, 80); return g;
 }
 function texLogoPlate(w, h) {
   const g = mk(w, h), c = g.drawingContext; c.fillStyle = '#1d3892'; c.fillRect(0, 0, w, h);
   fitText(g, 'lucky', w * .5, h * .42, w * .74, '#eaf8ff', 700); fitText(g, 'mobile', w * .5, h * .78, w * .46, '#9fdcf8', 600); return g;
 }
-function texPillar() {                           /* narrow lit sign pillar */
+function texPillar() {                           /* narrow lit sign pillar: logo on navy, pale lit panel with copy */
   const g = mk(160, 640), c = g.drawingContext;
-  const gr = c.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#e8f8ff'); gr.addColorStop(1, '#bfe8fb'); c.fillStyle = gr; c.fillRect(0, 0, 160, 640);
-  c.fillStyle = '#2a8fc8'; c.save(); c.translate(80, 150); c.rotate(-Math.PI / 2); fitText(g, 'lucky', 0, 0, 240, '#2a8fc8', 700); c.restore();
-  c.fillStyle = '#3cb2e8'; for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(34 + (i * 53) % 90, 330 + i * 40, 8 + (i % 3) * 4, 0, 7); c.fill(); }
+  c.fillStyle = '#16307e'; c.fillRect(0, 0, 160, 640);
+  fitText(g, 'lucky', 84, 74, 104, '#eef7fb', 700); fitText(g, 'mobile', 84, 112, 62, '#bfe6f8', 600);
+  const gr = c.createLinearGradient(0, 150, 0, 626); gr.addColorStop(0, '#e6f6ff'); gr.addColorStop(1, '#a9dcf5');
+  c.fillStyle = gr; pathRound(c, [[16, 150], [144, 150], [144, 626], [16, 626]], 8); c.fill();
+  c.fillStyle = '#2b86bd';
+  [92, 80, 96, 70, 88, 60, 84, 52].forEach((w, i) => c.fillRect(30, 178 + i * 24, w, 10));
+  c.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(40 + (i * 37) % 90, 420 + i * 32, 12, 0, 7); c.fill(); }
   return g;
 }
 function texScreen(w, h) {                       /* monitor showing the lucky logo on teal */
@@ -182,8 +193,8 @@ function texScreen(w, h) {                       /* monitor showing the lucky lo
   fitText(g, 'lucky', w / 2, h * .46, w * .34, '#d8f3f6', 700); fitText(g, 'mobile', w / 2, h * .62, w * .2, '#9fd6de', 600); return g;
 }
 function texRug() {
-  const g = mk(256, 256); g.noStroke(); g.background(138, 92, 56); randomSeed(5);
-  for (let i = 0; i < 2600; i++) { g.fill(random(95, 175), random(60, 112), random(30, 70), random(40, 120)); g.rect(random(256), random(256), random(1, 4), random(1, 3)); }
+  const g = mk(256, 256); g.noStroke(); g.background(176, 108, 58); randomSeed(5);
+  for (let i = 0; i < 3200; i++) { g.fill(random(120, 215), random(70, 130), random(30, 70), random(60, 140)); g.rect(random(256), random(256), random(1, 4), random(1, 3)); }
   return g;
 }
 function texRadial(rgb, a0, a1) {
@@ -205,30 +216,38 @@ function roundedPts(corners) {                 /* [x,y,r] CCW in x / y-up -> smo
   return out;
 }
 const COUNTER = roundedPts([[-150, 0, 10], [112, 0, 0], [150, 34, 5], [150, 105, 14], [-150, 105, 14]]);
-const CZ0 = 15, CZ1 = 105;                      /* counter front z (customer side) = CZ1 */
-function counterFront() {                       /* the textured wrap, as one mesh */
-  beginShape(); normal(0, 0, 1);
-  COUNTER.forEach((p) => vertex(p[0], -p[1], CZ1, (p[0] + 150) / 300, 1 - p[1] / 105));
-  endShape(CLOSE);
+const TOWER = [[-33, 0], [33, 0], [33, 236], [8, 236], [-33, 212]];      /* sign tower profile (top-left corner cut) */
+const PILLAR = [[-26, 0], [26, 0], [26, 206], [8, 206], [-26, 188]];
+const CZ0 = 15, CZ1 = 105;                      /* counter back / front z */
+function frontGeo(pts, z, x0, W, H) {          /* textured face of an extruded outline (outline in x / y-up) */
+  return buildGeometry(() => {
+    textureMode(NORMAL); noStroke(); beginShape(); normal(0, 0, 1);
+    pts.forEach((p) => vertex(p[0], -p[1], z, (p[0] - x0) / W, 1 - p[1] / H));
+    endShape(CLOSE);
+  });
 }
-function counterBody() {
-  fill(246, 248, 249); noStroke();
-  beginShape(); normal(0, 0, -1); COUNTER.forEach((p) => vertex(p[0], -p[1], CZ0)); endShape(CLOSE);
-  const n = COUNTER.length;
-  for (let i = 0; i < n; i++) {
-    const a = COUNTER[i], b = COUNTER[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
-    beginShape(); normal(dy / l, dx / l, 0);
-    vertex(a[0], -a[1], CZ0); vertex(b[0], -b[1], CZ0); vertex(b[0], -b[1], CZ1); vertex(a[0], -a[1], CZ1); endShape(CLOSE);
-  }
+function bodyGeo(pts, z0, z1, col) {           /* back face and sides of the extrusion */
+  return buildGeometry(() => {
+    fill(col[0], col[1], col[2]); noStroke();
+    beginShape(); normal(0, 0, -1); pts.forEach((p) => vertex(p[0], -p[1], z0)); endShape(CLOSE);
+    const n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      beginShape(); normal(dy / l, dx / l, 0);
+      vertex(a[0], -a[1], z0); vertex(b[0], -b[1], z0); vertex(b[0], -b[1], z1); vertex(a[0], -a[1], z1); endShape(CLOSE);
+    }
+  });
 }
 
 function build() {
-  T.fascia = texFascia(); T.end = texEnd(); T.panels = [0, 1, 2].map(texPanel); T.cab = texCabinet();
-  T.tower = texTower(); T.plate = texLogoPlate(256, 128); T.pillar = texPillar(); T.scrA = texScreen(256, 160);
+  T.fascia = texFascia(); T.end = texEnd(); T.panels = [0, 1, 2].map(texPanel); T.lips = [0, 1, 2].map(texLip); T.off = texOff(); T.cab = texCabinet();
+  T.tower = texTower(); T.pillar = texPillar(); T.scrA = texScreen(256, 160);
   T.rug = texRug();
   T.shadow = texRadial([0, 0, 0], 255, 0); T.glow = texRadial([120, 215, 255], 255, 0);
   textureMode(NORMAL);
-  G.front = buildGeometry(counterFront); G.body = buildGeometry(counterBody);
+  G.front = frontGeo(COUNTER, CZ1, -150, 300, 105); G.body = bodyGeo(COUNTER, CZ0, CZ1, [246, 248, 249]);
+  G.tFront = frontGeo(TOWER, 20.3, -33, 66, 236); G.tBody = bodyGeo(TOWER, -20, 20, [22, 44, 126]);
+  G.pFront = frontGeo(PILLAR, 7.3, -26, 52, 206); G.pBody = bodyGeo(PILLAR, -7, 7, [24, 46, 128]);
   built = true;
 }
 
@@ -272,10 +291,10 @@ function draw() {
 
   noStroke(); noLights();
   /* plain floor, rug, shadow (unlit) */
-  push(); rotateX(HALF_PI); fill(152, 156, 160); plane(6000, 6000); pop();
-  push(); translate(0, -0.5, -45); rotateX(HALF_PI); texture(T.rug); plane(360, 330); pop();
+  push(); rotateX(HALF_PI); fill(206, 202, 194); plane(6000, 6000); pop();
+  fill(62, 42, 30); B(0, 0, -45, 372, 3, 342); push(); translate(0, -3.2, -45); rotateX(HALF_PI); texture(T.rug); plane(364, 334); pop();
   drawingContext.depthMask(false);
-  push(); translate(0, -1, -30); rotateX(HALF_PI); tint(255, 120); texture(T.shadow); plane(560, 470); noTint(); pop();
+  push(); translate(0, -3.6, -30); rotateX(HALF_PI); tint(255, 120); texture(T.shadow); plane(560, 470); noTint(); pop();
   drawingContext.depthMask(true);
 
   /* lit pass */
@@ -285,21 +304,27 @@ function draw() {
   pointLight(70, 80, 90, 0, -260, 80);
 
   /* front counter, raised 6cm on a dark recessed plinth */
-  fill(52, 44, 40); B(-14, 0, 60, 236, 6, 70);
+  fill(150, 154, 154); B(-20, 0, 60, 248, 6, 76);
   push(); translate(0, -6, 0);
   push(); fill(246, 248, 249); model(G.body); texture(T.fascia); model(G.front); pop();
   /* right end wrap with the lit recess */
   push(); translate(150.3, -69.5, 60); rotateY(HALF_PI); texture(T.end); plane(90, 71); pop();
-  /* counter top: three hinged display lids, phones on stands, card reader, monitor */
+  /* counter top (group is raised 6, so the top sits at y=105 here): the three hinged lids run the full depth,
+     each folds down over the fascia's top edge as a lip; white stands with phones; mat; card reader; navy privacy screen; monitor */
   for (let i = 0; i < 3; i++) {
-    push(); translate(-108 + i * 60, -108, 86); rotateX(-0.38);
-    fill(72, 176, 228); box(56, 3, 40); push(); translate(0, 4, 20.5); fill(40, 150, 214); box(50, 9, 2); pop();
-    translate(0, -1.7, 0); rotateX(HALF_PI); texture(T.panels[i]); plane(54, 38); pop();
+    const lx = -122 + i * 54;
+    push(); translate(lx, -(105 + 11), (CZ0 + CZ1) / 2 + 2); rotateX(-0.17);
+    fill(92, 192, 234); box(52, 3.6, 92);
+    push(); translate(0, -1.4, 0); rotateX(HALF_PI); texture(T.panels[i]); plane(50, 90); pop();
+    pop();
+    push(); translate(lx, -(105 + 2) + 12.5, CZ1 + 3.4 + 0.2); texture(T.lips[i]); plane(52, 29); pop();
+    fill(236); B(lx, 105 + 8.6, 36, 5, 5, 5); push(); translate(lx, -(105 + 8.6 + 11), 36); rotateX(-0.25); fill(26, 28, 32); box(8.4, 14, 1.2); pop();
   }
-  for (let i = 0; i < 3; i++) { push(); translate(-120 + i * 24, -112, 52); rotateX(-0.35); fill(30, 32, 36); box(9, 14, 1.2); pop(); fill(210); B(-120 + i * 24, 105, 52, 5, 4, 4); }
-  fill(28, 30, 34); B(78, 105, 78, 10, 3, 14);
-  fill(120, 126, 134); B(94, 105, 50, 5, 30, 5); B(94, 105, 50, 20, 1.5, 14);
-  fill(26, 28, 32); B(94, 136, 48, 62, 38, 3);
+  fill(222, 232, 238); B(34, 105, 70, 50, 0.4, 28);
+  fill(28, 30, 34); B(78, 105, 80, 9, 2.6, 14);
+  fill(26, 50, 134); B(120, 105, 60, 54, 34, 3); B(94.5, 105, 68, 3, 34, 16); B(145.5, 105, 68, 3, 34, 16);
+  fill(22, 24, 28); B(100, 105, 40, 7, 26, 7); B(100, 105, 40, 20, 1.5, 14);
+  fill(18, 20, 24); B(100, 131, 38, 60, 38, 3);
   pop();
 
   /* back cabinet along the back of the booth */
@@ -308,26 +333,21 @@ function draw() {
   fill(28, 30, 34); B(-55, 92, 0, 6, 34, 6); B(-55, 92, 0, 26, 2, 14); B(-55, 126, 0, 58, 34, 3);
   for (let i = 0; i < 5; i++) { fill(228); B(55 + i * 22, 92, 6, 8, 2, 5); fill(40); push(); translate(55 + i * 22, -99, 6); rotateX(-0.3); box(7, 12, 1); pop(); }
   pop();
-  /* blue bench by the tower */
-  fill(32, 88, 176); B(-196, 0, 78, 86, 38, 52); fill(48, 150, 218); B(-196, 38, 78, 86, 10, 52);
-  /* tall sign tower and thin pillar */
-  push(); translate(-182, 0, 0); rotateY(0.3);
-  fill(24, 46, 128); B(0, 0, 0, 76, 238, 22); fill(34, 62, 150); B(0, 238, 0, 80, 6, 26);
-  pop();
-  push(); translate(178, 0, 72);
-  fill(26, 50, 136); B(0, 0, 0, 14, 204, 56); fill(34, 62, 150); B(0, 204, 0, 18, 5, 60);
-  pop();
+  /* bench in front of the tower: sky body, deeper blue cushion */
+  fill(74, 168, 222); B(-218, 0, 44, 104, 36, 38); fill(34, 124, 214); B(-218, 36, 44, 104, 9, 38);
+  /* tall sign tower, and the lit pillars at the ends of the back cabinet */
+  push(); translate(-184, 0, -6); rotateY(0.45); model(G.tBody); pop();
+  push(); translate(178, 0, 72); rotateY(HALF_PI); model(G.pBody); pop();
+  push(); translate(-139, 0, -100); rotateY(HALF_PI); model(G.pBody); pop();
 
   /* emissive pass: screens, signs, glow */
   noLights();
-  push(); translate(-182, 0, 0); rotateY(0.3);
-  pn(0, 142, 11.3, 58, 145, T.tower); pn(0, 228, 11.8, 62, 24, T.plate);
-  pop();
-  push(); translate(178, 0, 72);
-  pn(7.3, 112, 0, 46, 164, T.pillar, HALF_PI); pn(-7.3, 112, 0, 46, 164, T.pillar, -HALF_PI);
-  pop();
+  push(); translate(-184, 0, -6); rotateY(0.45); texture(T.tower); model(G.tFront); pop();
+  [[178, 72], [-139, -100]].forEach((q) => {
+    push(); translate(q[0], 0, q[1]); rotateY(HALF_PI); texture(T.pillar); model(G.pFront); rotateY(PI); texture(T.pillar); model(G.pFront); pop();
+  });
   push(); translate(-50, -143, -100 + 1.6); texture(T.scrA); plane(54, 30); pop();
-  push(); translate(94, -161, 49.6); texture(T.scrA); plane(58, 34); pop();
+  push(); translate(100, -156 - 0.5, 39.8); texture(T.off); plane(56, 34); pop();
   push(); translate(5, -44, -100 + 24.2); texture(T.cab); plane(262, 80); pop();
 
 }
