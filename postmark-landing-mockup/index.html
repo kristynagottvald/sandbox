@@ -81,7 +81,7 @@ button{font:inherit;color:inherit}
  background:radial-gradient(circle 7px at 50% 0,var(--pc) 98%,#0000) 0 0/22px 14px repeat-x,radial-gradient(circle 7px at 50% 100%,var(--pc) 98%,#0000) 0 100%/22px 14px repeat-x,radial-gradient(circle 7px at 0 50%,var(--pc) 98%,#0000) 0 0/14px 22px repeat-y,radial-gradient(circle 7px at 100% 50%,var(--pc) 98%,#0000) 100% 0/14px 22px repeat-y}
 
 /* ===== hero ===== */
-.hero{position:relative;overflow:hidden;background:var(--red);color:var(--ink);padding-bottom:230px}
+.hero{position:relative;overflow:hidden;background:var(--red);color:var(--ink);padding-bottom:300px}
 .strip{display:flex;justify-content:flex-end;gap:12px;padding:20px var(--pad) 0;position:relative;z-index:2}
 .lock{display:flex;align-items:center;gap:16px;margin-top:16px}
 .logoc{display:block;width:132px;height:132px;flex:none}
@@ -103,7 +103,7 @@ h1{margin-top:20px;color:var(--ink);font-size:48px;line-height:.88}
 
 
 /* the mascot sits on the hero background, bottom right */
-.mascot{position:absolute;z-index:1;right:-3vw;bottom:calc(min(78vw,340px) * -.1);width:min(78vw,340px);aspect-ratio:1/1;pointer-events:none}
+.mascot{position:absolute;z-index:1;right:-3vw;bottom:calc(min(96vw,400px) * -.1);width:min(96vw,400px);aspect-ratio:1/1;pointer-events:none}
 
 
 /* ===== intro ===== */
@@ -153,8 +153,8 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 @media (min-width:900px){
  :root{--pad:56px}
  .strip{padding-top:24px}
- .hero{padding-bottom:84px;min-height:980px}
- .mascot{right:20px;top:470px;bottom:auto;width:470px}
+ .hero{padding-bottom:84px;min-height:1060px}
+ .mascot{right:0;top:440px;bottom:auto;width:660px}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0}
  .lock{margin-top:14px}
  .logoc{width:190px;height:190px}
@@ -250,7 +250,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 
 <script>
 
-const STILL_O = { sc: 1.25, rot: -0.07 }; /* the O's stamp held halfway through its lift: angled, not animating */
+const STILL_O = { sc: 1.04, rot: -0.07 }; /* the O's stamp held halfway through its lift: angled, not animating */
 const MASCOT_FLAT = true; /* on the landing page the mascot has no card behind it: transparent background, red stamps drawn white so they read on the red hero */
 const TAU = Math.PI * 2, PERIOD = 6, STILL_T = 0;
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
