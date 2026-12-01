@@ -85,7 +85,7 @@ h1{margin-top:26px;font-size:calc(30px*var(--bs));line-height:1.05}
 .inside .big{font-size:calc(26px*var(--bs));line-height:1.05}
 .inside .sub{margin-top:18px;font-size:20px;line-height:1.5;max-width:30em}
 .cover-wrap{display:flex;justify-content:center;padding:34px 0 10px}
-.mbook{display:block;width:min(94vw,560px);aspect-ratio:1/1}
+.mbook{display:block;width:min(100%,640px);aspect-ratio:1/.93}
 .crit{display:grid;gap:16px;margin-top:8px}
 .crit div{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:20px 22px}
 .crit h4{font:var(--bw) calc(20px*var(--bs))/1 var(--brut);letter-spacing:var(--bl);text-transform:uppercase;margin-bottom:10px}
@@ -148,7 +148,7 @@ footer span{opacity:.55}
  .btn{padding:22px 28px;font-size:15px}.btn.mini{padding:13px 18px;font-size:11px}
  .form{margin-top:132px;padding:38px 36px 40px;box-shadow:16px 16px 0 var(--sh)}
  .form h3{font-size:calc(26px*var(--bs))}
- .inside{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:80px;padding:112px var(--pad) 40px;align-items:center}
+ .inside{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;padding:112px var(--pad) 40px;align-items:center}
  .inside .big{font-size:calc(44px*var(--bs))}
  .inside .sub{font-size:24px}
  .cover-wrap{padding:0;order:-1}
@@ -384,7 +384,6 @@ function drawBook(ctx, ph) {
   // the book lies tilted across the quill's tip
   ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw * 0.5); ctx.translate(-BX, -BY);
   ctx.translate(cx, cy); ctx.rotate(rot);
-  ctx.fillStyle = BLACK; ctx.fillRect(-hw + 18, -hh + 18, 2 * hw, 2 * hh);
   ctx.fillStyle = PURPLE; ctx.fillRect(-hw, -hh, 2 * hw, 2 * hh);
   const L = hw * 0.85, pad = hw * 0.09;
   ctx.save(); ctx.translate(-hw + pad, -hh + pad * 0.7 - L * 0.62 * 0.11); drawLogo(ctx, L, L * 0.62, 0, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0, still: STILL_O }); ctx.restore();
@@ -410,7 +409,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
-surface(document.getElementById('cMascot'), 1000, 1000, (c, W, H, t) => { c.save(); c.translate(0, 100); c.scale(1, 1); drawMascot(c, W, H, t, { ink: BLACK, book: true }); c.restore(); });
+surface(document.getElementById('cMascot'), 1000, 930, (c, W, H, t) => { c.save(); c.translate(0, 40); c.scale(1, 1); drawMascot(c, W, H, t, { ink: BLACK, book: true }); c.restore(); });
 surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
