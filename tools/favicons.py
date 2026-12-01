@@ -35,6 +35,7 @@ DROP = 'M32 8C32 8 16 28 16 40a16 16 0 0 0 32 0C48 28 32 8 32 8Z'
 STAR8 = ''.join(L('M32 8V56', '#e8f066', 7) if False else '' for _ in range(1))
 
 ICONS = {
+    'granola-crunched': ('#d4df60', R(14, 10, 36, 44, '#171717') + R(27, 18, 7, 28, '#d4df60')),
     'lucky-mobile-booth': ('#3db4e9', R(8, 24, 48, 26, '#f4f8fa') + R(11, 27, 42, 20, '#3db4e9') + R(8, 12, 7, 38, '#1d3892') + R(49, 12, 7, 38, '#1d3892')),
     'lob-mail-call-engravings': ('#bdd6fd', stamp('#bdd6fd', '#1a1450')),
     'lob-mail-call': ('#bdd6fd', R(8, 10, 22, 44, '#fffdf8') + R(34, 10, 22, 44, '#f4efe2') + R(11, 14, 16, 5, '#1a1450') + R(37, 14, 16, 5, '#1a1450') + R(11, 24, 16, 14, '#bdd6fd') + R(37, 24, 16, 14, '#bdd6fd') + R(30, 10, 4, 44, '#1a1450')),

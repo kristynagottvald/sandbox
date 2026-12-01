@@ -25,6 +25,16 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  // Granola Crunched, the year-in-review: opens on the lime CRUNCHED hero, Open my Crunched starts the deck, which steps through a few of the slides (green card, yellow hill, tear-off highlight pad, the wrap-up) and tears back to the hero
+  'granola-crunched': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 46, run: async (p) => {
+    const t0 = Date.now(), go = (i, s) => p.evaluate(([a, b]) => window.__gc.go(a, b), [i, s || 0]);
+    await at(t0, 1200, () => p.evaluate(() => window.__gc.go(3)));
+    await at(t0, 2300, () => go(4));
+    await at(t0, 3400, () => go(8, 1));
+    await at(t0, 4500, () => go(13));
+    await at(t0, 5600, () => p.evaluate(() => window.__gc.hero()));
+    await sleep(900);
+  } },
   // Lob's Thanksgiving product update email: opens on the indigo bar and stamp header, then scrolls through the plum section banner and feature rows, the how-to cards and the access cards, and back to the top
   'lob-thanksgiving-email': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1200, q: 55, run: async (p) => {
     const t0 = Date.now(), to = (sel, off) => p.evaluate(([s, o]) => window.scrollTo({ top: document.querySelector(s).getBoundingClientRect().top + scrollY - 90 + o, behavior: 'smooth' }), [sel, off]);
