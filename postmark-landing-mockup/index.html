@@ -81,25 +81,25 @@ button{font:inherit;color:inherit}
  background:radial-gradient(circle 7px at 50% 0,var(--pc) 98%,#0000) 0 0/22px 14px repeat-x,radial-gradient(circle 7px at 50% 100%,var(--pc) 98%,#0000) 0 100%/22px 14px repeat-x,radial-gradient(circle 7px at 0 50%,var(--pc) 98%,#0000) 0 0/14px 22px repeat-y,radial-gradient(circle 7px at 100% 50%,var(--pc) 98%,#0000) 100% 0/14px 22px repeat-y}
 
 /* ===== hero ===== */
-.hero{position:relative;overflow:hidden;background:var(--purple);color:#fff;padding-bottom:230px}
+.hero{position:relative;overflow:hidden;background:var(--red);color:var(--ink);padding-bottom:230px}
 .strip{display:flex;justify-content:flex-end;gap:12px;padding:20px var(--pad) 0;position:relative;z-index:2}
 .lock{display:flex;align-items:center;gap:16px;margin-top:16px}
 .logoc{display:block;width:132px;height:132px;flex:none}
 .lock .logoc{width:170px;height:105px;margin-left:-3px}
 .hero-in{position:relative;z-index:2;padding:0 var(--pad)}
 h1 span{display:inline-block}
-h1{margin-top:20px;color:#fff;font-size:48px;line-height:.88}
+h1{margin-top:20px;color:var(--ink);font-size:48px;line-height:.88}
 .hero p.lede{margin-top:26px;font-size:19px;line-height:1.5;max-width:34em}
 .hero p.lede em{font-style:normal;font-weight:700}
 .btns{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:34px}
 /* CTA buttons: the brand visuals caption style, a white bar with wide-tracked bold caps */
 .btn{display:inline-block;padding:20px 24px;background:#fff;color:var(--ink);font:700 13px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .15s,color .15s}
-.btn:hover,.btn:focus-visible{background:var(--red);color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#fff}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
 .share .lab{opacity:.85;font-size:11px}
 .share button{display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0}
 .share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.share .box{width:20px;height:20px;border:1.5px solid #fff;display:grid;place-items:center;font:800 10px/1 var(--sans)}
+.share .box{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;font:800 10px/1 var(--sans)}
 
 
 /* the mascot sits on the hero background, bottom right */
@@ -146,7 +146,7 @@ h1{margin-top:20px;color:#fff;font-size:48px;line-height:.88}
 .w1{font:400 26px/1 var(--black);letter-spacing:-.03em}.w2{font:700 14px/1.1 var(--sans);letter-spacing:.3em;text-transform:uppercase}.w3{font:italic 600 26px/1 Georgia,"Times New Roman",serif}.w4{font:900 28px/1 var(--cond);font-stretch:66%;text-transform:uppercase}.w5{font:500 20px/1 ui-monospace,Menlo,Consolas,monospace}.w6{font:800 22px/1 var(--sans);letter-spacing:-.04em}
 
 /* ===== closing ===== */
-.close{background:var(--red);color:var(--ink);padding:64px var(--pad) 72px}
+.close{background:var(--purple);color:var(--ink);padding:64px var(--pad) 72px}
 .close h2{font-size:42px;line-height:.9}
 .yearc{display:block;width:100%;max-width:420px;aspect-ratio:1/1;margin:34px 0 0}
 .close .btns{margin-top:0}
@@ -198,7 +198,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  <div class="strip lab"><span>Presented by Lob</span></div>
  <div class="hero-grid" style="position:relative;z-index:2;padding:0 var(--pad)">
   <div class="hero-in" style="padding:0">
-   <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in white, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
+   <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in black, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
    </div>
    <h1 class="cond"><span>The inbox</span> <span>is full.</span> <span>The mailbox</span> <span>is wide open.</span></h1>
    <p class="lede">In a world of endless scrolling, nothing lands like something you can hold. The 2026 <em>Postmark Awards</em> celebrate the campaigns, creators and teams making direct mail worth opening, and worth keeping.</p>
@@ -211,7 +211,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   </div>
   </div>
  </div>
- <canvas class="mascot" id="cMascot" role="img" aria-label="A flat black porcupine with white and red postage stamps stuck on the tips of its quills"></canvas>
+ <canvas class="mascot" id="cMascot" role="img" aria-label="A flat black porcupine with white and purple postage stamps stuck on the tips of its quills"></canvas>
 </header>
 
 <section class="intro" id="about">
@@ -262,7 +262,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 <script>
 
 const STILL_O = { sc: 1.25, rot: -0.07 }; /* the O's stamp held halfway through its lift: angled, not animating */
-const MASCOT_FLAT = true; /* on the landing page the mascot has no card behind it: transparent background, purple stamps drawn white so they read on the purple hero */
+const MASCOT_FLAT = true; /* on the landing page the mascot has no card behind it: transparent background, red stamps drawn white so they read on the red hero */
 const TAU = Math.PI * 2, PERIOD = 6, STILL_T = 0;
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -348,7 +348,7 @@ function drawMascot(ctx, W, H, t) {
     const sw = 0.022 * Math.sin(ph * 3 + i * 2.1) + 0.015 * Math.sin(ph * 5 + i * 4.3) + 0.009 * Math.sin(ph * 8 + i * 1.7);
     ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(sw); ctx.translate(-s.bx, -s.by);
     ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill();
-    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.scale(s.hh, s.hh); ctx.fillStyle = MASCOT_FLAT && s.col === PURPLE ? WHITE : s.col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.scale(s.hh, s.hh); ctx.fillStyle = MASCOT_FLAT && s.col === RED ? WHITE : s.col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
     ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, s.notch); ctx.fill();
     ctx.restore();
   });
@@ -419,7 +419,7 @@ function loop(now) {
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
 surface(document.getElementById('cMascot'), 1000, 1000, drawMascot);
-surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, stamp: RED, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
+surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: BLACK, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 surface(document.getElementById('cLogo2'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, stamp: RED, year: PURPLE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 surface(document.getElementById('cYear'), 1000, 1000, drawYear);
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
