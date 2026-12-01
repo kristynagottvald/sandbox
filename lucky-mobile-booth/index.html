@@ -53,7 +53,7 @@ const FONT = '"Fredoka","Nunito","Arial Rounded MT Bold","Helvetica Neue",Arial,
 const COL = { sky: [61, 180, 233], sky2: [112, 205, 242], navy: [29, 56, 146], navy2: [20, 40, 112], white: [245, 247, 248], dark: [28, 30, 34] };
 const HOME = { a: 0.55, e: 0.22, d: 560 };
 let camA = HOME.a, camE = HOME.e, camD = HOME.d, autoRot = !CLIP, dragging = false, clipMs = null, clipPlaying = false;
-let T = {}, G = {}, built = false;
+let T = {}, G = {}, built = false, CT = [0, -62, 10];   /* camera target */
 
 /* ---------- small helpers ---------- */
 function mk(w, h) { const g = createGraphics(w, h); g.pixelDensity(1); return g; }
@@ -158,16 +158,17 @@ function texCabinet() {
   });
   return g;
 }
-function texTower() {                            /* sign tower front: logo on navy, big pale screen, sky-blue lower body */
-  const g = mk(256, 900), c = g.drawingContext;
-  c.fillStyle = '#16307e'; c.fillRect(0, 0, 256, 900);
-  c.fillStyle = '#0c1a4a'; c.beginPath(); c.arc(36, 46, 13, 0, 7); c.fill(); c.fillStyle = '#5b6fb0'; c.beginPath(); c.arc(33, 43, 4, 0, 7); c.fill();
-  fitText(g, 'lucky', 148, 92, 150, '#eef7fb', 700); fitText(g, 'mobile', 148, 140, 84, '#bfe6f8', 600);
-  const gr = c.createLinearGradient(0, 180, 0, 700); gr.addColorStop(0, '#d9e3e4'); gr.addColorStop(1, '#a9c3cb');
-  c.fillStyle = gr; pathRound(c, [[26, 190], [230, 190], [230, 690], [26, 690]], 10); c.fill();
-  c.fillStyle = 'rgba(255,255,255,.38)'; c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 3;
-  for (let i = 0; i < 18; i++) { const x = 52 + (i % 3) * 66, y = 250 + Math.floor(i / 3) * 70; c.beginPath(); c.arc(x, y, 22, 0, 7); c.stroke(); c.beginPath(); c.arc(x - 7, y - 5, 2.6, 0, 7); c.arc(x + 7, y - 5, 2.6, 0, 7); c.fill(); }
-  c.fillStyle = '#4fb0e0'; c.fillRect(0, 710, 256, 190); c.fillStyle = '#7ccbef'; c.fillRect(0, 710, 256, 14); c.fillStyle = '#3b97c8'; c.fillRect(30, 770, 196, 100);
+function texTower() {                            /* sign tower front: sky blue face with white logo, big inset screen with smileys, thin navy rim */
+  const g = mk(256, 974), c = g.drawingContext;
+  c.fillStyle = '#2f9be6'; c.fillRect(0, 0, 256, 974);
+  const gl = c.createLinearGradient(0, 0, 256, 0); gl.addColorStop(0, '#3aa6ee'); gl.addColorStop(1, '#2a92de'); c.fillStyle = gl; c.fillRect(0, 0, 256, 974);
+  c.strokeStyle = '#17368f'; c.lineWidth = 9; c.strokeRect(2, 2, 252, 970);
+  fitText(g, 'lucky', 150, 100, 150, '#ffffff', 700, 3); fitText(g, 'mobile', 124, 148, 84, '#ffffff', 600);
+  const gr = c.createLinearGradient(0, 190, 0, 520); gr.addColorStop(0, '#dfe5e5'); gr.addColorStop(1, '#a9bdc2');
+  c.fillStyle = gr; pathRound(c, [[48, 190], [208, 190], [208, 520], [48, 520]], 12); c.fill();
+  c.strokeStyle = 'rgba(70,110,125,.55)'; c.lineWidth = 3;
+  for (let i = 0; i < 12; i++) { const x = 84 + (i % 3) * 44 - (Math.floor(i / 3) % 2) * 12, y = 240 + Math.floor(i / 3) * 62; c.beginPath(); c.arc(x, y, 17, 0, 7); c.stroke(); c.beginPath(); c.arc(x, y + 2, 9, .15 * Math.PI, .85 * Math.PI); c.stroke(); c.fillStyle = 'rgba(70,110,125,.6)'; c.beginPath(); c.arc(x - 6, y - 4, 2, 0, 7); c.arc(x + 6, y - 4, 2, 0, 7); c.fill(); }
+  c.fillStyle = '#3a9fe8'; c.fillRect(30, 560, 196, 380);
   return g;
 }
 function texOff() {
@@ -177,17 +178,25 @@ function texLogoPlate(w, h) {
   const g = mk(w, h), c = g.drawingContext; c.fillStyle = '#1d3892'; c.fillRect(0, 0, w, h);
   fitText(g, 'lucky', w * .5, h * .42, w * .74, '#eaf8ff', 700); fitText(g, 'mobile', w * .5, h * .78, w * .46, '#9fdcf8', 600); return g;
 }
-function texPillar() {                           /* narrow lit sign pillar: logo on navy, pale lit panel with copy */
-  const g = mk(160, 640), c = g.drawingContext;
-  c.fillStyle = '#16307e'; c.fillRect(0, 0, 160, 640);
-  fitText(g, 'lucky', 84, 74, 104, '#eef7fb', 700); fitText(g, 'mobile', 84, 112, 62, '#bfe6f8', 600);
-  const gr = c.createLinearGradient(0, 150, 0, 626); gr.addColorStop(0, '#e6f6ff'); gr.addColorStop(1, '#a9dcf5');
-  c.fillStyle = gr; pathRound(c, [[16, 150], [144, 150], [144, 626], [16, 626]], 8); c.fill();
-  c.fillStyle = '#2b86bd';
-  [92, 80, 96, 70, 88, 60, 84, 52].forEach((w, i) => c.fillRect(30, 178 + i * 24, w, 10));
-  c.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(40 + (i * 37) % 90, 420 + i * 32, 12, 0, 7); c.fill(); }
+function texPillar() {                           /* narrow lit sign slab: sky face, white logo, glowing panel with white copy */
+  const g = mk(160, 580), c = g.drawingContext;
+  const gr0 = c.createLinearGradient(0, 0, 0, 580); gr0.addColorStop(0, '#3aa6ee'); gr0.addColorStop(1, '#4cb8e6'); c.fillStyle = gr0; c.fillRect(0, 0, 160, 580);
+  fitText(g, 'lucky', 96, 84, 108, '#ffffff', 700, 3); fitText(g, 'mobile', 80, 124, 60, '#ffffff', 600);
+  const gr = c.createLinearGradient(0, 170, 0, 570); gr.addColorStop(0, '#7cc8f0'); gr.addColorStop(1, '#cfeefb');
+  c.fillStyle = gr; pathRound(c, [[16, 170], [144, 170], [144, 566], [16, 566]], 6); c.fill();
+  c.fillStyle = '#ffffff'; c.font = '700 22px ' + FONT; c.textAlign = 'left';
+  ['Get a clever', 'phone plan.', 'Hang on, offer', 'ends soon.'].forEach((t, i) => c.fillText(t, 26, 214 + i * 28));
+  c.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 5; i++) c.fillRect(26, 360 + i * 14, 70 + (i * 17) % 30, 4);
   return g;
 }
+function texBench() {                            /* bench front: sky body with a door seam and a screw */
+  const g = mk(512, 128), c = g.drawingContext;
+  c.fillStyle = '#35a2ea'; c.fillRect(0, 0, 512, 128);
+  c.fillStyle = 'rgba(10,50,110,.35)'; c.fillRect(318, 0, 4, 128); c.fillRect(0, 30, 512, 3);
+  c.fillStyle = '#cfeaff'; c.beginPath(); c.arc(30, 64, 6, 0, 7); c.fill(); c.fillRect(300, 54, 6, 18);
+  return g;
+}
+function texStool() { const g = mk(64, 64); g.noStroke(); g.background(206, 172, 128); return g; }
 function texScreen(w, h) {                       /* monitor showing the lucky logo on teal */
   const g = mk(w, h), c = g.drawingContext; c.fillStyle = '#1b5a68'; c.fillRect(0, 0, w, h);
   fitText(g, 'lucky', w / 2, h * .46, w * .34, '#d8f3f6', 700); fitText(g, 'mobile', w / 2, h * .62, w * .2, '#9fd6de', 600); return g;
@@ -216,8 +225,8 @@ function roundedPts(corners) {                 /* [x,y,r] CCW in x / y-up -> smo
   return out;
 }
 const COUNTER = roundedPts([[-150, 0, 10], [112, 0, 0], [150, 34, 5], [150, 105, 14], [-150, 105, 14]]);
-const TOWER = [[-33, 0], [33, 0], [33, 236], [8, 236], [-33, 212]];      /* sign tower profile (top-left corner cut) */
-const PILLAR = [[-26, 0], [26, 0], [26, 206], [8, 206], [-26, 188]];
+const TOWER = [[-31, 0], [31, 0], [31, 236], [-8, 236], [-31, 210]];      /* sign tower profile (top-left corner cut) */
+const PILLAR = [[-27, 0], [27, 0], [27, 196], [6, 196], [-27, 176]];
 const CZ0 = 15, CZ1 = 105;                      /* counter back / front z */
 function frontGeo(pts, z, x0, W, H) {          /* textured face of an extruded outline (outline in x / y-up) */
   return buildGeometry(() => {
@@ -241,13 +250,13 @@ function bodyGeo(pts, z0, z1, col) {           /* back face and sides of the ext
 
 function build() {
   T.fascia = texFascia(); T.end = texEnd(); T.panels = [0, 1, 2].map(texPanel); T.lips = [0, 1, 2].map(texLip); T.off = texOff(); T.cab = texCabinet();
-  T.tower = texTower(); T.pillar = texPillar(); T.scrA = texScreen(256, 160);
+  T.tower = texTower(); T.bench = texBench(); T.pillar = texPillar(); T.scrA = texScreen(256, 160);
   T.rug = texRug();
   T.shadow = texRadial([0, 0, 0], 255, 0); T.glow = texRadial([120, 215, 255], 255, 0);
   textureMode(NORMAL);
   G.front = frontGeo(COUNTER, CZ1, -150, 300, 105); G.body = bodyGeo(COUNTER, CZ0, CZ1, [246, 248, 249]);
-  G.tFront = frontGeo(TOWER, 20.3, -33, 66, 236); G.tBody = bodyGeo(TOWER, -20, 20, [22, 44, 126]);
-  G.pFront = frontGeo(PILLAR, 7.3, -26, 52, 206); G.pBody = bodyGeo(PILLAR, -7, 7, [24, 46, 128]);
+  G.tFront = frontGeo(TOWER, 18.3, -31, 62, 236); G.tBody = bodyGeo(TOWER, -18, 18, [22, 48, 140]);
+  G.pFront = frontGeo(PILLAR, 7.3, -27, 54, 196); G.pBody = bodyGeo(PILLAR, -7, 7, [22, 48, 140]);
   built = true;
 }
 
@@ -287,7 +296,7 @@ function draw() {
   background(48, 50, 54);
   perspective(PI / 4.4, width / height, 8, 7000);
   const ce = Math.cos(camE), se = Math.sin(camE);
-  camera(Math.sin(a) * camD * ce, -(se * camD) - 40, 20 + Math.cos(a) * camD * ce, 0, -62, 10, 0, 1, 0);
+  camera(CT[0] + Math.sin(a) * camD * ce, CT[1] - (se * camD) - 40, CT[2] + 20 + Math.cos(a) * camD * ce, CT[0], CT[1], CT[2], 0, 1, 0);
 
   noStroke(); noLights();
   /* plain floor, rug, shadow (unlit) */
@@ -314,7 +323,7 @@ function draw() {
   for (let i = 0; i < 3; i++) {
     const lx = -122 + i * 54;
     push(); translate(lx, -(105 + 11), (CZ0 + CZ1) / 2 + 2); rotateX(-0.17);
-    fill(92, 192, 234); box(52, 3.6, 92);
+    fill(66, 164, 214); box(52, 3.6, 92);
     push(); translate(0, -1.4, 0); rotateX(HALF_PI); texture(T.panels[i]); plane(50, 90); pop();
     pop();
     push(); translate(lx, -(105 + 2) + 12.5, CZ1 + 3.4 + 0.2); texture(T.lips[i]); plane(52, 29); pop();
@@ -333,19 +342,24 @@ function draw() {
   fill(28, 30, 34); B(-55, 92, 0, 6, 34, 6); B(-55, 92, 0, 26, 2, 14); B(-55, 126, 0, 58, 34, 3);
   for (let i = 0; i < 5; i++) { fill(228); B(55 + i * 22, 92, 6, 8, 2, 5); fill(40); push(); translate(55 + i * 22, -99, 6); rotateX(-0.3); box(7, 12, 1); pop(); }
   pop();
-  /* bench in front of the tower: sky body, deeper blue cushion */
-  fill(74, 168, 222); B(-218, 0, 44, 104, 36, 38); fill(34, 124, 214); B(-218, 36, 44, 104, 9, 38);
-  /* tall sign tower, and the lit pillars at the ends of the back cabinet */
-  push(); translate(-184, 0, -6); rotateY(0.45); model(G.tBody); pop();
-  push(); translate(178, 0, 72); rotateY(HALF_PI); model(G.pBody); pop();
-  push(); translate(-139, 0, -100); rotateY(HALF_PI); model(G.pBody); pop();
+  /* bench: sky body on a dark recessed plinth, deep-blue cushion; the sign tower stands behind its right end */
+  fill(14, 22, 54); B(-242, 0, 44, 112, 5, 36);
+  fill(40, 140, 214); B(-242, 5, 44, 124, 33, 42);
+  push(); translate(-242, -(38 + 4.5), 44); fill(26, 108, 205); box(116, 9, 34); pop();
+  fill(170, 128, 86); push(); translate(-172, -43, 74); cylinder(13, 4); pop();
+  fill(34, 38, 46); push(); translate(-172, -21, 74); cylinder(2, 42); pop(); B(-172, 0, 74, 22, 1.5, 3); B(-172, 0, 74, 3, 1.5, 22);
+  push(); translate(-186, 0, 6); rotateY(0.12); model(G.tBody);
+  fill(52, 150, 226); B(0, 0, 25, 50, 100, 10); fill(70, 168, 236); B(0, 100, 28, 56, 5, 22);
+  fill(10, 18, 50); push(); translate(-31.6, -224, 0); sphere(3.6); pop(); push(); translate(31.6, -224, 0); sphere(3.6); pop();
+  pop();
+  push(); translate(178, 0, 80); model(G.pBody); pop();
+  push(); translate(-139, 0, -100); model(G.pBody); pop();
 
   /* emissive pass: screens, signs, glow */
   noLights();
-  push(); translate(-184, 0, -6); rotateY(0.45); texture(T.tower); model(G.tFront); pop();
-  [[178, 72], [-139, -100]].forEach((q) => {
-    push(); translate(q[0], 0, q[1]); rotateY(HALF_PI); texture(T.pillar); model(G.pFront); rotateY(PI); texture(T.pillar); model(G.pFront); pop();
-  });
+  push(); translate(-186, 0, 6); rotateY(0.12); texture(T.tower); model(G.tFront); pop();
+  [[178, 80], [-139, -100]].forEach((q) => { push(); translate(q[0], 0, q[1]); texture(T.pillar); model(G.pFront); pop(); });
+  push(); translate(-242, -21.5, 44 + 21.2); texture(T.bench); plane(124, 33); pop();
   push(); translate(-50, -143, -100 + 1.6); texture(T.scrA); plane(54, 30); pop();
   push(); translate(100, -156 - 0.5, 39.8); texture(T.off); plane(56, 34); pop();
   push(); translate(5, -44, -100 + 24.2); texture(T.cab); plane(262, 80); pop();
