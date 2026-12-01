@@ -562,7 +562,7 @@ function draw() {
   let dist = lerp(lerp(1650, 1580, k1) - 330 * k2 - 60 * k3, 430, zoomK) + userZoom, elev = cl(0.4 + userElev - 0.05 * k2, 0.1, 1.2);
   if (HP.has('d')) dist = +HP.get('d'); if (HP.has('e')) elev = +HP.get('e'); if (HP.has('tx')) { tx = +HP.get('tx'); ty = +HP.get('ty'); tz = +HP.get('tz'); }
   dist *= cl(Math.pow(1.7 / (width / height), 0.75), 1, 2.2);
-  if (SOLO) dist *= 0.72;
+  if (SOLO) dist *= 0.68;
   const sway = CLIP ? 0.3 * Math.sin(TAU * (clock - 0.5) / 6) : 0.3 * Math.sin(clock * 0.28), a = (HP.has('a') ? +HP.get('a') : 0.45 + sway) + userAngle, hz = dist * Math.cos(elev);
   const cx = tx + Math.sin(a) * hz, cy = ty + dist * Math.sin(elev), cz = tz + Math.cos(a) * hz;
   CAM = [cx, cy, cz]; RIGHT = [Math.cos(a), 0, -Math.sin(a)];
