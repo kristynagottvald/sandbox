@@ -374,10 +374,15 @@ function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac,
 
 /* ===== the ebook on a single quill: a perforated purple booklet with the Postmark lockup in its top left corner ===== */
 function drawBook(ctx, ph) {
-  const q = STAMPS[3], BX = 500, BY = 372, hh = 330, hw = hh * 0.76, cx = 500, cy = -118, rot = -0.1;
-  const sw = 0.022 * Math.sin(ph * 3 + 2.1) + 0.015 * Math.sin(ph * 5 + 4.3) + 0.009 * Math.sin(ph * 8 + 1.7);
+  const q = STAMPS[3], BX = 500, BY = 372, hh = 270, hw = hh * 0.76, cx = 500, cy = -165, rot = -0.1;
+  const swing = (i) => 0.022 * Math.sin(ph * 3 + i * 2.1) + 0.015 * Math.sin(ph * 5 + i * 4.3) + 0.009 * Math.sin(ph * 8 + i * 1.7);
+  // every other quill stays bare and pointed, fanned out behind the book
+  STAMPS.forEach((s, i) => { if (i === 3) return; ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(swing(i)); ctx.translate(-s.bx, -s.by); ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill(); ctx.restore(); });
+  // the book's own quill is stretched up so the booklet rides above the rest
+  const sw = swing(3);
+  ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.scale(1.2, 1.5); ctx.translate(-BX, -BY);
+  ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[3]); ctx.fill(); ctx.restore();
   ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.translate(-BX, -BY);
-  ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[3]); ctx.fill();
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
   const paper = (dx, col) => { ctx.fillStyle = col; ctx.fillRect(-hw + dx, -hh + dx, 2 * hw, 2 * hh); };
   paper(24, BLACK); paper(0, PURPLE);
