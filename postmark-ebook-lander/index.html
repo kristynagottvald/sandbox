@@ -56,13 +56,13 @@ html body nav.back.sb-panel>div{margin:0;flex:0 1 auto;display:flex;flex-wrap:wr
 .hero-grid{position:relative;z-index:2;padding:0 var(--pad)}
 .logoc{display:block;width:132px;height:132px;flex:none}
 .lock{margin-top:36px}.lock .logoc{width:170px;height:105px;margin-left:-3px}
-h1{margin-top:26px;font-size:calc(30px*var(--bs));line-height:.92}
+h1{margin-top:26px;font-size:min(calc(30px*var(--bs)),6.7vw);line-height:.92}
 .hero p.lede{margin-top:24px;font-size:18px;line-height:1.5;max-width:30em}
 .hero p.lede em{font-style:normal;font-weight:700}
 .hero .btns .btn.k{background:var(--red);color:var(--ink)}.hero .btns .btn.k:hover,.hero .btns .btn.k:focus-visible{background:#fff}.hero .btns .btn:not(.k):hover,.hero .btns .btn:not(.k):focus-visible{background:var(--red)}
 .tick{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:var(--red);color:var(--ink)}
 .tk{display:inline-flex;animation:tick 30s linear infinite}
-.tk span{flex:none;padding:14px .5em 12px 0;font:var(--bw) calc(40px*var(--bs))/1 var(--brut);letter-spacing:var(--bl);text-transform:uppercase}
+.tk span{flex:none;padding:4px .5em 0 0;font:800 calc(40px*var(--bs))/1 "Archivo","Archivo Black",Arial,sans-serif;font-stretch:100%;letter-spacing:-.015em;word-spacing:.05em;text-transform:uppercase}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* the sign-up card */
@@ -98,7 +98,7 @@ h1{margin-top:26px;font-size:calc(30px*var(--bs));line-height:.92}
 .win{--pb:var(--purple);--pf:#fff;position:relative;display:grid;grid-template-rows:auto 1fr;background:#fff;border:2px solid var(--pb);box-shadow:12px 12px 0 var(--pb)} /* border and drop shadow take the logo panel's colour; the shadow is static */
 .win .panel{position:relative;display:grid;place-items:center;min-height:170px;padding:30px 20px 20px;background:var(--pb);color:var(--pf);border-bottom:2px solid var(--pb);text-align:center}
 .win .pill{position:absolute;left:14px;top:14px;--pc:var(--pb);background:#fff;color:var(--ink);padding:7px 14px 7px 12px;font-size:10px;display:flex;align-items:center;gap:7px}
-.win .pill svg{width:12px;height:12px;fill:var(--ink)}
+.win .pill svg{width:24px;height:15px;fill:var(--ink)}
 .win .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px}
 .win h3{font-size:calc(22px*var(--bs));line-height:.92}
 .win p{font-size:15px;line-height:1.5}
@@ -139,7 +139,7 @@ footer span{opacity:.55}
  .strip .links{display:flex;font-size:14px}
  .hero{padding-bottom:96px}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:72px;align-items:start}
- .tk span{font-size:calc(84px*var(--bs));padding:20px .5em 16px 0}
+ .tk span{font-size:calc(84px*var(--bs));padding:14px .5em 0 0}
  .lock{margin-top:56px}.lock .logoc{width:240px;height:149px;margin-left:-4px}
  h1{font-size:calc(46px*var(--bs));margin-top:34px}
  .hero p.lede{font-size:21px;margin-top:30px}
@@ -176,7 +176,7 @@ footer span{opacity:.55}
  <div class="hero-grid">
   <div>
    <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in black, where the O in Postmark is a thick outline of a postage stamp"></canvas></div>
-     <h1 class="cond">Since founding Lob in 2013, we've sent over 2&nbsp;billion pieces of&nbsp;mail.</h1>
+     <h1 class="cond">Since founding Lob<br>in 2013, we've sent<br>over 2 billion<br>pieces of mail.</h1>
    <p class="lede">We created the Postmark Awards to celebrate the best of the best: the truly innovative, impactful, and ROI-driving mail programs propelling this ever-changing industry forward.</p>
    <div class="btns"><a class="btn k" href="#get">Get the ebook</a><a class="btn" href="#winners">See the winners</a></div>
   </div>
@@ -212,27 +212,27 @@ footer span{opacity:.55}
  <h2 class="cond">Categories + winners</h2>
  <div class="grid">
   <article class="win" style="--pb:var(--purple);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm a">L'Occitane<small>En Provence</small></div></div>
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm a">L'Occitane<small>En Provence</small></div></div>
    <div class="body"><h3 class="cond">Standout Mailpiece Design Award</h3><p>For dynamic, audience-driven design that boosts engagement and conversion.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
   <article class="win" style="--pb:var(--ink);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm b">SimpliSafe</div></div>
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm b">SimpliSafe</div></div>
    <div class="body"><h3 class="cond">Top Omnichannel Integration Award</h3><p>For the company that most effectively weaves direct mail into its broader marketing program.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
   <article class="win" style="--pb:var(--red);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm c">LetsGet<br>Checked</div></div>
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm c">LetsGet<br>Checked</div></div>
    <div class="body"><h3 class="cond">Mail for Good Award</h3><p>For a mail program that drives real benefit for the recipient, especially hard-to-reach demos.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
   <article class="win" style="--pb:var(--purple);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm d">ramp</div></div>
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm d">ramp</div></div>
    <div class="body"><h3 class="cond">Growth Award</h3><p>For a company that extended its impact by exponentially increasing the number of households it reaches year over year.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
   <article class="win" style="--pb:var(--blue);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm e">blue apron</div></div>
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm e">blue apron</div></div>
    <div class="body"><h3 class="cond">Best Campaign Personalization Award</h3><p>For dynamic, industry-driven personalization tied directly to campaign goals.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
   <article class="win" style="--pb:var(--ink);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm f">sweetgreen</div></div>
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm f">sweetgreen</div></div>
    <div class="body"><h3 class="cond">Envelope Pusher Award</h3><p>For a company that overcame unique challenges with innovative direct mail solutions.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
  </div>
