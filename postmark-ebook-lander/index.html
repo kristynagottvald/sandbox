@@ -6,11 +6,12 @@
 <title>Postmark Awards Ebook Lander</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23f2442e%22/%3E%3Crect x=%228%22 y=%228%22 width=%2248%22 height=%2248%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2214%22 cy=%2210%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2214%22 cy=%2254%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2222%22 cy=%2210%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2222%22 cy=%2254%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2230%22 cy=%2210%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2230%22 cy=%2254%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2238%22 cy=%2210%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2238%22 cy=%2254%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2246%22 cy=%2210%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2246%22 cy=%2254%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2210%22 cy=%2214%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2254%22 cy=%2214%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2210%22 cy=%2222%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2254%22 cy=%2222%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2210%22 cy=%2230%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2254%22 cy=%2230%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2210%22 cy=%2238%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2254%22 cy=%2238%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2210%22 cy=%2246%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Ccircle cx=%2254%22 cy=%2246%22 r=%223%22 fill=%22%23f2442e%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%2232%22 height=%2232%22 fill=%22%23f2442e%22/%3E%3Crect x=%2224%22 y=%2224%22 width=%2216%22 height=%2216%22 fill=%22%23ffffff%22/%3E%3Crect x=%2224%22 y=%2224%22 width=%2216%22 height=%2216%22 fill=%22%230b0b0b%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Archivo+Black&family=Space+Mono:wght@700&family=Rubik+Mono+One&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Archivo+Black&family=Space+Mono:wght@700&family=Space+Grotesk:wght@700&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--purple:#7A4BFF;--red:#F2442E;--ink:#0B0B0B;--white:#fff;--blue:#4131F1;--paper:#F3EFFF;--rule:rgba(11,11,11,.2);--pad:20px;
- --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--cond:"Archivo","Archivo Black","Arial Narrow",Arial,sans-serif;--black:"Archivo Black","Arial Black",Arial,sans-serif;--brut:"Space Mono","Courier New",ui-monospace,Menlo,monospace;--bs:1;--bw:700;--bl:-.06em}
-html[data-font="rubik"]{--brut:"Rubik Mono One","Archivo Black",Arial,sans-serif;--bs:.72;--bw:400;--bl:-.05em}
+ --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--cond:"Archivo","Archivo Black","Arial Narrow",Arial,sans-serif;--black:"Archivo Black","Arial Black",Arial,sans-serif;--brut:"Archivo Black","Arial Black",Arial,sans-serif;--bs:.94;--bw:400;--bl:-.035em}
+html[data-font="grotesk"]{--brut:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--bs:1.05;--bw:700;--bl:-.05em}
+html[data-font="mono"]{--brut:"Space Mono","Courier New",ui-monospace,Menlo,monospace;--bs:1;--bw:700;--bl:-.06em}
 html[data-font="anton"]{--brut:"Anton","Impact","Arial Narrow",sans-serif;--bs:1.32;--bw:400;--bl:0em}
 *{box-sizing:border-box;margin:0}
 html{background:var(--ink)}
@@ -171,7 +172,7 @@ footer span{opacity:.55}
 </head>
 <body>
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Postmark Ebook Lander</b>
-<div class="tog" id="fonts" role="group" aria-label="Headline font"><button type="button" data-f="space" class="on">Space Mono</button><button type="button" data-f="rubik">Rubik Mono</button><button type="button" data-f="anton">Anton</button></div></nav>
+<div class="tog" id="fonts" role="group" aria-label="Headline font"><button type="button" data-f="archivo" class="on">Archivo Black</button><button type="button" data-f="grotesk">Space Grotesk</button><button type="button" data-f="anton">Anton</button><button type="button" data-f="mono">Space Mono</button></div></nav>
 
 <header class="hero" id="top">
  <div class="tick" role="marquee" aria-label="Free ebook, Postmark Awards 2026"><div class="tk" aria-hidden="true"><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span><span>Free ebook · Postmark Awards 2026 ·</span></div></div>
@@ -420,7 +421,7 @@ requestAnimationFrame(loop);
  f.addEventListener('submit',function(e){e.preventDefault();f.classList.add('sent')});
  /* hooks for the clip recorder */
  var fb=document.getElementById('fonts');
- function setF(k){document.documentElement.dataset.font=k==='space'?'':k;fb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===k)});try{history.replaceState(null,'','#font='+k)}catch(e){}}
+ function setF(k){document.documentElement.dataset.font=k==='archivo'?'':k;fb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===k)});try{history.replaceState(null,'','#font='+k)}catch(e){}}
  fb.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setF(b.dataset.f)});
  var m=/font=(\w+)/.exec(location.hash);if(m)setF(m[1]);
  window.__pm={scroll:function(y,smooth){window.scrollTo({top:y,behavior:smooth===false?'auto':'smooth'})}};
