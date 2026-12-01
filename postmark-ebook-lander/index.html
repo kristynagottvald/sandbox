@@ -374,22 +374,25 @@ function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac,
 
 /* ===== the ebook on a single quill: a perforated purple booklet with the Postmark lockup in its top left corner ===== */
 function drawBook(ctx, ph) {
-  const q = STAMPS[3], BX = 500, BY = 372, hh = 270, hw = hh * 0.76, cx = 500, cy = -165, rot = -0.1;
+  const BX = 500, BY = 372, K = 2.2, hw = 262, hh = 162, cx = 478, cy = 214, rot = -0.29;
   const swing = (i) => 0.022 * Math.sin(ph * 3 + i * 2.1) + 0.015 * Math.sin(ph * 5 + i * 4.3) + 0.009 * Math.sin(ph * 8 + i * 1.7);
-  // every other quill stays bare and pointed, fanned out behind the book
+  // the bare quills stay pointed behind
   STAMPS.forEach((s, i) => { if (i === 3) return; ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(swing(i)); ctx.translate(-s.bx, -s.by); ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill(); ctx.restore(); });
-  // the book's own quill is stretched up so the booklet rides above the rest
-  const sw = swing(3);
-  ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.scale(1.2, 1.5); ctx.translate(-BX, -BY);
-  ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[3]); ctx.fill(); ctx.restore();
-  ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.translate(-BX, -BY);
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
-  const paper = (dx, col) => { ctx.fillStyle = col; ctx.fillRect(-hw + dx, -hh + dx, 2 * hw, 2 * hh); };
-  paper(24, BLACK); paper(0, PURPLE);
-  const Wl = hw * 1.7; ctx.save(); ctx.translate(-hw + hw * 0.13, -hh + hh * 0.1 - Wl * 0.11); drawLogo(ctx, Wl, Wl * 0.62, 0, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0, still: STILL_O }); ctx.restore();
-  ctx.fillStyle = WHITE; ctx.font = '700 22px ' + SANS; ctx.letterSpacing = '3px'; ctx.textBaseline = 'alphabetic'; ctx.fillText('LOB · FREE EBOOK', -hw + hw * 0.13, hh * 0.58); ctx.font = '700 44px ' + SANS; ctx.letterSpacing = '-1px'; ctx.fillText('THE WINNING', -hw + hw * 0.13, hh * 0.74); ctx.fillText('PLAYBOOK', -hw + hw * 0.13, hh * 0.74 + 46);
+  const sw = swing(3), tipY = BY - K * (BY - 174);
+  const stem = (clipTop) => { ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw); ctx.scale(1.15, K); ctx.translate(-BX, -BY); ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[3]); ctx.fill(); ctx.restore(); };
+  stem(); // the one quill, extended
+  // the book lies tilted across the quill's tip
+  ctx.save(); ctx.translate(BX, BY); ctx.rotate(sw * 0.5); ctx.translate(-BX, -BY);
+  ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.fillStyle = BLACK; ctx.fillRect(-hw + 18, -hh + 18, 2 * hw, 2 * hh);
+  ctx.fillStyle = PURPLE; ctx.fillRect(-hw, -hh, 2 * hw, 2 * hh);
+  const L = hw * 0.85, pad = hw * 0.09;
+  ctx.save(); ctx.translate(-hw + pad, -hh + pad * 0.7 - L * 0.62 * 0.11); drawLogo(ctx, L, L * 0.62, 0, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0, still: STILL_O }); ctx.restore();
+  ctx.fillStyle = WHITE; ctx.textBaseline = 'alphabetic'; ctx.font = '700 22px ' + SANS; ctx.letterSpacing = '3px'; ctx.fillText('LOB · FREE EBOOK', -hw + pad, hh - pad - 46);
+  ctx.font = '700 37px ' + SANS; ctx.letterSpacing = '-1px'; ctx.fillText('THE WINNING PLAYBOOK', -hw + pad, hh - pad);
   ctx.restore();
-  ctx.restore();
+  // the quill's tip shows through the cover
+  ctx.save(); ctx.beginPath(); ctx.rect(0, tipY - 20, 1000, 230); ctx.clip(); stem(); ctx.restore();
 }
 
 /* ===== loop ===== */
@@ -407,7 +410,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
-surface(document.getElementById('cMascot'), 1000, 1000, (c, W, H, t) => { c.save(); c.translate(178, 322); c.scale(0.66, 0.66); drawMascot(c, W, H, t, { ink: BLACK, book: true }); c.restore(); });
+surface(document.getElementById('cMascot'), 1000, 1000, (c, W, H, t) => { c.save(); c.translate(0, 100); c.scale(1, 1); drawMascot(c, W, H, t, { ink: BLACK, book: true }); c.restore(); });
 surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
