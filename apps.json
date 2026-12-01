@@ -1,5 +1,14 @@
 [
   {
+    "id": "finserv-ebook-banner",
+    "title": "Finserv Ebook Banner",
+    "category": "Mockup",
+    "url": "finserv-ebook-banner/",
+    "thumbnail": "finserv-ebook-banner/thumb.png",
+    "preview": "finserv-ebook-banner/thumb.webp",
+    "alt": "A blue ebook banner with the white italic serif headline Banking on the mailbox beside an EBOOK label, and on the left a collage of heavily cropped Barron's cover photos tinted green, purple and pink in a flush square-tile grid that rebuilds into overlapping dashed frames, a striped panel, colour swatches, an Aa tile and two pill arrows."
+  },
+  {
     "id": "lob-thanksgiving-email",
     "title": "Lob Thanksgiving Email",
     "category": "Email",

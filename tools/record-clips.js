@@ -219,7 +219,7 @@ const APPS = {
       await at(t0, 1700, () => sc(720));
       await at(t0, 3100, () => sc(1700));
       await at(t0, 4300, () => domClick(p, '#tog [data-v="mobile"]'));
-      await at(t0, 5400, () => sc(560));
+      await at(t0, 5400, () => sc(700));
       await sleep(1500);
     } },
   'postmark-awards-brand-visuals': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1500, q: 55, run: async (p) => { await sleep(5600); } },
@@ -372,6 +372,15 @@ const APPS = {
       await at(t0, 4400, () => domClick(p, '#cr'));
       await at(t0, 5400, () => domClick(p, '#tog button[data-s="3"]'));
       await sleep(1000);
+    } },
+  'finserv-ebook-banner': { vp: [1280, 792], crop: [0, 72, 1280, 720],
+    // park on the Barron's grid, switch to the Aa grid halfway, then back so the clip loops
+    ready: 900,
+    run: async (p) => {
+      const t0 = Date.now();
+      await at(t0, 1400, () => p.evaluate(() => __rb.set('a')));
+      await at(t0, 3900, () => p.evaluate(() => __rb.set('b')));
+      await sleep(5600);
     } },
   'location-hero': { vp: [1280, 792], crop: [0, 72, 1280, 720],
     // park on the first two blurbs, let them drift up and a third pop in, and switch the copy to Miami halfway
