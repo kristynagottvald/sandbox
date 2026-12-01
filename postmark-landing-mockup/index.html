@@ -29,7 +29,9 @@ main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
 .dev{position:absolute;left:0;top:0;transform-origin:0 0;background:#1a1a1a}
 .dev iframe{display:block;border:0;background:#fff}
 /* desktop = a browser window */
-.dev.desktop{border-radius:10px;overflow:hidden;border:1px solid #333;background:#222}
+.dev.desktop{border:0;border-radius:0;overflow:hidden;background:#fff}
+main.full{padding:0;align-items:stretch;justify-content:stretch;background:#F3EFFF}
+main.full .fit{width:100%;height:100%}
 /* mobile = a phone */
 .dev.mobile{border:1px solid #333;background:#222;overflow:hidden}
 
@@ -116,7 +118,7 @@ h1,h1.cond{margin-top:20px;color:var(--ink);font-family:var(--black);font-weight
 .crit div{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:30px 32px 34px}
 .crit h4{font:400 20px/1 var(--black);text-transform:uppercase;margin-bottom:20px}
 .crit p{font-size:15px;line-height:1.5;margin:0}
-.crit div:nth-child(1) h4{color:var(--purple)}.crit div:nth-child(2) h4{color:#fff}.crit div:nth-child(3) h4{color:var(--red)}.crit div:nth-child(4) h4{color:var(--purple)}
+.crit div:nth-child(1) h4{color:var(--purple)}.crit div:nth-child(2) h4{color:var(--red)}.crit div:nth-child(3) h4{color:var(--red)}.crit div:nth-child(4) h4{color:var(--purple)}
 
 /* ===== categories ===== */
 .cats{padding:28px 0 80px}
@@ -194,7 +196,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   <div class="hero-in" style="padding:0">
    <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in black, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
    </div>
-   <h1 class="cond"><span>The inbox</span> <span>is full.</span> <span>The mailbox</span> <span>is wide open.</span></h1>
+   <h1 class="cond"><span>The inbox is full.</span><br><span>But the mailbox</span><br><span>is wide open.</span></h1>
    <p class="lede">In a world of endless scrolling, nothing lands like something you can hold. The 2026 <em>Postmark Awards</em> celebrate the campaigns, creators and teams making direct mail worth opening, and worth keeping.</p>
    <div class="btns"><a class="btn k" href="#enter">Enter the awards</a><a class="btn w" href="#categories">Browse categories</a></div>
    <div class="share"><span class="lab">Share</span>
@@ -212,7 +214,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  <div class="tag lab">01 / The awards</div>
  <div>
   <p>Direct mail is the one channel that arrives in a person's hand. It gets opened at the kitchen counter, pinned to the fridge and passed across the desk. That is not nostalgia. It is attention, earned the hard way.</p>
-  <p>This year we are proud to spotlight the teams who treated the mailbox as a canvas, with sharper creative, smarter personalization and results that prove it. Five categories, one stack of the best mail of the year.</p>
+  <p>This year we are proud to spotlight the teams who treated the mailbox as a canvas, with sharper creative, smarter personalization and results that prove it. Six categories, one stack of the best mail of the year.</p>
   <p><b>Great mail is not a throwback. It is the most human thing a brand can send.</b></p>
  </div>
  <hr class="rule">
@@ -426,10 +428,10 @@ requestAnimationFrame(loop);
 (function(){
  var FONT_URL='https://fonts.gstatic.com/s/bbhbartle/v1/zYXjKVYuMYMaN-IMqP3RSm4.ttf',FACE='"BBH Bartle","Archivo Black",Arial,sans-serif';
  var FRAME_H=162,CENTER_X=207.9,MARGIN=28,GROW=1.3,BEAT_MS=2600,PULSE=.07,RIPPLE_LAG=.07,RIPPLE_MAX_LAG=.5,BASE_SIZE=22.5,MIDDLE_PITCH=21,REF=100;
- var P='#7A4BFF',R='#F2442E',K='#0B0B0B',W='#FFFFFF';
- /* the ten combinations: [background, foreground] */
- var COMBOS=[[P,W],[W,P],[R,W],[W,R],[K,P],[P,K],[K,R],[R,K],[K,W],[W,K]];
- var AWARDS=[{l:['STANDOUT','DESIGN','AWARD'],c:4},{l:['MOST','PERSONAL','AWARD'],c:2},{l:['MAIL','FOR GOOD','AWARD'],c:5},{l:['GROWTH','AWARD'],c:1},{l:['BEST','CAMPAIGN','AWARD'],c:6}];
+ var P='#7A4BFF',R='#F2442E',K='#0B0B0B',W='#FFFFFF',B='#4131F1';
+ /* the combinations: [background, foreground] */
+ var COMBOS=[[P,W],[W,P],[R,W],[W,R],[K,P],[P,K],[K,R],[R,K],[K,W],[W,K],[B,W]];
+ var AWARDS=[{l:['STANDOUT','DESIGN','AWARD'],c:4},{l:['MOST','PERSONAL','AWARD'],c:2},{l:['MAIL','FOR GOOD','AWARD'],c:5},{l:['GROWTH','AWARD'],c:1},{l:['BEST','CAMPAIGN','AWARD'],c:6},{l:['ENVELOPE','PUSHER','AWARD'],c:10}];
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ready=false,CAP=.7,ASC=.9,DESC=.25;
  var track=document.getElementById('track'),cards=[];
  var dpr=Math.min(devicePixelRatio||1,2);
@@ -492,6 +494,7 @@ requestAnimationFrame(loop);
  var SRC='<!doctype html>'+tpl.innerHTML.replace(/^\s*<!doctype html>/i,'');
  function build(v){
   view=v;dev.className='dev '+v;
+  stage.classList.toggle('full',v==='desktop');
   var bar='';
   dev.innerHTML=bar+'<iframe title="Postmark Awards landing page mockup" '+(v==='mobile'?'scrolling="yes"':'')+'></iframe>';
   frame=dev.querySelector('iframe');frame.srcdoc=SRC;
@@ -501,14 +504,13 @@ requestAnimationFrame(loop);
  function layout(){
   var cs=getComputedStyle(stage),aw=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),s,W,H;
   if(view==='desktop'){
-   s=Math.min(1,aw/1280);W=1280;
-   var ph=Math.max(300,Math.round(ah/s)-2);
-   frame.style.width='1278px';frame.style.height=ph+'px';H=ph+2;
+   s=1;W=stage.clientWidth;H=stage.clientHeight;
+   frame.style.width=W+'px';frame.style.height=H+'px';
   }else{
    W=392;s=Math.min(1,aw/W);H=Math.max(300,Math.round(ah/s));
    frame.style.width='390px';frame.style.height=(H-2)+'px';
   }
-  dev.style.width=W+'px';dev.style.height=H+'px';dev.style.transform='scale('+s+')';
+  dev.style.width=W+'px';dev.style.height=H+'px';dev.style.transform=s===1?'none':'scale('+s+')';
   fit.style.width=Math.round(W*s)+'px';fit.style.height=Math.round(H*s)+'px';
  }
  tog.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.v!==view){build(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v+(CLIP?'&clip':''))}catch(x){}}});
