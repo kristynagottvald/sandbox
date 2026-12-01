@@ -501,9 +501,9 @@ function drawScene(P, t) {
   /* sparkles and the award's own light, after the solid scene */
   if (o.up > 0.05) {
     const dirC = nrm(sub(CAM, awardCenter)), behind = [awardCenter[0] - dirC[0] * 90, awardCenter[1] - dirC[1] * 90, awardCenter[2] - dirC[2] * 90];
-    OV(OVG, T.halo, bill(behind, 330 + 50 * pulse), (30 + 20 * pulse) * o.up, [170, 120, 255]);
+    OV(OVG, T.halo, bill(behind, (330 + 50 * pulse) * (SOLO ? 0.6 : 1)), (30 + 20 * pulse) * o.up, [170, 120, 255]);
     OV(OVG, T.haloW, bill(behind, 150), 26 * o.up, [255, 255, 255]);
-    const r = rng(77); for (let i = 0; i < 14; i++) { const a = r() * TAU, d = 150 + r() * 190, hgt2 = (r() - 0.5) * 300, tw = 0.5 + 0.5 * Math.sin(t * (1.6 + r() * 2) + r() * 6), s = (10 + r() * 20) * (0.4 + tw);
+    const r = rng(77); for (let i = 0; i < 14; i++) { const a = r() * TAU, d = (150 + r() * 190) * (SOLO ? 0.42 : 1), hgt2 = (r() - 0.5) * 300, tw = 0.5 + 0.5 * Math.sin(t * (1.6 + r() * 2) + r() * 6), s = (10 + r() * 20) * (0.4 + tw);
       OV(OVG, T.spark, bill([awardCenter[0] + Math.cos(a + t * 0.2) * d * RIGHT[0] + Math.sin(a + t * 0.2) * d * 0.3, awardCenter[1] + hgt2, awardCenter[2] + Math.cos(a + t * 0.2) * d * RIGHT[2] + 20], s), 230 * tw * o.hold * (1 - (i % 3 === 0 ? 0 : 0.2)) + 40 * o.up, i % 4 === 0 ? [255, 120, 100] : i % 4 === 1 ? [180, 150, 255] : [255, 255, 255]); }
   }
   return o;
@@ -562,7 +562,7 @@ function draw() {
   let dist = lerp(lerp(1650, 1580, k1) - 330 * k2 - 60 * k3, 430, zoomK) + userZoom, elev = cl(0.4 + userElev - 0.05 * k2, 0.1, 1.2);
   if (HP.has('d')) dist = +HP.get('d'); if (HP.has('e')) elev = +HP.get('e'); if (HP.has('tx')) { tx = +HP.get('tx'); ty = +HP.get('ty'); tz = +HP.get('tz'); }
   dist *= cl(Math.pow(1.7 / (width / height), 0.75), 1, 2.2);
-  if (SOLO) dist *= 0.68;
+  if (SOLO) dist *= 0.82;
   const sway = CLIP ? 0.3 * Math.sin(TAU * (clock - 0.5) / 6) : 0.3 * Math.sin(clock * 0.28), a = (HP.has('a') ? +HP.get('a') : 0.45 + sway) + userAngle, hz = dist * Math.cos(elev);
   const cx = tx + Math.sin(a) * hz, cy = ty + dist * Math.sin(elev), cz = tz + Math.cos(a) * hz;
   CAM = [cx, cy, cz]; RIGHT = [Math.cos(a), 0, -Math.sin(a)];
@@ -585,7 +585,7 @@ function draw() {
 /* ---------- UI ---------- */
 function bindUI() {
   const play = document.getElementById('play'), scrub = document.getElementById('scrub'), chips = document.getElementById('chips'), save = document.getElementById('save');
-  if (CLIP) return;
+  if (CLIP || SOLO) return; /* #award: no controls, no drag, no wheel zoom */
   STAGES.forEach(([n, name, p]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.title = name; b.setAttribute('aria-label', 'Show step ' + n + ', ' + name); b.onclick = () => { mode = 'manual'; Pm = p; play.textContent = 'Play'; play.setAttribute('aria-label', 'Play the unboxing'); }; chips.appendChild(b); });
   play.onclick = () => { if (mode === 'auto') { mode = 'manual'; Pm = Pshow; play.textContent = 'Play'; play.setAttribute('aria-label', 'Play the unboxing'); } else { mode = 'auto'; tAuto = Pshow <= 1 ? Pshow * FWD : FWD + (Pshow - 1) / (PMAX - 1) * SPIN; play.textContent = 'Pause'; play.setAttribute('aria-label', 'Pause the unboxing'); } };
   scrub.oninput = () => { mode = 'manual'; Pm = Pshow = scrub.value / 1000; play.textContent = 'Play'; };
