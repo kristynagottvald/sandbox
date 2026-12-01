@@ -374,7 +374,7 @@ const APPS = {
       await sleep(1000);
     } },
   'finserv-ebook-banner': { vp: [1280, 792], crop: [0, 72, 1280, 720],
-    // park on the Barron's grid, switch to the Aa grid halfway, then back so the clip loops
+    // park on the Collage grid, switch to the Simple grid halfway, then back so the clip loops
     ready: 900,
     run: async (p) => {
       const t0 = Date.now();
