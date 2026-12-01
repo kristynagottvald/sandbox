@@ -1,5 +1,14 @@
 [
   {
+    "id": "postmark-landing-mockup-red",
+    "title": "Postmark Landing Mockup Red",
+    "category": "Mockup",
+    "url": "postmark-landing-mockup-red/",
+    "thumbnail": "postmark-landing-mockup-red/thumb.png",
+    "preview": "postmark-landing-mockup-red/thumb.webp",
+    "alt": "The red hero version of the Postmark Awards 2026 landing page: a full-width red hero with the black stamp-O logotype, a giant black headline reading The inbox is full. But the mailbox is wide open., black buttons and the black porcupine with white stamps on its quills, then it scrolls to the black judging cards and the grid of award cards."
+  },
+  {
     "id": "postmark-ebook-lander",
     "title": "Postmark Ebook Lander",
     "category": "Landing Page",
@@ -51,7 +60,7 @@
     "url": "postmark-landing-mockup/",
     "thumbnail": "postmark-landing-mockup/thumb.png",
     "preview": "postmark-landing-mockup/thumb.webp",
-    "alt": "A Postmark Awards 2026 landing page mockup in a browser window: a purple hero with the stamp-O logotype, a giant black condensed headline reading The inbox is full, the mailbox is wide open, black and white buttons and a tilted perforated stamp card with the black porcupine mascot, then it scrolls to the intro copy and the black white-text judging cards and the award category cards in a grid with offset colour shadows before the view switches to a phone with the same page."
+    "alt": "A black full-width Postmark Awards 2026 landing page: the white stamp-O logotype with a purple 2026, a giant white headline reading The inbox is full. But the mailbox is wide open., red and white buttons and the glass porcupine award floating beside it, then it scrolls to the black white-text judging cards and the grid of award cards with offset colour shadows."
   },
   {
     "id": "slub-linkedin",

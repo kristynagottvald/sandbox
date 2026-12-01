@@ -221,7 +221,16 @@ const APPS = {
       await at(t0, 4800, () => sc(2300));
       await sleep(1500);
     } },
-  'postmark-landing-mockup': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 2200, q: 42,
+  'postmark-landing-mockup-red': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 2200, q: 42,
+    // desktop landing page scrolls from the hero to the intro and the category cards, then flips to the mobile view and scrolls its hero
+    run: async (p) => {
+      const t0 = Date.now(), sc = (y) => p.evaluate((v) => window.__pm.scroll(v), y);
+      await at(t0, 1700, () => sc(720));
+      await at(t0, 3100, () => sc(1700));
+      await at(t0, 4300, () => domClick(p, '#tog [data-v="mobile"]'));
+      await at(t0, 5400, () => sc(700));
+      await sleep(1500);
+    } },  'postmark-landing-mockup': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 9000, q: 42, p5: true, http: true,
     // desktop landing page scrolls from the hero to the intro and the category cards, then flips to the mobile view and scrolls its hero
     run: async (p) => {
       const t0 = Date.now(), sc = (y) => p.evaluate((v) => window.__pm.scroll(v), y);

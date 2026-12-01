@@ -84,14 +84,14 @@ button{font:inherit;color:inherit}
  background:radial-gradient(circle 7px at 50% 0,var(--pc) 98%,#0000) 0 0/22px 14px repeat-x,radial-gradient(circle 7px at 50% 100%,var(--pc) 98%,#0000) 0 100%/22px 14px repeat-x,radial-gradient(circle 7px at 0 50%,var(--pc) 98%,#0000) 0 0/14px 22px repeat-y,radial-gradient(circle 7px at 100% 50%,var(--pc) 98%,#0000) 100% 0/14px 22px repeat-y}
 
 /* ===== hero ===== */
-.hero{position:relative;overflow:hidden;background:var(--red);color:var(--ink);padding-bottom:300px}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding-bottom:40px}
 .strip{display:flex;justify-content:flex-end;gap:12px;padding:20px var(--pad) 0;position:relative;z-index:2}
 .lock{display:flex;align-items:center;gap:16px;margin-top:16px}
 .logoc{display:block;width:132px;height:132px;flex:none}
 .lock .logoc{width:120px;height:74px;margin-left:-2px}
 .hero-in{position:relative;z-index:2;padding:0 var(--pad)}
 h1 span{display:inline-block}
-h1,h1.cond{margin-top:20px;color:var(--ink);font-family:var(--black);font-weight:400;letter-spacing:-.04em;font-size:42px;line-height:.84} /* Archivo Black, the same weight as the Craft heading */
+h1,h1.cond{margin-top:20px;color:#fff;font-family:var(--black);font-weight:400;letter-spacing:-.04em;font-size:42px;line-height:.84} /* Archivo Black, the same weight as the Craft heading */
 .hero p.lede{margin-top:26px;font-size:19px;line-height:1.5;max-width:34em}
 .hero p.lede em{font-style:normal;font-weight:700}
 .btns{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:34px}
@@ -102,11 +102,14 @@ h1,h1.cond{margin-top:20px;color:var(--ink);font-family:var(--black);font-weight
 .share .lab{opacity:.85;font-size:11px}
 .share button{display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0}
 .share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.share .box{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;font:800 10px/1 var(--sans)}
+.share .box{width:20px;height:20px;border:1.5px solid currentColor;display:grid;place-items:center;font:800 10px/1 var(--sans)}
 
 
-/* the mascot sits on the hero background, bottom right */
-.mascot{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(min(96vw,400px) * -.1);width:min(96vw,400px);aspect-ratio:1/1;pointer-events:none}
+/* the glass award (the unboxing page in its #award mode, no sparkles) sits in the hero; the black mascot moves to the closing section */
+.heroaward{display:block;position:relative;z-index:1;width:100%;max-width:640px;aspect-ratio:4/3;margin:24px auto 0;border:0;background:transparent;color-scheme:normal;pointer-events:none}
+.hero .btn{background:var(--red);color:var(--ink)}.hero .btn:hover,.hero .btn:focus-visible{background:#fff}
+.hero .btn.w{background:#fff}.hero .btn.w:hover,.hero .btn.w:focus-visible{background:var(--red)}
+.cmasc{display:block;width:100%;max-width:560px;aspect-ratio:1/1;margin:34px 0 0;pointer-events:none}
 
 
 /* ===== intro ===== */
@@ -157,8 +160,8 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 @media (min-width:900px){
  :root{--pad:56px}
  .strip{padding-top:24px}
- .hero{padding-bottom:84px;min-height:1060px}
- .mascot{left:auto;transform:none;right:40px;top:380px;bottom:auto;width:780px}
+ .hero{padding-bottom:84px;min-height:900px}
+ .heroaward{position:absolute;right:30px;top:120px;width:min(58vw,800px);max-width:none;margin:0}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0}
  .lock{margin-top:14px}
  .logoc{width:190px;height:190px}
@@ -182,7 +185,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  .logos.sm{grid-template-columns:repeat(6,1fr)}
  .close{padding:100px var(--pad) 100px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
  .close h2{font-size:84px}
- .yearc{margin:0 0 0 auto;max-width:none}
+ .cmasc{margin:0 0 0 auto;max-width:620px}
  footer{padding:64px var(--pad) 56px;display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end}
  footer nav{margin:0;justify-content:flex-end}
 }
@@ -195,7 +198,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  <div class="strip lab"><span>Presented by Lob</span></div>
  <div class="hero-grid" style="position:relative;z-index:2;padding:0 var(--pad)">
   <div class="hero-in" style="padding:0">
-   <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in black, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
+   <div class="lock"><canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in white with a red stamp O and purple 2026, where the O in Postmark is a thick outline of a postage stamp that stamps down"></canvas>
    </div>
    <h1 class="cond"><span>The inbox is full.</span><br><span>But the mailbox</span><br><span>is wide open.</span></h1>
    <p class="lede">In a world of endless scrolling, nothing lands like something you can hold. The 2026 <em>Postmark Awards</em> celebrate the campaigns, creators and teams making direct mail worth opening, and worth keeping.</p>
@@ -208,7 +211,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   </div>
   </div>
  </div>
- <canvas class="mascot" id="cMascot" role="img" aria-label="A flat black porcupine with white postage stamps stuck on the tips of its quills"></canvas>
+ <iframe class="heroaward" title="The Postmark Awards glass porcupine award, slowly swaying" src="../postmark-awards-unboxing/index.html#award&nospark" scrolling="no" tabindex="-1"></iframe>
 </header>
 
 <section class="intro" id="about">
@@ -245,7 +248,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   <h2 class="cond">Your mail deserves a medal.</h2>
   <div class="btns" style="margin-top:34px"><a class="btn k" href="#top">Enter the awards</a><a class="btn w" href="#about">Read the rules</a></div>
  </div>
- <iframe class="yearc" title="The Postmark Awards glass porcupine award, slowly swaying" src="../postmark-awards-unboxing/index.html#award" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+ <canvas class="cmasc" id="cMascot" role="img" aria-label="A flat black porcupine with white postage stamps stuck on the tips of its quills"></canvas>
 </section>
 
 <footer>
@@ -386,7 +389,7 @@ function loop(now) {
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('600 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
 surface(document.getElementById('cMascot'), 1000, 1000, drawMascot);
-surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: BLACK, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
+surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, stamp: RED, year: PURPLE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 surface(document.getElementById('cLogo2'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, stamp: RED, year: PURPLE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
