@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Mobile Booth</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%233db4e9%22/%3E%3Crect x=%228%22 y=%2224%22 width=%2248%22 height=%2226%22 fill=%22%23f4f8fa%22/%3E%3Crect x=%2211%22 y=%2227%22 width=%2242%22 height=%2220%22 fill=%22%233db4e9%22/%3E%3Crect x=%228%22 y=%2212%22 width=%227%22 height=%2238%22 fill=%22%231d3892%22/%3E%3Crect x=%2249%22 y=%2212%22 width=%227%22 height=%2238%22 fill=%22%231d3892%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#303236;color:#fff;font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+nav.back{display:flex}
+nav.back a{text-decoration:none}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#303236}
+#stage canvas{display:block;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 16px;border-radius:99px;background:rgba(24,23,22,.72);color:#fff;font:500 12px/1 "Inter",Helvetica,Arial,sans-serif;letter-spacing:.04em;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+.hint.off{opacity:0}
+.clip nav.back,.clip .hint{display:none}
+.tog{display:flex;gap:8px}
+.tog button{font:500 12px "Inter",Helvetica,Arial,sans-serif;color:rgba(255,255,255,.72);background:none;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;cursor:pointer}
+.tog button:hover{color:#fff;border-color:#fff}
+.tog button.on{background:#3db4e9;border-color:#3db4e9;color:#0b2540}
+/* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+html body nav.back.sb-panel{position:static;height:auto;min-height:0;padding:12px 20px;justify-content:center;flex-wrap:wrap;border-bottom:0;border-top:1px solid rgba(255,255,255,.1);white-space:normal;overflow:visible;z-index:auto}
+html body nav.back.sb-panel>div{margin-left:0}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Lucky Mobile Booth</b>
+<div class="tog"><button id="rot" class="on" type="button">Auto-rotate</button><button id="rst" type="button">Reset view</button></div></nav>
+<div id="stage"><div class="hint" id="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script>
+/* Lucky Mobile mall kiosk in 3D (p5.js WEBGL). Units are centimetres, x right, z toward the customer, y up
+   (the helpers flip it to p5's y-down). All art is painted into small textures at start-up. */
+const CLIP = location.hash.indexOf('clip') > -1;
+if (CLIP) document.documentElement.classList.add('clip');
+const FONT = '"Fredoka","Nunito","Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif';
+const COL = { sky: [61, 180, 233], sky2: [112, 205, 242], navy: [29, 56, 146], navy2: [20, 40, 112], white: [245, 247, 248], dark: [28, 30, 34] };
+const HOME = { a: 0.5, e: 0.26, d: 640 };
+let camA = HOME.a, camE = HOME.e, camD = HOME.d, autoRot = !CLIP, dragging = false, clipMs = null, clipPlaying = false;
+let T = {}, G = {}, built = false;
+
+/* ---------- small helpers ---------- */
+function mk(w, h) { const g = createGraphics(w, h); g.pixelDensity(1); return g; }
+function pathRound(ctx, pts, r) {            /* rounded polygon path through pts (px) */
+  const n = pts.length; ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+    const a = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+    if (i === 0) ctx.moveTo(a[0], a[1]); else ctx.lineTo(a[0], a[1]);
+    ctx.arcTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, r);
+  }
+  ctx.closePath();
+}
+function fitText(g, str, cx, cy, w, col, weight) {   /* text centred at cx,cy whose width is w */
+  const c = g.drawingContext; c.save(); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = (weight || 600) + ' 100px ' + FONT; const m = c.measureText(str).width;
+  const s = 100 * w / m; c.font = (weight || 600) + ' ' + s + 'px ' + FONT; c.fillText(str, cx, cy); c.restore(); return s;
+}
+function bubble(g, cx, cy, w, h, rot, fill, stroke, txt, lines, tail) {
+  const c = g.drawingContext; c.save(); c.translate(cx, cy); c.rotate(rot);
+  c.beginPath(); c.moveTo(-w / 2 + h * .22, -h / 2);
+  c.arcTo(w / 2, -h / 2, w / 2, h / 2, h * .28); c.arcTo(w / 2, h / 2, -w / 2, h / 2, h * .28);
+  c.lineTo(w * (tail || .25), h / 2); c.lineTo(w * (tail || .25) - h * .2, h / 2 + h * .32); c.lineTo(w * (tail || .25) - h * .42, h / 2);
+  c.arcTo(-w / 2, h / 2, -w / 2, -h / 2, h * .28); c.arcTo(-w / 2, -h / 2, w / 2, -h / 2, h * .28); c.closePath();
+  c.fillStyle = fill; c.fill(); c.lineWidth = h * .06; c.strokeStyle = stroke; c.stroke();
+  const fs = Math.min(h * .72 / lines.length, w * .2); c.fillStyle = txt; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '700 ' + fs + 'px ' + FONT;
+  lines.forEach((l, i) => c.fillText(l, 0, (i - (lines.length - 1) / 2) * fs * 1.02 - h * .02));
+  c.restore();
+}
+function B(x, y0, z, w, h, d) { push(); translate(x, -(y0 + h / 2), z); box(w, h, d); pop(); }
+function pn(x, y, z, w, h, tex, ry) { push(); translate(x, -y, z); if (ry) rotateY(ry); texture(tex); plane(w, h); pop(); }
+
+/* ---------- textures ---------- */
+const PX = 2048 / 300;                         /* fascia px per cm */
+const FW = 2048, FH = Math.round(105 * PX);
+function texFascia() {
+  const g = mk(FW, FH), c = g.drawingContext;
+  c.fillStyle = '#f6f8f9'; c.fillRect(0, 0, FW, FH);
+  const X = (x) => (x + 150) * PX, Y = (y) => (105 - y) * PX;
+  pathRound(c, [[X(-147), Y(3)], [X(111), Y(3)], [X(147), Y(35.5)], [X(147), Y(102)], [X(-147), Y(102)]], 62);
+  const gr = c.createLinearGradient(0, 0, FW, 0); gr.addColorStop(0, '#46bdee'); gr.addColorStop(1, '#38aee3');
+  c.fillStyle = gr; c.fill();
+  /* logo */
+  fitText(g, 'lucky', X(-98), Y(66), 76 * PX, '#f2fbff', 700);
+  fitText(g, 'mobile', X(-108), Y(36), 54 * PX, '#f2fbff', 600);
+  c.save(); c.translate(X(-62), Y(33)); c.lineWidth = 6; c.strokeStyle = '#f2fbff'; c.beginPath(); c.arc(0, 0, 4.5 * PX, 0, 7); c.stroke();
+  c.beginPath(); c.arc(-1.7 * PX, -1.2 * PX, .55 * PX, 0, 7); c.arc(1.7 * PX, -1.2 * PX, .55 * PX, 0, 7); c.fillStyle = '#f2fbff'; c.fill();
+  c.beginPath(); c.arc(0, .6 * PX, 2.6 * PX, .15 * Math.PI, .85 * Math.PI); c.stroke(); c.restore();
+  fitText(g, 'Lucky Mobile. Lucky Savings.™', X(62), Y(91), 78 * PX, 'rgba(235,248,255,.8)', 600);
+  bubble(g, X(70), Y(62), 34 * PX, 20 * PX, -.12, '#8ed39a', '#2a6f49', '#15553a', ['No', 'surprises.'], .22);
+  bubble(g, X(116), Y(48), 27 * PX, 27 * PX, -.1, '#ffd93d', '#8a6a00', '#3a2f00', ['No', 'credit', 'check.'], .2);
+  bubble(g, X(14), Y(44), 44 * PX, 22 * PX, -.2, '#eef4fa', '#1d3892', '#1d3892', ['No long-term', 'commitment.'], .2);
+  return g;
+}
+function texEnd() {                              /* right end: blue wrap, lit recess with shelves and product boxes */
+  const W = 512, H = 416, g = mk(W, H), c = g.drawingContext;
+  c.fillStyle = '#f6f8f9'; c.fillRect(0, 0, W, H);
+  pathRound(c, [[10, 10], [W - 10, 10], [W - 10, H - 10], [10, H - 10]], 26); c.fillStyle = '#3cb2e8'; c.fill();
+  c.fillStyle = '#d6f1ff'; pathRound(c, [[60, 50], [W - 60, 50], [W - 60, H - 50], [60, H - 50]], 14); c.fill();
+  const cols = ['#5cbf72', '#ffd93d', '#3a8be0', '#f08a5d', '#ffffff', '#8c6be0'];
+  for (let s = 0; s < 3; s++) {
+    const y = 120 + s * 82; c.fillStyle = 'rgba(40,120,170,.55)'; c.fillRect(70, y + 52, W - 140, 5);
+    for (let i = 0; i < 6; i++) { c.fillStyle = cols[(i + s * 2) % 6]; c.fillRect(82 + i * 62, y + (i % 2 ? 6 : 0), 40, 52 - (i % 2 ? 6 : 0)); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(82 + i * 62 + 30, y + (i % 2 ? 6 : 0), 10, 52 - (i % 2 ? 6 : 0)); }
+  }
+  fitText(g, 'lucky', W / 2, 88, 120, '#2a8fc8', 700);
+  return g;
+}
+function texPanel(k) {                           /* the three hinged display lids on the counter */
+  const g = mk(256, 256), c = g.drawingContext;
+  c.fillStyle = '#58c2f0'; c.fillRect(0, 0, 256, 256);
+  c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(0, 0, 256, 34);
+  if (k === 0) {            /* phone + SIM card */
+    c.fillStyle = '#fff'; pathRound(c, [[40, 70], [216, 70], [216, 210], [40, 210]], 10); c.fill();
+    c.fillStyle = '#1d3892'; pathRound(c, [[70, 90], [110, 90], [110, 190], [70, 190]], 8); c.fill();
+    c.fillStyle = '#58c2f0'; c.fillRect(76, 100, 28, 70);
+    c.fillStyle = '#ffd93d'; c.fillRect(140, 100, 52, 36); c.fillStyle = '#1d3892'; c.fillRect(150, 150, 40, 8); c.fillRect(150, 168, 28, 8);
+  } else if (k === 1) {     /* plan sheet with rows */
+    c.fillStyle = '#fff'; c.fillRect(34, 62, 188, 160);
+    c.fillStyle = '#1d3892'; c.fillRect(46, 74, 90, 12);
+    for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#e8f3fb' : '#cfe7f6'; c.fillRect(46, 100 + i * 20, 164, 15); }
+    c.fillStyle = '#ffd93d'; c.fillRect(150, 74, 60, 14);
+  } else {                  /* coverage map */
+    c.fillStyle = '#fff'; c.fillRect(34, 62, 188, 160);
+    c.fillStyle = '#f2dc2e'; c.beginPath(); c.moveTo(52, 190); c.lineTo(70, 120); c.lineTo(110, 100); c.lineTo(150, 84); c.lineTo(200, 100); c.lineTo(212, 150); c.lineTo(170, 190); c.lineTo(120, 206); c.closePath(); c.fill();
+    c.fillStyle = '#d7e8f5'; c.fillRect(44, 70, 40, 24); c.fillStyle = '#1d3892'; c.fillRect(48, 76, 26, 5);
+  }
+  /* little icon tab along the front lip */
+  c.fillStyle = '#1d3892'; c.fillRect(100, 230, 56, 6); c.fillRect(110, 238, 36, 4);
+  return g;
+}
+function texCabinet() {
+  const g = mk(1024, 256), c = g.drawingContext;
+  c.fillStyle = '#1e3a96'; c.fillRect(0, 0, 1024, 256);
+  for (let i = 0; i < 6; i++) {
+    const x = 14 + i * 168; c.fillStyle = '#233f9f'; c.fillRect(x, 16, 156, 224);
+    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3; c.strokeRect(x, 16, 156, 224);
+    c.fillStyle = '#9fb4e6'; c.fillRect(x + 62, 30, 32, 5);
+  }
+  return g;
+}
+function texTower() {                            /* tall navy sign tower's screen */
+  const g = mk(256, 640), c = g.drawingContext;
+  const gr = c.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#d9f3ff'); gr.addColorStop(1, '#a9e0fb');
+  c.fillStyle = gr; c.fillRect(0, 0, 256, 640);
+  c.fillStyle = 'rgba(255,255,255,.55)';
+  for (let i = 0; i < 28; i++) { const x = 20 + (i * 83) % 216, y = 20 + (i * 151) % 600, r = 10 + (i * 7) % 22; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+  fitText(g, 'No surprises.', 128, 190, 190, '#15553a', 700);
+  fitText(g, 'Lucky', 128, 330, 180, '#2a8fc8', 700);
+  fitText(g, 'Savings', 128, 410, 200, '#2a8fc8', 700);
+  return g;
+}
+function texLogoPlate(w, h) {
+  const g = mk(w, h), c = g.drawingContext; c.fillStyle = '#1d3892'; c.fillRect(0, 0, w, h);
+  fitText(g, 'lucky', w * .5, h * .42, w * .74, '#eaf8ff', 700); fitText(g, 'mobile', w * .5, h * .78, w * .46, '#9fdcf8', 600); return g;
+}
+function texPillar() {                           /* narrow lit sign pillar */
+  const g = mk(160, 640), c = g.drawingContext;
+  const gr = c.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#e8f8ff'); gr.addColorStop(1, '#bfe8fb'); c.fillStyle = gr; c.fillRect(0, 0, 160, 640);
+  c.fillStyle = '#2a8fc8'; c.save(); c.translate(80, 150); c.rotate(-Math.PI / 2); fitText(g, 'lucky', 0, 0, 240, '#2a8fc8', 700); c.restore();
+  c.fillStyle = '#3cb2e8'; for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(34 + (i * 53) % 90, 330 + i * 40, 8 + (i % 3) * 4, 0, 7); c.fill(); }
+  return g;
+}
+function texScreen(w, h) {                       /* monitor showing the lucky logo on teal */
+  const g = mk(w, h), c = g.drawingContext; c.fillStyle = '#1b5a68'; c.fillRect(0, 0, w, h);
+  fitText(g, 'lucky', w / 2, h * .46, w * .34, '#d8f3f6', 700); fitText(g, 'mobile', w / 2, h * .62, w * .2, '#9fd6de', 600); return g;
+}
+function texRug() {
+  const g = mk(256, 256); g.noStroke(); g.background(138, 92, 56); randomSeed(5);
+  for (let i = 0; i < 2600; i++) { g.fill(random(95, 175), random(60, 112), random(30, 70), random(40, 120)); g.rect(random(256), random(256), random(1, 4), random(1, 3)); }
+  return g;
+}
+function texRadial(rgb, a0, a1) {
+  const s = 256, g = mk(s, s); g.noStroke();
+  for (let r = s; r > 0; r -= 2) { const k = 1 - r / s; g.fill(rgb[0], rgb[1], rgb[2], lerp(a1, a0, pow(k, 1.4))); g.ellipse(s / 2, s / 2, r, r); }
+  return g;
+}
+
+/* ---------- geometry ---------- */
+function roundedPts(corners) {                 /* [x,y,r] CCW in x / y-up -> smoothed outline */
+  const n = corners.length, out = [];
+  corners.forEach((p, i) => {
+    const a = corners[(i + n - 1) % n], b = corners[(i + 1) % n], r = p[2];
+    if (!r) { out.push([p[0], p[1]]); return; }
+    const u = (q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy); return [dx / l, dy / l]; };
+    const ua = u(a), ub = u(b), s = [p[0] + ua[0] * r, p[1] + ua[1] * r], e = [p[0] + ub[0] * r, p[1] + ub[1] * r];
+    for (let k = 0; k <= 5; k++) { const t = k / 5; out.push([(1 - t) * (1 - t) * s[0] + 2 * t * (1 - t) * p[0] + t * t * e[0], (1 - t) * (1 - t) * s[1] + 2 * t * (1 - t) * p[1] + t * t * e[1]]); }
+  });
+  return out;
+}
+const COUNTER = roundedPts([[-150, 0, 10], [112, 0, 0], [150, 34, 5], [150, 105, 14], [-150, 105, 14]]);
+const CZ0 = 15, CZ1 = 105;                      /* counter front z (customer side) = CZ1 */
+function counterFront() {                       /* the textured wrap, as one mesh */
+  beginShape(); normal(0, 0, 1);
+  COUNTER.forEach((p) => vertex(p[0], -p[1], CZ1, (p[0] + 150) / 300, 1 - p[1] / 105));
+  endShape(CLOSE);
+}
+function counterBody() {
+  fill(246, 248, 249); noStroke();
+  beginShape(); normal(0, 0, -1); COUNTER.forEach((p) => vertex(p[0], -p[1], CZ0)); endShape(CLOSE);
+  const n = COUNTER.length;
+  for (let i = 0; i < n; i++) {
+    const a = COUNTER[i], b = COUNTER[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    beginShape(); normal(dy / l, dx / l, 0);
+    vertex(a[0], -a[1], CZ0); vertex(b[0], -b[1], CZ0); vertex(b[0], -b[1], CZ1); vertex(a[0], -a[1], CZ1); endShape(CLOSE);
+  }
+}
+
+function build() {
+  T.fascia = texFascia(); T.end = texEnd(); T.panels = [0, 1, 2].map(texPanel); T.cab = texCabinet();
+  T.tower = texTower(); T.plate = texLogoPlate(256, 128); T.pillar = texPillar(); T.scrA = texScreen(256, 160);
+  T.rug = texRug();
+  T.shadow = texRadial([0, 0, 0], 255, 0); T.glow = texRadial([120, 215, 255], 255, 0);
+  textureMode(NORMAL);
+  G.front = buildGeometry(counterFront); G.body = buildGeometry(counterBody);
+  built = true;
+}
+
+/* ---------- p5 ---------- */
+function stageSize() { const s = document.getElementById('stage').getBoundingClientRect(); return [Math.max(2, Math.floor(s.width)), Math.max(2, Math.floor(s.height))]; }
+function setup() {
+  const [w, h] = stageSize();
+  const cv = createCanvas(w, h, WEBGL); cv.parent('stage'); pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
+  build();
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 40px Fredoka'), document.fonts.load('600 40px Fredoka')]).then(() => { build(); }).catch(() => {});
+  new ResizeObserver(() => { const s = stageSize(); if (s[0] !== width || s[1] !== height) resizeCanvas(s[0], s[1]); }).observe(document.getElementById('stage'));
+  cv.elt.addEventListener('pointerdown', () => { dragging = true; hideHint(); });
+  window.addEventListener('pointerup', () => { dragging = false; });
+  cv.elt.addEventListener('wheel', (e) => { e.preventDefault(); camD = constrain(camD + e.deltaY * 0.6, 260, 900); hideHint(); }, { passive: false });
+  let pinch = 0;
+  cv.elt.addEventListener('touchmove', (e) => { if (e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) camD = constrain(camD - (d - pinch) * 2.2, 260, 900); pinch = d; e.preventDefault(); } }, { passive: false });
+  cv.elt.addEventListener('touchend', () => { pinch = 0; });
+  const rot = document.getElementById('rot'), rst = document.getElementById('rst');
+  rot.onclick = () => { autoRot = !autoRot; rot.classList.toggle('on', autoRot); };
+  rst.onclick = () => { camA = HOME.a; camE = HOME.e; camD = HOME.d; };
+  if (!CLIP) setTimeout(hideHint, 7000);
+}
+function hideHint() { document.getElementById('hint').classList.add('off'); }
+
+let lastX = 0, lastY = 0;
+function draw() {
+  if (!built) return;
+  const dt = Math.min(deltaTime, 50);
+  const touch = dragging && mouseIsPressed;
+  if (touch) { camA -= (mouseX - lastX) * 0.006; camE = constrain(camE + (mouseY - lastY) * 0.004, 0.04, 1.2); }
+  else if (autoRot && !CLIP) camA += dt * 0.00007;
+  lastX = mouseX; lastY = mouseY;
+  let a = camA;
+  if (CLIP) a = HOME.a + (clipMs === null ? 0 : 0.85 * Math.sin(2 * Math.PI * clipMs / 6000) * (1 - 0.0));
+  if (CLIP && clipPlaying) clipMs += dt;
+
+  background(48, 50, 54);
+  perspective(PI / 4.4, width / height, 8, 7000);
+  const ce = Math.cos(camE), se = Math.sin(camE);
+  camera(Math.sin(a) * camD * ce, -(se * camD) - 40, 20 + Math.cos(a) * camD * ce, 0, -62, 10, 0, 1, 0);
+
+  noStroke(); noLights();
+  /* plain floor, rug, shadow (unlit) */
+  push(); rotateX(HALF_PI); fill(152, 156, 160); plane(6000, 6000); pop();
+  push(); translate(0, -0.5, -45); rotateX(HALF_PI); texture(T.rug); plane(360, 330); pop();
+  drawingContext.depthMask(false);
+  push(); translate(0, -1, -30); rotateX(HALF_PI); tint(255, 120); texture(T.shadow); plane(560, 470); noTint(); pop();
+  drawingContext.depthMask(true);
+
+  /* lit pass */
+  ambientLight(150, 152, 158);
+  directionalLight(255, 248, 238, 0.3, 0.8, -0.55);
+  directionalLight(120, 130, 150, -0.35, 0.35, 0.85);
+  pointLight(70, 80, 90, 0, -260, 80);
+
+  /* front counter */
+  push(); fill(246, 248, 249); model(G.body); texture(T.fascia); model(G.front); pop();
+  /* right end wrap with the lit recess */
+  push(); translate(150.3, -69.5, 60); rotateY(HALF_PI); texture(T.end); plane(90, 71); pop();
+  /* counter top: three hinged display lids, phones on stands, card reader, monitor */
+  for (let i = 0; i < 3; i++) {
+    push(); translate(-108 + i * 60, -108, 86); rotateX(-0.2);
+    fill(88, 194, 240); box(56, 3, 40);
+    translate(0, -1.7, 0); rotateX(HALF_PI); texture(T.panels[i]); plane(54, 38); pop();
+  }
+  for (let i = 0; i < 3; i++) { push(); translate(-120 + i * 24, -112, 52); rotateX(-0.35); fill(30, 32, 36); box(9, 14, 1.2); pop(); fill(210); B(-120 + i * 24, 105, 52, 5, 4, 4); }
+  fill(28, 30, 34); B(78, 105, 78, 10, 3, 14);
+  fill(120, 126, 134); B(94, 105, 50, 5, 30, 5); B(94, 105, 50, 20, 1.5, 14);
+  fill(26, 28, 32); B(94, 136, 48, 62, 38, 3);
+
+  /* back cabinet along the back of the booth */
+  push(); translate(5, 0, -145);
+  fill(30, 58, 150); B(0, 0, 0, 270, 88, 48); fill(246, 248, 249); B(0, 88, 0, 278, 4, 54);
+  fill(40, 60, 150); B(0, 92, -22, 278, 70, 4);
+  fill(28, 30, 34); B(-55, 92, 0, 6, 34, 6); B(-55, 92, 0, 26, 2, 14); B(-55, 126, 0, 58, 34, 3);
+  for (let i = 0; i < 5; i++) { fill(228); B(55 + i * 22, 92, 6, 8, 2, 5); fill(40); push(); translate(55 + i * 22, -99, 6); rotateX(-0.3); box(7, 12, 1); pop(); }
+  pop();
+  /* blue bench by the tower */
+  fill(32, 88, 176); B(-196, 0, 78, 86, 38, 52); fill(60, 170, 232); B(-196, 38, 78, 86, 10, 52);
+  /* tall sign tower and thin pillar */
+  push(); translate(-196, 0, -30); rotateY(0.38);
+  fill(24, 46, 128); B(0, 0, 0, 76, 238, 22); fill(34, 62, 150); B(0, 238, 0, 80, 6, 26);
+  pop();
+  push(); translate(178, 0, 72);
+  fill(26, 50, 136); B(0, 0, 0, 14, 188, 56); fill(34, 62, 150); B(0, 188, 0, 18, 5, 60);
+  pop();
+
+  /* emissive pass: screens, signs, glow */
+  noLights();
+  push(); translate(-196, 0, -30); rotateY(0.38);
+  pn(0, 142, 11.3, 58, 145, T.tower); pn(0, 225, 11.3, 62, 28, T.plate);
+  pop();
+  push(); translate(178, 0, 72);
+  pn(7.3, 104, 0, 46, 150, T.pillar, HALF_PI); pn(-7.3, 104, 0, 46, 150, T.pillar, -HALF_PI);
+  pop();
+  push(); translate(-50, -143, -145 + 1.6); texture(T.scrA); plane(54, 30); pop();
+  push(); translate(94, -155, 49.6); texture(T.scrA); plane(58, 34); pop();
+  push(); translate(5, -44, -145 + 24.2); texture(T.cab); plane(262, 80); pop();
+
+  drawingContext.depthMask(false);
+  push(); translate(150, -2, 60); rotateX(HALF_PI); tint(255, 110); texture(T.glow); plane(120, 150); noTint(); pop();
+  drawingContext.depthMask(true);
+}
+
+/* recorder hooks: window.__bk.play() starts the camera swing from the first frame, seek(ms) jumps to a point on it */
+window.__bk = { play() { clipMs = 0; clipPlaying = true; }, pause() { clipPlaying = false; }, seek(ms) { clipMs = ms; } };
+</script>
+<script>/* sandbox project bar: on phones its controls move to a panel under the visual */
+(function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
+</script>
+</body>
+</html>

@@ -447,6 +447,12 @@ const APPS = {
   'clearco-terrain': { vp: [1280, 792], crop: [0, 72, 1280, 720], run: async () => {} },
   'clearco-target-frame': { vp: [1280, 792], crop: [0, 72, 1280, 720], run: async () => {} },
   'video-synopsis': { vp: [1280, 769], setup: cropOf('#vSyn'), run: async () => {} },
+  // Lucky Mobile Booth, the sky-blue mall kiosk in 3D (p5.js WEBGL) on a terrazzo floor: starts square-on to the speech bubble fascia, then the camera swings round the right end (lit product recess, sign pillar), the back cabinet and monitors, and returns
+  'lucky-mobile-booth': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 2500, q: 55, p5: true, run: async (p) => {
+    const t0 = Date.now();
+    await at(t0, 700, () => p.evaluate(() => window.__bk.play()));
+    await sleep(5800);
+  } },
   'prompt-demos': { vp: [1280, 792], crop: [19, 82, 1242, 699], ready: 2200, p5: true, run: async () => {} },
   'lifecycle-image-engine': { vp: [1280, 792], crop: [0, 72, 1280, 720], run: async (p) => {
     const t0 = Date.now();
