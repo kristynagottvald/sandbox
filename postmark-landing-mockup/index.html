@@ -30,6 +30,7 @@ main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
 .dev iframe{display:block;border:0;background:#fff}
 /* desktop = a browser window */
 .dev.desktop{border:0;border-radius:0;overflow:hidden;background:#fff}
+html.fs,html.fs body{height:auto}html.fs body{overflow-x:hidden;overflow-y:visible}html.fs main{flex:none}
 main.full{padding:0;align-items:stretch;justify-content:stretch;background:#F3EFFF}
 main.full .fit{width:100%;height:100%}
 /* mobile = a phone */
@@ -157,7 +158,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  :root{--pad:56px}
  .strip{padding-top:24px}
  .hero{padding-bottom:84px;min-height:1060px}
- .mascot{left:auto;transform:none;right:70px;top:440px;bottom:auto;width:660px}
+ .mascot{left:auto;transform:none;right:40px;top:380px;bottom:auto;width:780px}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0}
  .lock{margin-top:14px}
  .logoc{width:190px;height:190px}
@@ -466,17 +467,19 @@ requestAnimationFrame(loop);
  var SRC='<!doctype html>'+tpl.innerHTML.replace(/^\s*<!doctype html>/i,'');
  function build(v){
   view=v;dev.className='dev '+v;
-  stage.classList.toggle('full',v==='desktop');
+  stage.classList.toggle('full',v==='desktop');document.documentElement.classList.toggle('fs',v==='desktop');
   var bar='';
-  dev.innerHTML=bar+'<iframe title="Postmark Awards landing page mockup" '+(v==='mobile'?'scrolling="yes"':'')+'></iframe>';
+  dev.innerHTML=bar+'<iframe title="Postmark Awards landing page mockup" '+(v==='mobile'?'scrolling="yes"':'scrolling="no"')+'></iframe>';
   frame=dev.querySelector('iframe');frame.srcdoc=SRC;
+  /* desktop: the frame grows to the page's full height so the whole page scrolls (the sandbox bar scrolls away, nothing is sticky) */
+  frame.addEventListener('load',function(){try{var d=frame.contentDocument;new frame.contentWindow.ResizeObserver(layout).observe(d.body);if(d.fonts)d.fonts.ready.then(layout)}catch(e){}layout()});
   tog.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
   layout();
  }
  function layout(){
   var cs=getComputedStyle(stage),aw=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),s,W,H;
   if(view==='desktop'){
-   s=1;W=stage.clientWidth;H=stage.clientHeight;
+   s=1;W=stage.clientWidth;H=innerHeight-72;try{H=Math.max(H,frame.contentDocument.documentElement.scrollHeight)}catch(e){}
    frame.style.width=W+'px';frame.style.height=H+'px';
   }else{
    W=392;s=Math.min(1,aw/W);H=Math.max(300,Math.round(ah/s));
@@ -490,7 +493,7 @@ requestAnimationFrame(loop);
  var start=HP.has('mobile')?'mobile':HP.has('desktop')?'desktop':(innerWidth<700?'mobile':'desktop');
  build(start);
  /* hooks for the clip recorder */
- window.__pm={view:function(v){if(v!==view)build(v)},scroll:function(y,smooth){try{frame.contentWindow.scrollTo({top:y,behavior:smooth===false?'auto':'smooth'})}catch(e){}},ready:function(){try{return frame.contentDocument.readyState==='complete'}catch(e){return false}}};
+ window.__pm={view:function(v){if(v!==view)build(v)},scroll:function(y,smooth){var o={top:y,behavior:smooth===false?'auto':'smooth'};try{if(view==='desktop')window.scrollTo(o);else frame.contentWindow.scrollTo(o)}catch(e){}},ready:function(){try{return frame.contentDocument.readyState==='complete'}catch(e){return false}}};
 })();
 </script>
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
