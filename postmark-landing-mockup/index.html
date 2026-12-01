@@ -103,7 +103,7 @@ h1{margin-top:20px;color:var(--ink);font-size:48px;line-height:.88}
 
 
 /* the mascot sits on the hero background, bottom right */
-.mascot{position:absolute;z-index:1;right:-3vw;bottom:calc(min(96vw,400px) * -.1);width:min(96vw,400px);aspect-ratio:1/1;pointer-events:none}
+.mascot{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(min(96vw,400px) * -.1);width:min(96vw,400px);aspect-ratio:1/1;pointer-events:none}
 
 
 /* ===== intro ===== */
@@ -160,7 +160,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  :root{--pad:56px}
  .strip{padding-top:24px}
  .hero{padding-bottom:84px;min-height:1060px}
- .mascot{right:0;top:440px;bottom:auto;width:660px}
+ .mascot{left:auto;transform:none;right:0;top:440px;bottom:auto;width:660px}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0}
  .lock{margin-top:14px}
  .logoc{width:190px;height:190px}
@@ -211,7 +211,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   </div>
   </div>
  </div>
- <canvas class="mascot" id="cMascot" role="img" aria-label="A flat black porcupine with white and purple postage stamps stuck on the tips of its quills"></canvas>
+ <canvas class="mascot" id="cMascot" role="img" aria-label="A flat black porcupine with white postage stamps stuck on the tips of its quills"></canvas>
 </header>
 
 <section class="intro" id="about">
@@ -262,7 +262,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 <script>
 
 const STILL_O = { sc: 1.04, rot: -0.07 }; /* the O's stamp held halfway through its lift: angled, not animating */
-const MASCOT_FLAT = true; /* on the landing page the mascot has no card behind it: transparent background, red stamps drawn white so they read on the red hero */
+const MASCOT_FLAT = true; /* on the landing page the mascot has no card behind it: transparent background, every stamp drawn white so they read on the red hero */
 const TAU = Math.PI * 2, PERIOD = 6, STILL_T = 0;
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -348,7 +348,7 @@ function drawMascot(ctx, W, H, t) {
     const sw = 0.022 * Math.sin(ph * 3 + i * 2.1) + 0.015 * Math.sin(ph * 5 + i * 4.3) + 0.009 * Math.sin(ph * 8 + i * 1.7);
     ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(sw); ctx.translate(-s.bx, -s.by);
     ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill();
-    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.scale(s.hh, s.hh); ctx.fillStyle = MASCOT_FLAT && s.col === RED ? WHITE : s.col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.scale(s.hh, s.hh); ctx.fillStyle = MASCOT_FLAT ? WHITE : s.col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
     ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, s.notch); ctx.fill();
     ctx.restore();
   });
