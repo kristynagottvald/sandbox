@@ -98,9 +98,8 @@ h1{margin-top:26px;font-size:calc(30px*var(--bs));line-height:1.05}
 .cats{padding:36px var(--pad) 84px}
 .cats h2{font-size:calc(30px*var(--bs));line-height:1;margin:14px 0 36px}
 .grid{display:grid;gap:34px}
-.win{--sh:var(--purple);--pb:var(--purple);--pf:#fff;position:relative;display:grid;grid-template-rows:auto 1fr;background:#fff;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--sh);transition:transform .2s,box-shadow .2s}
-.win:hover{transform:translate(-4px,-4px);box-shadow:16px 16px 0 var(--sh)}
-.win .panel{position:relative;display:grid;place-items:center;min-height:170px;padding:30px 20px 20px;background:var(--pb);color:var(--pf);border-bottom:2px solid var(--ink);text-align:center}
+.win{--pb:var(--purple);--pf:#fff;position:relative;display:grid;grid-template-rows:auto 1fr;background:#fff;border:2px solid var(--pb);box-shadow:12px 12px 0 var(--pb)} /* border and drop shadow take the logo panel's colour; the shadow is static */
+.win .panel{position:relative;display:grid;place-items:center;min-height:170px;padding:30px 20px 20px;background:var(--pb);color:var(--pf);border-bottom:2px solid var(--pb);text-align:center}
 .win .pill{position:absolute;left:14px;top:14px;--pc:var(--pb);background:#fff;color:var(--ink);padding:7px 14px 7px 12px;font-size:10px;display:flex;align-items:center;gap:7px}
 .win .pill svg{width:12px;height:12px;fill:var(--ink)}
 .win .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px}
@@ -118,6 +117,8 @@ h1{margin-top:26px;font-size:calc(30px*var(--bs));line-height:1.05}
 .wm.b{font:800 34px/1 var(--sans);letter-spacing:-.05em}
 .wm.c{font:900 26px/.95 var(--cond);letter-spacing:-.02em;text-transform:none}
 .wm.d{font:600 44px/1 var(--sans);letter-spacing:-.05em}
+.wm.e{font:700 40px/1 var(--sans);letter-spacing:-.06em;text-transform:lowercase}
+.wm.f{font:800 40px/1 var(--sans);letter-spacing:-.06em;text-transform:lowercase}
 
 /* ===== closing band ===== */
 .close{background:var(--purple);color:var(--ink);padding:64px var(--pad) 72px}
@@ -159,7 +160,7 @@ footer span{opacity:.55}
  .cats h2{font-size:calc(60px*var(--bs));margin-bottom:56px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 54px}
  .win:not(.plain){grid-template-rows:none;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
- .win .panel{border-bottom:0;border-right:2px solid var(--ink);min-height:250px}
+ .win .panel{border-bottom:0;border-right:2px solid var(--pb);min-height:250px}
  .win .body{padding:32px 30px 30px}
  .win h3{font-size:calc(25px*var(--bs))}
  .win.plain .body{padding:30px 32px 34px}
@@ -214,24 +215,30 @@ footer span{opacity:.55}
  <div class="lab">Postmark Awards 2026</div>
  <h2 class="cond">Categories + winners</h2>
  <div class="grid">
-  <article class="win" style="--sh:var(--purple);--pb:var(--paper);--pf:var(--ink)">
+  <article class="win" style="--pb:var(--purple);--pf:#fff">
    <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm a">L'Occitane<small>En Provence</small></div></div>
    <div class="body"><h3 class="cond">Standout Mailpiece Design Award</h3><p>For dynamic, audience-driven design that boosts engagement and conversion.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
-  <article class="win" style="--sh:var(--red);--pb:var(--ink);--pf:#fff">
+  <article class="win" style="--pb:var(--ink);--pf:#fff">
    <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm b">SimpliSafe</div></div>
    <div class="body"><h3 class="cond">Top Omnichannel Integration Award</h3><p>For the company that most effectively weaves direct mail into its broader marketing program.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
-  <article class="win" style="--sh:var(--ink);--pb:var(--red);--pf:#fff">
+  <article class="win" style="--pb:var(--red);--pf:#fff">
    <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm c">LetsGet<br>Checked</div></div>
    <div class="body"><h3 class="cond">Mail for Good Award</h3><p>For a mail program that drives real benefit for the recipient, especially hard-to-reach demos.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
-  <article class="win" style="--sh:var(--red);--pb:var(--purple);--pf:#fff">
+  <article class="win" style="--pb:var(--purple);--pf:#fff">
    <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm d">ramp</div></div>
    <div class="body"><h3 class="cond">Growth Award</h3><p>For a company that extended its impact by exponentially increasing the number of households it reaches year over year.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
   </article>
-  <article class="win plain"><div class="body"><h3 class="cond">Best Campaign Personalization Award</h3><p>For dynamic, industry-driven personalization tied directly to campaign goals.</p></div></article>
-  <article class="win plain"><div class="body"><h3 class="cond">Envelope Pusher Award</h3><p>For a company that overcame unique challenges with innovative direct mail solutions.</p></div></article>
+  <article class="win" style="--pb:var(--blue);--pf:#fff">
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm e">blue apron</div></div>
+   <div class="body"><h3 class="cond">Best Campaign Personalization Award</h3><p>For dynamic, industry-driven personalization tied directly to campaign goals.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
+  </article>
+  <article class="win" style="--pb:var(--ink);--pf:#fff">
+   <div class="panel"><span class="pill lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.7 7.3L12 17.8 5.6 21.5l1.7-7.3L2 9.6 9 9z"/></svg>Winner</span><div class="wm f">sweetgreen</div></div>
+   <div class="body"><h3 class="cond">Envelope Pusher Award</h3><p>For a company that overcame unique challenges with innovative direct mail solutions.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
+  </article>
  </div>
 </section>
 
