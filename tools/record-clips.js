@@ -25,6 +25,14 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  // Lob's Thanksgiving product update email: opens on the indigo bar and stamp header, then scrolls through the plum section banner and feature rows, the how-to cards and the access cards, and back to the top
+  'lob-thanksgiving-email': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1200, q: 55, run: async (p) => {
+    const t0 = Date.now(), to = (sel, off) => p.evaluate(([s, o]) => window.scrollTo({ top: document.querySelector(s).getBoundingClientRect().top + scrollY - 90 + o, behavior: 'smooth' }), [sel, off]);
+    await at(t0, 900, () => to('.sec', 0));
+    await at(t0, 2200, () => to('.row.flip', 0));
+    await at(t0, 3500, () => to('.cards', 0));
+    await at(t0, 4800, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
+  } },
   // Lob Thanksgiving, the 1200x1200 LinkedIn post: the leaves, turkey and pie stamps each lift off the page and are pressed back down in turn, then the post rests as designed
   'lob-thanksgiving': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, q: 62, run: async (p) => {
     const t0 = Date.now();

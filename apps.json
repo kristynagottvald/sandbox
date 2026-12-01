@@ -1,5 +1,14 @@
 [
   {
+    "id": "lob-thanksgiving-email",
+    "title": "Lob Thanksgiving Email",
+    "category": "Email",
+    "url": "lob-thanksgiving-email/",
+    "thumbnail": "lob-thanksgiving-email/thumb.png",
+    "preview": "lob-thanksgiving-email/thumb.webp",
+    "alt": "A magenta page with Lob's November product update email scrolling past: an indigo bar with Read online, the Lob logo and Log in, a purple Thanksgiving header with the line The Latest from Lob beside three postage stamps, then plum and navy illustrated section banners, yellow, magenta and cyan feature rows with overlapping circles, pink how-to cards and the access-level cards above a Visit help center button."
+  },
+  {
     "id": "lob-thanksgiving",
     "title": "Lob Thanksgiving",
     "category": "Mockup",
