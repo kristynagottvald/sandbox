@@ -145,7 +145,7 @@ h1,h1.cond{margin-top:20px;color:var(--ink);font-family:var(--black);font-weight
 .close{background:var(--purple);color:var(--ink);padding:64px var(--pad) 72px}
 .close h2{font-size:42px;line-height:.9}
 .close h2,.close h2.cond{font-family:var(--black);font-weight:400;letter-spacing:-.04em} /* same face as the hero headline */
-.yearc{display:block;width:100%;max-width:420px;aspect-ratio:1/1;margin:34px 0 0}
+.yearc{display:block;width:100%;max-width:520px;aspect-ratio:1/1;margin:34px 0 0;border:0;background:transparent;color-scheme:normal}
 .close .btns{margin-top:0}
 footer{background:var(--ink);color:#fff;padding:44px var(--pad) 40px}
 footer .logoc{width:200px;height:124px}
@@ -181,7 +181,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  .logos.sm{grid-template-columns:repeat(6,1fr)}
  .close{padding:100px var(--pad) 100px;display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
  .close h2{font-size:84px}
- .yearc{margin:0 0 0 auto;max-width:460px}
+ .yearc{margin:0 0 0 auto;max-width:600px}
  footer{padding:64px var(--pad) 56px;display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end}
  footer nav{margin:0;justify-content:flex-end}
 }
@@ -244,7 +244,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   <h2 class="cond">Your mail deserves a medal.</h2>
   <div class="btns" style="margin-top:34px"><a class="btn k" href="#top">Enter the awards</a><a class="btn w" href="#about">Read the rules</a></div>
  </div>
- <canvas class="yearc" id="cYear" role="img" aria-label="2026 repeated in four rows, where the digits are outlined and the zero is a thick outline stamp that changes between portrait, square and landscape perforated stamps"></canvas>
+ <iframe class="yearc" title="The Postmark Awards glass porcupine award, slowly swaying" src="../postmark-awards-unboxing/index.html#award" loading="lazy" scrolling="no" tabindex="-1"></iframe>
 </section>
 
 <footer>
@@ -369,33 +369,6 @@ function drawLogo(ctx, W, H, t, o = {}) { // o: { ink, bg: false, rows: 2, frac,
   ringStamp(ctx, stampX, stampY, R, rot, shape('stamp'), o.stamp || o.ink || RED, 1.28);
 }
 
-/* ===== 3. Repeating 2026 with a stamp for the zero ===== */
-const TILT = [-0.2, 0.15, -0.1, 0.22], // each row's stamp leans its own way
-  KINDS = ['stamp', 'square', 'wide', 'tall'], ROWS = [RED, WHITE, PURPLE, WHITE];
-function drawYear(ctx, W, H, t) {
-  ctx.fillStyle = BLACK; ctx.fillRect(0, 0, W, H);
-  const ch = 186, y0 = (H - ch * 4) / 2;
-  ctx.font = '400 240px ' + BLACKFACE; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.textBaseline = 'alphabetic';
-  // letters sit side by side with a small gap (the zero's slot is the stamp's width), centred as a row
-  const GAP = 12, ZW = 196, DIG = ['2', '0', '2', '6'], ws = DIG.map((d) => { if (d === '0') return ZW; const m = ctx.measureText(d); return m.actualBoundingBoxLeft + m.actualBoundingBoxRight; });
-  const xs = []; let acc = (W - (ws.reduce((a, b) => a + b, 0) + GAP * 3)) / 2; ws.forEach((w) => { xs.push(acc + w / 2); acc += w + GAP; });
-  const seg = t / 1.5, fl = Math.floor(seg), fr = seg - fl, mo = ease((fr - 0.5) / 0.5);
-  for (let r = 0; r < 4; r++) {
-    const col = ROWS[r], cy = y0 + r * ch + ch / 2;
-    ctx.fillStyle = col; ctx.strokeStyle = col;
-    ['2', '0', '2', '6'].forEach((d, i) => {
-      const cx = xs[i];
-      if (d === '0') {
-        const a = KINDS[(fl + r) % 4], b = KINDS[(fl + r + 1) % 4];
-        ringStamp(ctx, cx, cy, 104, TILT[r] + 0.04 * Math.sin(TAU * t / 3 + r * 1.3), morph(a, b, mo), col);
-      } else {
-        const mm = ctx.measureText(d), w = mm.actualBoundingBoxLeft + mm.actualBoundingBoxRight, h = mm.actualBoundingBoxAscent;
-        ctx.strokeText(d, cx - w / 2 + mm.actualBoundingBoxLeft, cy + h / 2);
-      }
-    });
-  }
-}
-
 /* ===== loop ===== */
 const surfaces = [];
 function surface(cv, W, H, draw) {
@@ -414,7 +387,6 @@ document.fonts.load('700 100px "Archivo"'); document.fonts.load('400 100px "Arch
 surface(document.getElementById('cMascot'), 1000, 1000, drawMascot);
 surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: BLACK, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 surface(document.getElementById('cLogo2'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, stamp: RED, year: PURPLE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
-surface(document.getElementById('cYear'), 1000, 1000, drawYear);
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
 </script>
