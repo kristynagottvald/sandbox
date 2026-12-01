@@ -30,11 +30,11 @@ nav.back span{color:#6e6e6e}nav.back b{font-weight:500;color:#fff}
 .grid{height:1433.146px;overflow:hidden}
 .grid .box{position:absolute;left:13.32px;top:17.95px;width:923.335px;height:2043.107px}
 .grid img{position:absolute;display:block;max-width:none;width:2043.107px;height:923.335px;left:50%;top:50%;margin:-461.668px 0 0 -1021.554px;transform:rotate(90deg)}
-.logo{left:148px;top:639px;width:122.077px;height:53.857px}
+.logo{left:172px;top:639px;width:122.077px;height:53.857px}
 .logo img,.st img,.st svg{display:block;position:absolute;max-width:none}
-h1{left:148px;top:765px;width:1048px;height:100px;display:flex;align-items:center;font:italic 400 86.902px/1.15 var(--serif);letter-spacing:-.869px;white-space:nowrap}
-span.ln{display:inline-block;white-space:nowrap}p.sub .ln{display:block;width:max-content}
-p.sub{left:148px;top:888.5px;width:773px;font:600 40.085px/1.3 var(--sans);letter-spacing:-.8017px;white-space:nowrap}
+.logo img{left:0;top:0;width:100%;height:100%}
+h1{left:172px;top:765px;width:1048px;height:100px;display:flex;align-items:center;font:italic 400 86.902px/1.15 var(--serif);letter-spacing:-.869px;white-space:nowrap}
+span.ln{display:inline-block;white-space:nowrap}
 .st{transform-origin:50% 50%}
 /* stamp 1: the pie, a white scalloped stamp with a dark plum window */
 .pie{left:765px;top:401px;width:328px;height:284.267px}
@@ -53,13 +53,11 @@ p.sub{left:148px;top:888.5px;width:773px;font:600 40.085px/1.3 var(--sans);lette
 .lf img{left:0;top:0;width:254px;height:254px}
 /* motion: each stamp lifts and is pressed back down, the post rests exactly as designed */
 @keyframes press{0%{transform:none;filter:none}18%{transform:translateY(-26px) rotate(-3deg) scale(1.07);filter:drop-shadow(0 26px 22px rgba(33,12,80,.38))}50%{transform:translateY(-26px) rotate(-3deg) scale(1.07);filter:drop-shadow(0 26px 22px rgba(33,12,80,.38))}66%{transform:translateY(3px) scale(.985);filter:drop-shadow(0 2px 3px rgba(33,12,80,.3))}82%{transform:translateY(-3px) scale(1.008);filter:none}100%{transform:none;filter:none}}
-/* variant 2: the stamps scatter, the logo moves to the top right and only the headline stays, bigger */
+/* variant 2: the stamps scatter, the logo moves to the top right and the headline is bigger */
 .st,.logo{transition:left .8s cubic-bezier(.6,0,.2,1),top .8s cubic-bezier(.6,0,.2,1),width .8s cubic-bezier(.6,0,.2,1),height .8s cubic-bezier(.6,0,.2,1)}
 .pie .in{transition:transform .8s cubic-bezier(.6,0,.2,1)}
-p.sub{transition:opacity .35s}
-.v2 .logo{left:993px;top:90px}
+.v2 .logo{left:1000px;top:125px;width:146.09px;height:64.45px}
 .v2 h1{top:766px;font-size:104px}
-.v2 p.sub{opacity:0;visibility:hidden}
 .v2 .pie{left:449.565px;top:345px;width:354.883px;height:307.565px;--k:1.08196}
 .v2 .tk{left:107px;top:174px}
 .v2 .lf{left:839.448px;top:263px}
@@ -96,7 +94,6 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 <div class="grid" style="left:762px;top:0;width:945px"><div class="box"><img alt="" src="img/47698.svg"></div></div>
 <div class="logo"><img alt="Lob" src="img/42128.svg" width="122.077" height="53.857"></div>
 <h1><span class="ln" data-w="613" data-ls="-.869">Grateful for you.</span></h1>
-<p class="sub"><span class="ln" data-w="712" data-ls="-.8017">To our customers, our partners, and the</span><span class="ln" data-w="702" data-ls="-.8017">team that shows up for both every day.</span><span class="ln" data-w="747" data-ls="-.8017">Happy Thanksgiving from all of us at Lob.</span></p>
 <div class="st pie"><div class="in"><svg viewBox="0 0 328 284.267" aria-hidden="true"><path transform="matrix(0 1 -1 0 328 0)" fill="#fff" d="M27.4854 0C27.4854 8.05372 33.7418 14.583 41.46 14.583C49.1781 14.583 55.4345 8.0537 55.4346 0H67.0166C67.0167 8.05372 73.5459 14.583 81.5996 14.583C89.6531 14.5828 96.1816 8.05357 96.1816 0H107.738C107.738 8.05367 113.995 14.5829 121.713 14.583C129.311 14.583 135.492 8.25594 135.684 0.375977L135.688 0H147.441C147.441 8.05376 153.971 14.583 162.024 14.583C169.952 14.583 176.403 8.25654 176.603 0.376953L176.607 0H188.162C188.162 8.05376 194.42 14.583 202.138 14.583C209.856 14.5829 216.112 8.0537 216.112 0H227.864C227.864 8.05373 234.394 14.5829 242.447 14.583C250.375 14.583 256.826 8.25662 257.025 0.376953L257.03 0H278.001C281.461 8.59596e-05 284.266 2.80524 284.267 6.26562V20.6562C284.144 20.6532 284.021 20.6533 283.897 20.6533C275.844 20.6533 269.315 27.1817 269.314 35.2354C269.314 43.2891 275.844 49.8184 283.897 49.8184C284.021 49.8184 284.144 49.8165 284.267 49.8135V58.2822C284.144 58.2793 284.021 58.2783 283.897 58.2783C275.844 58.2783 269.315 64.5349 269.314 72.2529C269.314 79.9711 275.844 86.2285 283.897 86.2285C284.021 86.2285 284.144 86.2266 284.267 86.2236V94.4961C284.144 94.493 284.021 94.4922 283.897 94.4922C275.844 94.4922 269.314 101.021 269.314 109.075C269.315 117.129 275.844 123.657 283.897 123.657C284.021 123.657 284.144 123.655 284.267 123.652V132.121C284.144 132.118 284.021 132.117 283.897 132.117C275.844 132.117 269.314 138.375 269.314 146.093C269.315 153.811 275.844 160.067 283.897 160.067C284.021 160.067 284.144 160.065 284.267 160.062V168.336C284.144 168.333 284.021 168.332 283.897 168.332C275.844 168.332 269.314 174.861 269.314 182.915C269.315 190.969 275.844 197.497 283.897 197.497C284.021 197.497 284.144 197.495 284.267 197.492V205.961C284.144 205.958 284.021 205.957 283.897 205.957C275.844 205.957 269.315 212.214 269.314 219.932C269.314 227.65 275.844 233.907 283.897 233.907C284.021 233.907 284.144 233.905 284.267 233.902V242.175C284.144 242.172 284.021 242.172 283.897 242.172C275.844 242.172 269.315 248.7 269.314 256.754C269.314 264.808 275.844 271.337 283.897 271.337C284.021 271.337 284.144 271.335 284.267 271.332V279.504C284.144 279.501 284.021 279.501 283.897 279.501C275.844 279.501 269.314 285.757 269.314 293.476C269.314 301.194 275.844 307.45 283.897 307.45C284.021 307.45 284.144 307.449 284.267 307.446V321.734C284.266 325.195 281.461 328 278.001 328H257.03C256.972 319.997 250.466 313.526 242.448 313.526C234.431 313.526 227.926 319.997 227.867 328H216.583C216.524 319.997 210.018 313.526 202.001 313.526C193.984 313.527 187.479 319.997 187.42 328H176.135C176.076 319.997 169.571 313.527 161.554 313.526C153.536 313.526 147.03 319.997 146.972 328H135.688C135.631 319.996 129.396 313.526 121.713 313.526C114.03 313.526 107.795 319.996 107.739 328H96.1807C96.122 319.997 89.6168 313.527 81.5996 313.526C73.5822 313.526 67.0762 319.996 67.0176 328H55.4336C55.3774 319.996 49.1433 313.526 41.46 313.526C33.7766 313.526 27.5425 319.996 27.4863 328H6.26562C2.80529 328 0.000141056 325.195 0 321.734V307.441C7.83831 307.206 14.117 301.044 14.1172 293.476C14.1172 285.907 7.83843 279.743 0 279.508V271.328C7.83842 271.082 14.1172 264.652 14.1172 256.754C14.1172 248.856 7.83844 242.424 0 242.179V233.898C7.83842 233.663 14.1172 227.501 14.1172 219.932C14.1171 212.363 7.83837 206.199 0 205.964V197.488C7.83841 197.243 14.1172 190.812 14.1172 182.914C14.1171 175.016 7.83836 168.585 0 168.339V160.059C7.83828 159.823 14.117 153.662 14.1172 146.093C14.1172 138.524 7.83842 132.36 0 132.125V123.648C7.83829 123.403 14.117 116.973 14.1172 109.075C14.1172 101.177 7.83842 94.7457 0 94.5V86.2197C7.83852 85.9844 14.1172 79.822 14.1172 72.2529C14.1171 64.684 7.83847 58.5205 0 58.2852V49.8096C7.83852 49.564 14.1172 43.1335 14.1172 35.2354C14.1171 27.3372 7.83851 20.9057 0 20.6602V6.26562C0.000169102 2.8053 2.80529 0.000157545 6.26562 0H27.4854Z"/></svg><div class="win"></div><img class="slice" alt="" src="img/9734e.svg"></div></div>
 <div class="st tk"><img class="hat" alt="" src="img/b6f3c.svg"><img class="frame" alt="" src="img/1d3f9.svg"><div class="win"><img class="bird" alt="" src="img/f8be7-seamless.svg"></div></div>
 <div class="st lf"><img alt="" src="img/79736.svg"></div>
