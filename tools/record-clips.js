@@ -25,6 +25,12 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  // Lob Thanksgiving, the 1200x1200 LinkedIn post: the leaves, turkey and pie stamps each lift off the page and are pressed back down in turn, then the post rests as designed
+  'lob-thanksgiving': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, q: 62, run: async (p) => {
+    const t0 = Date.now();
+    await at(t0, 700, () => p.evaluate(() => window.__tg.play()));
+    await sleep(5800);
+  } },
   // Slub LinkedIn page: the company page with its three-panel banner and logo; Follow is clicked and turns to Following, then the About tab opens with the full details
   'slub-linkedin': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 62, run: async (p) => {
     const t0 = Date.now();
