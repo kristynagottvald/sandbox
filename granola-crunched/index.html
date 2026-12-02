@@ -394,12 +394,12 @@ function typeSvg(kind,W,H,dur){
   const rows=3,h=H/rows*.9,sc=h/585,pitch=383*sc,ww=pitch*8;
   for(let r=0;r<rows;r++){let s='';const y=r*(H/rows)+H/rows*.05;
    for(let k=0;k<3;k++)for(let i=0;i<8;i++)s+=P(word[i],`translate(${k*ww+i*pitch},${y}) scale(${sc})`);
-   inner+=`<g id="tk${r}">${s}</g>`;anims.push([`#tk${r}`,r%2?[{transform:`translateX(${-ww*.3}px)`},{transform:'translateX(0)'}]:[{transform:'translateX(0)'},{transform:`translateX(${-ww*.3}px)`}],'linear'])}
+   inner+=`<g id="tk${r}">${s}</g>`;anims.push([`#tk${r}`,r%2?[{transform:`translateX(${-ww*.08}px)`},{transform:'translateX(0)'}]:[{transform:'translateX(0)'},{transform:`translateX(${-ww*.08}px)`}],'linear'])}
  }else if(kind==='stretch'){
   const lw=W/8,sc=lw/383,lh=585*sc;
   for(let i=0;i<8;i++){let s='';for(let k=-4;k<=4;k++)s+=P(word[i],`translate(${i*lw},${H/2+k*lh*1.07-lh/2}) scale(${sc})`);
    inner+=`<g class="st" style="transform-box:fill-box;transform-origin:${i*lw+lw/2}px ${H/2}px">${s}</g>`}
-  anims.push(['.st',[{transform:'scaleY(.55)'},{transform:'scaleY(1.7)'}],'cubic-bezier(.45,.05,.55,.95)'])
+  anims.push(['.st',[{transform:'scaleY(.8)'},{transform:'scaleY(1.3)'}],'cubic-bezier(.45,.05,.55,.95)'])
  }else{
   const n=15;for(let i=0;i<n;i++){const nm=word[i%8],sc=(H*(.3+rnd()*.22))/585,x=((i%5)+.5)/5*W+(rnd()-.5)*W*.08,y=(Math.floor(i/5)+.5)/3*H+(rnd()-.5)*H*.1,rot=(rnd()-.5)*110;
    inner+=`<g class="sc" style="transform-box:fill-box;transform-origin:center"><g transform="translate(${x},${y}) rotate(${rot}) translate(${-166*sc},${-292*sc}) scale(${sc})">${P(nm,'')}</g></g>`}
@@ -417,9 +417,9 @@ function flip(fn,color,dir){
  const rect=[[0,0],[W,0],[W,H],[0,H]],poly=P=>P.length<3?'polygon(0 0,0 0,0 0)':'polygon('+P.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
  pg.style.clipPath='none';fl.style.display='none';pg.style.opacity=0;
  const kinds=['ticker','stretch','scatter'],kind=kinds[FLIPN%3];const TY=typeSvg(kind,W,H);FLIPN++;pg.innerHTML=TY.svg;
- const cover=pg.animate([{opacity:0},{opacity:1}],{duration:500,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
- TY.anims.forEach(([sel,kf,ease])=>pg.querySelectorAll(sel).forEach((el,i)=>el.animate(kf,{duration:kind==='scatter'?2600:4600,delay:kind==='scatter'?i*170:0,easing:ease,fill:'both'})));
- cover.onfinish=()=>setTimeout(()=>{fn();const t0=performance.now(),dur=1700,max=L*1.02;fl.style.display='block';
+ const cover=pg.animate([{opacity:0},{opacity:1}],{duration:250,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+ TY.anims.forEach(([sel,kf,ease])=>pg.querySelectorAll(sel).forEach((el,i)=>el.animate(kf,{duration:kind==='scatter'?1300:1700,delay:kind==='scatter'?i*60:0,easing:ease,fill:'both'})));
+ cover.onfinish=()=>setTimeout(()=>{fn();const t0=performance.now(),dur=650,max=L*1.02;fl.style.display='block';
   const step=now=>{let t=Math.min(1,(now-t0)/dur);const e=-(Math.cos(Math.PI*t)-1)/2,s=e*max;
    const flat=clip(rect,p=>D(p)-s),R=clip(rect,p=>s-D(p));
    const refl=R.map(p=>{const k=2*(s-D(p));return[p[0]+k*ux,p[1]+k*uy]});
@@ -427,7 +427,7 @@ function flip(fn,color,dir){
    pg.style.clipPath=poly(flat);fl.style.clipPath=poly(flap);
    fl.style.boxShadow='none';
    if(t<1)requestAnimationFrame(step);else{f.classList.remove('on');pg.getAnimations().forEach(x=>x.cancel());pg.style.clipPath='none';fl.style.display='none';FLIPPING=false}};
-  requestAnimationFrame(step)},2000)}
+  requestAnimationFrame(step)},450)}
 function showScr(id,now,dir){if(now||NOFLIP){_showScr(id);return}flip(()=>_showScr(id),'#febe29',dir)}
 function toStickers(){showScr('stickers')}
 $('#open').onclick=()=>{showScr('startscr')};
