@@ -1,5 +1,14 @@
 [
   {
+    "id": "portfolio-light",
+    "title": "Portfolio Light Mode",
+    "category": "Mini Site",
+    "url": "portfolio-light/",
+    "thumbnail": "portfolio-light/thumb.png",
+    "preview": "portfolio-light/thumb.webp",
+    "alt": "A light mode version of the Kristyna Gottvald portfolio on warm off-white paper: the home page with the Lob hero and Selected Work grid, the Lob rebrand project page and the About page."
+  },
+  {
     "id": "granola-crunched",
     "title": "Granola Crunched",
     "category": "Mini Site",
