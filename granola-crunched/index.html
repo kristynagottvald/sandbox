@@ -399,11 +399,11 @@ function typeSvg(kind,W,H,dur){
   const lw=W/8,sc=lw/383,lh=585*sc;
   for(let i=0;i<8;i++){let s='';for(let k=-4;k<=4;k++)s+=P(word[i],`translate(${i*lw},${H/2+k*lh*1.07-lh/2}) scale(${sc})`);
    inner+=`<g class="st" style="transform-box:fill-box;transform-origin:${i*lw+lw/2}px ${H/2}px">${s}</g>`}
-  anims.push(['.st',[{transform:'scaleY(.55)'},{transform:'scaleY(1.7)'}],'cubic-bezier(.5,0,.2,1)'])
+  anims.push(['.st',[{transform:'scaleY(.55)'},{transform:'scaleY(1.7)'}],'cubic-bezier(.45,.05,.55,.95)'])
  }else{
   const n=15;for(let i=0;i<n;i++){const nm=word[i%8],sc=(H*(.3+rnd()*.22))/585,x=((i%5)+.5)/5*W+(rnd()-.5)*W*.08,y=(Math.floor(i/5)+.5)/3*H+(rnd()-.5)*H*.1,rot=(rnd()-.5)*110;
    inner+=`<g class="sc" style="transform-box:fill-box;transform-origin:center"><g transform="translate(${x},${y}) rotate(${rot}) translate(${-166*sc},${-292*sc}) scale(${sc})">${P(nm,'')}</g></g>`}
-  anims.push(['.sc',[{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(1) rotate(0)',opacity:1}],'cubic-bezier(.2,1.3,.4,1)'])
+  anims.push(['.sc',[{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(1) rotate(0)',opacity:1}],'cubic-bezier(.22,1,.36,1)'])
  }
  return {svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0">${inner}</svg>`,anims,dur}}
 function flip(fn,color,dir){
@@ -417,17 +417,17 @@ function flip(fn,color,dir){
  const rect=[[0,0],[W,0],[W,H],[0,H]],poly=P=>P.length<3?'polygon(0 0,0 0,0 0)':'polygon('+P.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
  pg.style.clipPath='none';fl.style.display='none';pg.style.opacity=0;
  const kinds=['ticker','stretch','scatter'],kind=kinds[FLIPN%3];const TY=typeSvg(kind,W,H);FLIPN++;pg.innerHTML=TY.svg;
- const cover=pg.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out',fill:'forwards'});
- TY.anims.forEach(([sel,kf,ease])=>pg.querySelectorAll(sel).forEach((el,i)=>el.animate(kf,{duration:1500,delay:kind==='scatter'?i*45:0,easing:ease,fill:'both'})));
- cover.onfinish=()=>setTimeout(()=>{fn();const t0=performance.now(),dur=900,max=L*1.02;fl.style.display='block';
-  const step=now=>{let t=Math.min(1,(now-t0)/dur);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,s=e*max;
+ const cover=pg.animate([{opacity:0},{opacity:1}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+ TY.anims.forEach(([sel,kf,ease])=>pg.querySelectorAll(sel).forEach((el,i)=>el.animate(kf,{duration:kind==='scatter'?1700:2900,delay:kind==='scatter'?i*110:0,easing:ease,fill:'both'})));
+ cover.onfinish=()=>setTimeout(()=>{fn();const t0=performance.now(),dur=1400,max=L*1.02;fl.style.display='block';
+  const step=now=>{let t=Math.min(1,(now-t0)/dur);const e=-(Math.cos(Math.PI*t)-1)/2,s=e*max;
    const flat=clip(rect,p=>D(p)-s),R=clip(rect,p=>s-D(p));
    const refl=R.map(p=>{const k=2*(s-D(p));return[p[0]+k*ux,p[1]+k*uy]});
    let flap=refl;flap=clip(flap,p=>p[0]);flap=clip(flap,p=>W-p[0]);flap=clip(flap,p=>p[1]);flap=clip(flap,p=>H-p[1]);
    pg.style.clipPath=poly(flat);fl.style.clipPath=poly(flap);
    fl.style.boxShadow='none';
    if(t<1)requestAnimationFrame(step);else{f.classList.remove('on');pg.getAnimations().forEach(x=>x.cancel());pg.style.clipPath='none';fl.style.display='none';FLIPPING=false}};
-  requestAnimationFrame(step)},380)}
+  requestAnimationFrame(step)},1000)}
 function showScr(id,now,dir){if(now||NOFLIP){_showScr(id);return}flip(()=>_showScr(id),'#febe29',dir)}
 function toStickers(){showScr('stickers')}
 $('#open').onclick=()=>{showScr('startscr')};
