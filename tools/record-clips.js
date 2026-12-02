@@ -418,7 +418,7 @@ const APPS = {
       await at(t0, 3900, () => p.evaluate(() => __rb.set('b')));
       await sleep(5600);
     } },
-  'portfolio-light-tab': { vp: [1280, 769], crop: [0, 49, 1280, 720], hash: '#home', ready: 800, q: 60, run: async (p) => { await sleep(6500); } },
+  'portfolio-light-tab': { vp: [1280, 769], crop: [0, 49, 1280, 720], hash: '#home', ready: 800, q: 42, run: async (p) => { await sleep(5000); } },
   'portfolio-light': { vp: [1280, 769], crop: [0, 49, 1280, 720], hash: '#home', ready: 2500, q: 62, run: async (p) => {
     // light mode portfolio: home, then the Lob project page, then About
     const t0 = Date.now();
