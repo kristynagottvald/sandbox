@@ -440,6 +440,7 @@ nav.back .tog button.on{background:#fff;color:#000;border-color:#fff}
 .about-inner .ul:hover{color:var(--ink)}
 .case-body .embed{margin:0}
 .case-intro{border-top:0}
+.ci-overview .ci-label,.ci-overview p{color:var(--ink)}
 @media(max-width:640px){nav.back .x{display:none}}
 
 /* hero slideshow with the intro as a folder tab sunk into its bottom-left edge */
@@ -526,7 +527,7 @@ const blocks=p.caseStudyContent.map(b=>{
   if(b.type==='sketch')return sk(b.src,b.aspect,b.title);
   if(b.type==='pair')return `<div class="pair-row">${b.images.map(i=>sk(i.sketch,i.aspect,i.title)).join('')}</div>`;
   if(b.type==='text'){
-    const ps=(b.body||[]).filter(t=>!/^\s*(role|creative direction):/i.test(t));
+    let ps=(b.body||[]).filter(t=>!/^\s*(role|creative direction):/i.test(t));if(b===p.caseStudyContent.find(x=>x.type==='text'))ps=ps.slice(1);   // the first paragraph is the Overview
     return `<div class="block-text"><div class="text-row${b.heading?'':' no-line'}"><div class="text-left">${b.heading?`<h2>${esc(b.heading)}</h2>`:''}</div><div class="text-right">${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div></div>`;}
   return '';
 }).join('');
