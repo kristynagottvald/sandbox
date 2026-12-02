@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New This Season</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%234332f2%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M14 18H50V46H14Z%22/%3E%3Cpath fill=%22%23d045dd%22 d=%22M14 38H50V46H14Z%22/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#181735;--blue:#4332f2;--mag:#d045dd;--pink:#fba4ff;--yel:#fdca53}
+body{background:#fff;color:var(--ink);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 46px 60px}
+h1{font-weight:400;font-size:40px;line-height:1.1;letter-spacing:-.025em;text-align:center}
+.browse{display:block;text-align:center;margin-top:20px;font-weight:700;font-size:10px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:#4439c8;text-decoration:none}
+.set{position:relative;margin-top:25px;border:2px solid var(--blue);padding:15px 15px 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.tab{position:absolute;left:-2px;bottom:100%;margin-bottom:0;height:21.5px;padding:0 8px 0 9px;margin-left:0;background:var(--blue);color:#fff;border-radius:6px 6px 0 0;font-weight:600;font-size:10.3px;line-height:1;display:flex;align-items:center;gap:4px;border-radius:5px 5px 0 0}
+.tab i{width:7px;height:7px;background:#9d97e6;display:block}
+.card{min-width:0}
+.art{position:relative;aspect-ratio:412/515;border-radius:8px;overflow:hidden;background:var(--blue)}
+.art img{position:absolute;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art img{transform:scale(1.05)}
+.meta,.art{transition:transform .3s}
+.art>*{position:absolute}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;margin-top:10px}
+.meta b{display:block;font-weight:500;font-size:11px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase}
+.meta small{display:block;margin-top:3px;font-weight:400;font-size:10.2px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#86849a}
+.sw{display:flex;gap:3px;margin-top:2px}
+.sw s{width:8px;height:8px;border-radius:2px;display:block}
+.sw s.w{background:#fff;border:1px solid #d6d6e0}
+.bar{height:3.1%;border-radius:4px}
+@media(max-width:760px){.wrap{padding:24px 16px 48px}h1{font-size:clamp(30px,9vw,44px)}.set{grid-template-columns:1fr 1fr;padding:14px;gap:14px}.tab{height:36px;font-size:13px}.meta b,.meta small{font-size:11px}}
+html body nav.back{display:flex}
+/* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+/* phones: the bar's controls move to a panel (also a nav.back, so the page's own control styles still apply) under the visual */
+html body nav.back.sb-panel{position:static;height:auto;min-height:0;padding:12px 20px;justify-content:center;flex-wrap:wrap;border-bottom:0;border-top:1px solid rgba(255,255,255,.1);white-space:normal;overflow:visible;z-index:auto}
+html body nav.back.sb-panel>div{margin:0;flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0}
+html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-panel):not(:has(>div))>span{display:block}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>New This Season</b></nav>
+<main class="wrap">
+<h1>New this season</h1>
+<a class="browse" href="#">Browse all templates</a>
+<section class="set" aria-label="Template set">
+<div class="tab"><i></i>Template set</div>
+
+<article class="card"><div class="art">
+ <img src="co.jpg" alt="Woman in a denim jacket smiling at her phone in a cafe" style="left:9.2%;top:0;width:90.8%;height:72%">
+ <div style="left:0;top:0;width:9.2%;height:100%;background:var(--yel)"></div>
+ <div style="left:9.2%;top:72%;right:0;bottom:0;background:var(--blue)"></div>
+ <div class="bar" style="left:20.9%;top:81.7%;width:40%;background:var(--yel)"></div>
+ <div class="bar" style="left:20.9%;top:87.4%;width:31%;background:var(--yel)"></div>
+ <div style="left:70%;top:77.5%;width:20.1%;height:16%;background:#fff;border-radius:6px;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="62%" fill="none" stroke="#4332f2" stroke-width="5"><path d="M3 15V4h11M26 4h11v11M37 25v11H26M14 36H3V25"/></svg></div>
+</div>
+<div class="meta"><div><b>Co.</b><small>Postcard 6×9</small></div><div class="sw"><s style="background:#ffc74e"></s><s style="background:#3f32f3"></s><s class="w"></s></div></div></article>
+
+<article class="card"><div class="art">
+ <img src="health.jpg" alt="Nurse showing a tablet to a smiling older woman" style="left:0;top:0;width:100%;height:81.2%">
+ <div style="left:0;top:81.2%;width:100%;bottom:0;background:var(--mag)"></div>
+ <div style="left:0;top:81.2%;width:13.8%;bottom:0;background:var(--pink)"></div>
+</div>
+<div class="meta"><div><b>Health</b><small>Postcard 6×11</small></div><div class="sw"><s style="background:#d045df"></s><s style="background:#f7a7f9"></s><s style="background:#3f32f3"></s></div></div></article>
+
+<article class="card"><div class="art">
+ <img src="finance.jpg" alt="Man with glasses writing next to a laptop" style="left:0;top:0;width:100%;height:70.3%">
+ <div class="bar" style="left:0;top:79.8%;width:71.8%;background:#fff"></div>
+ <div class="bar" style="left:0;top:87.4%;width:55.3%;background:#fff"></div>
+</div>
+<div class="meta"><div><b>Finance</b><small>Self-mailer</small></div><div class="sw"><s style="background:#c6d849"></s><s style="background:#4231ef"></s><s class="w"></s></div></div></article>
+
+<article class="card"><div class="art">
+ <img src="reports.jpg" alt="Three smiling colleagues standing together" style="left:5.8%;top:31.7%;width:94.2%;height:68.3%">
+ <div class="bar" style="left:0;top:12.8%;width:14.5%;background:#fff"></div>
+ <div style="left:54.2%;top:8.5%;width:35%;height:14%;border:3px solid #fff;border-radius:5px"></div>
+ <div style="left:0;top:54.6%;width:13.6%;height:33.6%;background:var(--mag)"></div>
+ <div style="left:0;top:61.4%;width:6.8%;height:15.1%;background:#fff"></div>
+</div>
+<div class="meta"><div><b>Reports</b><small>Letter</small></div><div class="sw"><s style="background:#3f32f3"></s><s style="background:#d045df"></s><s class="w"></s></div></div></article>
+</section>
+</main>
+</body>
+</html>
