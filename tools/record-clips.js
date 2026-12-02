@@ -25,6 +25,14 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  'new-this-season': { vp: [1280, 792], crop: [160, 72, 960, 540], ready: 800, run: async (p) => {
+    // sweep the pointer across the four template cards so each photo eases in
+    const t0 = Date.now();
+    const xs = [306, 529, 752, 975];
+    for (let i = 0; i < 4; i++) { await at(t0, 900 + i * 1200, () => p.mouse.move(xs[i], 380, { steps: 12 })); }
+    await at(t0, 5800, () => p.mouse.move(640, 90, { steps: 10 }));
+    await sleep(700);
+  } },
   // Granola Crunched, the year-in-review: opens on the lime CRUNCHED hero, Open my Crunched starts the deck, which steps through a few of the slides (green card, yellow hill, tear-off highlight pad, the wrap-up) and tears back to the hero
   'granola-crunched': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 46, run: async (p) => {
     const t0 = Date.now(), go = (i, s) => p.evaluate(([a, b]) => window.__gc.go(a, b), [i, s || 0]);
