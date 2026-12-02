@@ -1,5 +1,14 @@
 [
   {
+    "id": "portfolio-light-tab",
+    "title": "Portfolio Light Tab",
+    "category": "Mini Site",
+    "url": "portfolio-light-tab/",
+    "thumbnail": "portfolio-light-tab/thumb.png",
+    "preview": "portfolio-light-tab/thumb.webp",
+    "alt": "A light mode portfolio home page whose hero slideshow cycles project covers every two seconds, with the intro line set in a folder tab sunk into the bottom left of the hero."
+  },
+  {
     "id": "portfolio-light",
     "title": "Portfolio Light Mode",
     "category": "Mini Site",
