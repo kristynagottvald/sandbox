@@ -410,6 +410,14 @@ const APPS = {
       await at(t0, 3900, () => p.evaluate(() => __rb.set('b')));
       await sleep(5600);
     } },
+  'portfolio-light': { vp: [1280, 769], crop: [0, 49, 1280, 720], hash: '#home', ready: 2500, q: 62, run: async (p) => {
+    // light mode portfolio: home, then the Lob project page, then About
+    const t0 = Date.now();
+    await at(t0, 1800, () => p.evaluate(() => { location.hash = '#case'; }));
+    await at(t0, 3300, () => p.evaluate(() => scrollTo(0, 560)));
+    await at(t0, 4700, () => p.evaluate(() => { location.hash = '#about'; }));
+    await sleep(6000);
+  } },
   'location-hero': { vp: [1280, 792], crop: [0, 72, 1280, 720],
     // park on the first two blurbs, let them drift up and a third pop in, and switch the copy to Miami halfway
     setup: async (p) => { await p.evaluate(() => { lp.stop(); lp.set(0); bl.stop(); bl.instant(); }); },
