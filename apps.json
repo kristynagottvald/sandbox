@@ -1,5 +1,14 @@
 [
   {
+    "id": "new-this-season",
+    "title": "New This Season",
+    "category": "Mini Site",
+    "url": "new-this-season/",
+    "thumbnail": "new-this-season/thumb.png",
+    "preview": "new-this-season/thumb.webp",
+    "alt": "A white template gallery titled New this season with a blue Template set frame holding four postcard, self-mailer and letter cards, each photo gently zooming as the pointer sweeps across from Co. to Reports."
+  },
+  {
     "id": "portfolio-light-tab",
     "title": "Portfolio Light Tab",
     "category": "Mini Site",
