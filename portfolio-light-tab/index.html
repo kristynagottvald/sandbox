@@ -443,9 +443,9 @@ nav.back .tog button.on{background:#fff;color:#000;border-color:#fff}
 @media(max-width:640px){nav.back .x{display:none}}
 
 /* hero slideshow with the intro as a folder tab sunk into its bottom-left edge */
-.reel{display:block;height:auto;min-height:0;padding:8px}
+.reel{display:block;height:auto;min-height:0;padding:8px 8px 0}
 .reel-stick{display:block;position:relative}
-.reel-video{height:calc(100svh - 49px - var(--nav-h) - 16px);min-height:480px;border-radius:var(--r-md)}
+.reel-video{height:var(--hh,calc(100svh - 49px - var(--nav-h) - 8px));min-height:480px;border-radius:var(--r-md)}
 .reel-video img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
 .reel-video img.slide.is-on{opacity:1}
 .reel-tab{position:absolute;left:0;bottom:0;z-index:3;max-width:min(46%,700px);background:var(--bg);padding:28px 40px 30px var(--left);border-radius:0 var(--r-md) 0 0}
@@ -544,6 +544,11 @@ REEL.forEach((r,i)=>{const im=document.createElement('img');im.className='slide'
 const slides=[...reel.querySelectorAll('img.slide')].reverse();let cur=0;
 const hint=$('#hint .hint-title');hint.textContent=REEL[0].t.toUpperCase();
 setInterval(()=>{slides[cur].classList.remove('is-on');cur=(cur+1)%slides.length;slides[cur].classList.add('is-on');hint.textContent=REEL[cur].t.toUpperCase();},1000);
+
+/* the hero always runs down to the bottom of the screen, whether or not the sandbox bar has scrolled away */
+function fitHero(){const bar=document.querySelector('nav.back').offsetHeight;const gone=Math.min(bar,Math.max(0,scrollY));
+  reel.style.setProperty('--hh',Math.max(420,innerHeight-bar+gone-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))-8)+'px');}
+addEventListener('scroll',fitHero,{passive:true});addEventListener('resize',fitHero);fitHero();
 const V=['home','case','about'];
 function route(){
   let h=(location.hash||'#home').slice(1);
