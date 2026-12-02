@@ -538,7 +538,7 @@ $("#case-stack").innerHTML=`<div class="case-body">${blocks.split('</figure>')[0
 <div class="case-body">${blocks.split('</figure>').slice(1).join('</figure>')}</div>
 <div class="case-end"><a class="next" href="#home"><div class="next-text"><span class="next-label">Back to</span><div class="next-title">Selected Work</div></div></a></div>`;
 
-const REEL=D.projects.map(p=>({src:BASE+p.img,t:p.title}));
+const REEL=[['lob-09.webp','Lob'],['house-of-balloons-07.webp','House of Balloons'],['build-better-demos-with-ai-08.webp','Reprise'],['postal-fix-06.webp','Lob Postal Fix'],['clearco-05.webp','Clearco']].map(a=>({src:BASE+a[0],t:a[1]}));   // images from inside the case studies, not the card thumbnails
 const reel=$('#reel');
 REEL.forEach((r,i)=>{const im=document.createElement('img');im.className='slide'+(i?'':' is-on');im.src=r.src;im.alt=r.t;reel.insertBefore(im,reel.firstChild);});
 const slides=[...reel.querySelectorAll('img.slide')].reverse();let cur=0;
