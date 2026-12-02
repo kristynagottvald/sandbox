@@ -451,8 +451,9 @@ nav.back .tog button.on{background:#fff;color:#000;border-color:#fff}
 .reel-tab{position:absolute;left:0;bottom:0;z-index:3;max-width:min(60%,860px);background:var(--bg);padding:28px 40px 30px var(--left);border-radius:0 var(--r-md) 0 0}
 .reel-tab::before{content:"";position:absolute;left:100%;bottom:0;width:20px;height:20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--bg) 20px)}
 .reel-tab::after{content:"";position:absolute;left:0;bottom:100%;width:20px;height:20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--bg) 20px)}
+.reel-tab p .grey{display:block;margin-top:12px;max-width:34em;font:400 var(--fs-body)/1.25 var(--sans);letter-spacing:0}   /* same size as the project titles in the grid */
 .reel-tab p{font:300 var(--fs-h2)/var(--lh-head) var(--cond);letter-spacing:var(--ls-head);text-wrap:pretty}
-@media(max-width:860px){.reel-tab{max-width:calc(100% - 28px);padding-right:20px}.reel-tab p{font-size:var(--fs-h3)}.reel-video{min-height:420px}}
+@media(max-width:860px){.reel-tab{max-width:calc(100% - 28px);padding-right:20px}.reel-tab p{font-size:var(--fs-h3)}.reel-tab p .grey{font-size:var(--fs-body)}.reel-video{min-height:420px}}
 </style>
 </head>
 <body>
