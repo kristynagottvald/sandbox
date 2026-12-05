@@ -70,6 +70,7 @@ ICONS = {
     'postmark-landing-mockup': ('#7a4bff', stamp('#7a4bff', '#ffffff') + R(24, 24, 16, 16, '#0b0b0b')),
     'postmark-awards-unboxing': ('#7a4bff', stamp('#7a4bff', '#ffffff') + R(24, 24, 16, 16, '#f2442e')),
     'postmark-awards-brand-visuals': ('#000000', stamp('#000000', '#ffd23f')),
+    'postmark-awards-case-study': ('#000000', stamp('#000000', '#7a4bff')),
     'postmark-awards-motion': ('#3b2cf0', R(8, 10, 48, 9, '#ffffff') + R(8, 24, 48, 9, '#ffffff') + R(8, 38, 48, 9, '#ffffff') + R(8, 52, 30, 6, '#ffffff')),
     'postmark-ribbon-engine': ('#6a3df0', P('M0 20L44 0H64L0 40Z', '#ff7a3d') + P('M0 44L64 12V32L0 64Z', '#ff7a3d') + P('M24 64L64 44V64Z', '#ff7a3d')),
     'klir-landing-page': ('#ffffff', P(DROP, '#3b3bef')),
