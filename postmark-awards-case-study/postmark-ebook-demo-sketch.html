@@ -171,6 +171,13 @@ footer span{opacity:.55}
 <style>/* portfolio embed: the sandbox project bar is hidden (its controls stay in the DOM for the page scripts) */
 nav.back, nav.back.sb-panel { display: none !important; }
 </style>
+<style>
+/* demo mode: the page runs itself and cannot be touched */
+html{overflow:hidden;scroll-behavior:auto}
+body{pointer-events:none;user-select:none;cursor:default;transition:opacity .7s ease}
+body.out{opacity:0}body.hold{transition:none}
+.form input.typing{outline:3px solid #7A4BFF;outline-offset:-3px}
+</style>
 </head>
 <body>
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Postmark Ebook Lander</b></nav>
@@ -432,6 +439,43 @@ requestAnimationFrame(loop);
 </script>
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');nav.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
+</script>
+<script>
+/* Demo mode: the lander plays itself. It types into the sign-up form and submits it, then scrolls top to bottom, pausing at each stop, fades out and starts over.
+   Nothing here listens to the pointer; the embedding page also locks the frame. */
+(function(){
+  var root=document.scrollingElement||document.documentElement, form=document.getElementById('get');
+  var name=form.querySelector('[name=name]'), email=form.querySelector('[name=email]');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, visible=true;
+  var ease=function(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  async function alive(ms){ var end=0; while(ms>0){ var step=Math.min(100,ms); await sleep(step); if(visible&&!document.hidden) ms-=step; } }
+  async function type(el,txt){ el.classList.add('typing'); for(var i=1;i<=txt.length;i++){ el.value=txt.slice(0,i); await alive(65); } await alive(250); el.classList.remove('typing'); }
+  function scrollTo(y,dur){ return new Promise(function(res){ var from=root.scrollTop,t=0; (function f(){ if(visible&&!document.hidden) t+=16; var p=Math.min(1,t/dur); root.scrollTop=from+(y-from)*ease(p); p<1?setTimeout(f,16):res(); })(); }); }
+  function stops(){
+    var vh=innerHeight, max=Math.max(0,root.scrollHeight-vh), out=[];
+    ['#inside','#winners','#enter','footer'].forEach(function(sel){
+      var el=document.querySelector(sel); if(!el) return;
+      var top=el.getBoundingClientRect().top+scrollY, bot=top+el.offsetHeight, y=top, first=true;
+      while(first||y<Math.min(bot-vh*.35,max)){ y=Math.min(y,max); if(!out.length||y>out[out.length-1]+40) out.push(y); first=false; y+=vh*.8; if(y>=max) break; }
+    });
+    if(!out.length||out[out.length-1]<max-40) out.push(max);
+    return out;
+  }
+  async function cycle(){
+    form.classList.remove('sent'); name.value=''; email.value=''; root.scrollTop=0;
+    await alive(1800);
+    await type(name,'Jordan Lee'); await type(email,'jordan@example.com'); await alive(500);
+    form.dispatchEvent(new Event('submit',{cancelable:true})); await alive(2600);
+    var s=stops(); for(var i=0;i<s.length;i++){ await scrollTo(s[i],Math.min(2600,Math.max(1300,Math.abs(s[i]-root.scrollTop)*2.1))); await alive(2600); }
+    document.body.classList.add('out'); await alive(800);
+    document.body.classList.add('hold'); root.scrollTop=0; void document.body.offsetWidth; document.body.classList.remove('hold','out');
+  }
+  async function run(){ await (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()); await sleep(400); if(reduce) return; for(;;) await cycle(); }
+  addEventListener('load',run);
+  addEventListener('message',function(e){ if(e.data&&e.data.type==='demo-visible') visible=!!e.data.visible; });
+  ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
+})();
 </script>
 </body>
 </html>
