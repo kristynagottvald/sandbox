@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="A four slide Postmark Awards social carousel: the logotype with a stamping O, Mail that sticks, a count up to 2 billion pieces of mail, and the black porcupine holding the ebook"></canvas>
+<canvas id="c" role="img" aria-label="A two by two grid of four Postmark Awards social posts: a stack of four outlined 2026s with a stamp for the zero, Mail that sticks, a count up to 2,000,000,000 pieces of mail sent, and the black porcupine holding the ebook"></canvas>
 <script>
 const TAU = Math.PI * 2, PERIOD = 6, STILL_T = 0;
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
@@ -157,22 +157,17 @@ function drawYear(ctx, W, H, t) {
 
 /* ============================================================================================
    Social code example: a 4-slide Postmark Awards carousel (1080 x 1080) built in canvas.
-   Each slide has its own motion; the carousel slides itself along every 3.6 seconds.
+   Each slide has its own motion; the four posts sit in a 2 x 2 grid and loop out of step with each other.
    ============================================================================================ */
-const SZ = 1080, SLIDES = 4, HOLD = 3.6, MOVE = 0.7, LOOP = SLIDES * HOLD;
+const SZ = 1080, SLIDES = 4, HOLD = 4.4, MOVE = 0.7, LOOP = SLIDES * HOLD;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const seg = (t, a, b) => cl((t - a) / (b - a), 0, 1);
 const fillStamp = (c, x, y, R, rot, kind, col) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(R, R); c.fillStyle = col; c.beginPath(); poly(c, shape(kind)); c.fill(); c.restore(); };
 const slam = (t, t0, d = 0.28) => { const u = seg(t, t0, t0 + d); return { a: u > 0 ? 1 : 0, k: lerp(1.7, 1, easeOut(u)), r: lerp(-0.3, 0, easeOut(u)) }; };
 const bar = (c, x, y, w, label, bg, fg) => { c.fillStyle = bg; c.fillRect(x, y, w, 76); c.fillStyle = fg; c.font = '700 24px ' + SANS; c.letterSpacing = '5px'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(label, x + 30, y + 39); c.letterSpacing = '0px'; };
 
-/* 1. Logotype on black: the O is a stamp that lifts and stamps down; a CTA bar slides up */
-function slide1(c, t) {
-  c.fillStyle = BLACK; c.fillRect(0, 0, SZ, SZ);
-  c.save(); c.translate(0, -60); drawLogo(c, SZ, SZ, t + 1.2); c.restore();
-  c.fillStyle = WHITE; c.font = '700 22px ' + SANS; c.letterSpacing = '5px'; c.textBaseline = 'alphabetic'; c.fillText('PRESENTED BY LOB', 86, 990); c.letterSpacing = '0px';
-  const u = easeOut(seg(t, 0.5, 1.1)); bar(c, 86, lerp(1100, 820, u), 440, 'ENTER THE AWARDS', RED, BLACK);
-}
+/* 1. Four outlined 2026s, the zero a perforated stamp in red, white, purple and white (drawYear) */
+function slide1(c, t) { drawYear(c, SZ, SZ, t); }
 
 /* 2. "Mail that sticks.": big type, stamps slapped on in turn */
 function slide2(c, t) {
@@ -185,14 +180,16 @@ function slide2(c, t) {
   });
 }
 
-/* 3. The number: counts up to 2 billion inside a ring stamp */
+/* 3. The number: counts up to 2 billion; every line is one size (fitted to the full number, so the digits never resize) and the stamp is still */
 function slide3(c, t) {
   c.fillStyle = PURPLE; c.fillRect(0, 0, SZ, SZ);
   const n = Math.round(2e9 * easeOut(seg(t, 0.2, 2.2))), txt = n.toLocaleString('en-US');
-  c.fillStyle = WHITE; c.font = '700 26px ' + SANS; c.letterSpacing = '6px'; c.textBaseline = 'alphabetic'; c.fillText('SINCE FOUNDING LOB IN 2013', 86, 250); c.letterSpacing = '0px';
-  c.font = '400 ' + (txt.length > 9 ? 120 : 150) + 'px ' + BLACKFACE; c.letterSpacing = '-4px'; c.fillText(txt, 80, 470); c.letterSpacing = '0px';
-  c.font = '400 124px ' + BLACKFACE; c.letterSpacing = '-4px'; c.fillText('PIECES OF', 80, 640); c.fillText('MAIL SENT.', 80, 765); c.letterSpacing = '0px';
-  const s = slam(t, 2.3); if (s.a) { c.save(); c.globalAlpha = s.a; ringStamp(c, 905, 200, 105 * s.k, -0.14 + s.r, shape('stamp'), RED, 1.28); c.restore(); }
+  c.textBaseline = 'alphabetic'; c.letterSpacing = '-4px'; c.font = '400 100px ' + BLACKFACE;
+  const fs = 100 * 880 / c.measureText('2,000,000,000').width;
+  c.fillStyle = WHITE; c.font = '700 26px ' + SANS; c.letterSpacing = '6px'; c.fillText('SINCE FOUNDING LOB IN 2013', 86, 250);
+  c.font = '400 ' + fs + 'px ' + BLACKFACE; c.letterSpacing = '-4px';
+  c.fillText(txt, 80, 250 + fs * 1.55); c.fillText('PIECES OF', 80, 250 + fs * 2.75); c.fillText('MAIL SENT.', 80, 250 + fs * 3.85); c.letterSpacing = '0px';
+  ringStamp(c, 905, 200, 105, -0.14, shape('stamp'), RED, 1.28);
 }
 
 /* 4. The black porcupine holds up the ebook; the stamps on its quills pop in */
@@ -204,26 +201,24 @@ function slide4(c, t) {
   bar(c, 86, 900, 560, 'GET THE EBOOK', BLACK, WHITE);
 }
 
-const DRAW = [slide1, slide2, slide3, slide4];
+const DRAW = [slide1, slide2, slide3, slide4], GAP = 12, CELL = (SZ - GAP) / 2, OFF = [0, 1.1, 2.2, 3.3];
 function frame(t) {
-  const i = Math.floor(t / HOLD) % SLIDES, lt = t - Math.floor(t / HOLD) * HOLD, mv = ease(seg(lt, HOLD - MOVE, HOLD)), j = (i + 1) % SLIDES;
-  ctx.clearRect(0, 0, SZ, SZ);
-  ctx.save(); ctx.translate(-mv * SZ, 0); ctx.beginPath(); ctx.rect(0, 0, SZ, SZ); ctx.clip(); DRAW[i](ctx, lt); ctx.restore();
-  if (mv > 0) { ctx.save(); ctx.translate((1 - mv) * SZ, 0); ctx.beginPath(); ctx.rect(0, 0, SZ, SZ); ctx.clip(); DRAW[j](ctx, 0); ctx.restore(); }
-  // carousel chrome: page dots and counter
-  const act = mv > 0.5 ? j : i, dark = act === 3;
-  for (let k = 0; k < SLIDES; k++) { ctx.fillStyle = k === act ? (dark ? BLACK : WHITE) : (dark ? 'rgba(11,11,11,.25)' : 'rgba(255,255,255,.35)'); ctx.beginPath(); ctx.arc(SZ - 190 + k * 36, 56, k === act ? 9 : 6, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = BLACK; ctx.fillRect(0, 0, SZ, SZ);
+  DRAW.forEach((fn, k) => {
+    ctx.save(); ctx.translate((k % 2) * (CELL + GAP), Math.floor(k / 2) * (CELL + GAP)); ctx.scale(CELL / SZ, CELL / SZ);
+    ctx.beginPath(); ctx.rect(0, 0, SZ, SZ); ctx.clip(); fn(ctx, (t + OFF[k]) % HOLD); ctx.restore();
+  });
 }
 function fit() { const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = cv.height = Math.round(r.width * dpr); }
 addEventListener('resize', fit); fit();
 let clock = HP.has('from') ? +HP.get('from') : 0, last = performance.now();
 function loop(now) {
   const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; if (!reduce) clock += dt;
-  const t = reduce ? 0.3 : clock % LOOP;
+  const t = reduce ? 2.6 : clock % LOOP;
   ctx.setTransform(cv.width / SZ, 0, 0, cv.width / SZ, 0, 0); frame(t);
   requestAnimationFrame(loop);
 }
-document.fonts.load('400 100px "Archivo Black"'); document.fonts.load('700 100px "Archivo"'); document.fonts.load('600 100px "Archivo"');
+document.fonts.load('400 100px "Archivo Black"'); document.fonts.ready.then(() => 0); document.fonts.load('700 100px "Archivo"'); document.fonts.load('600 100px "Archivo"');
 requestAnimationFrame(loop);
 
 </script>
