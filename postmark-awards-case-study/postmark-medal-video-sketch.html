@@ -167,10 +167,10 @@ const btn = (c, x, y, w, h, label, bg, fg, fs, sp) => { c.fillStyle = bg; c.fill
 function sceneA(c, t) {
   c.fillStyle = PURPLE; c.fillRect(0, 0, VW, VH);
   c.fillStyle = BLACK; c.letterSpacing = '-5px'; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  c.font = '400 100px ' + BLACKFACE; const fs = Math.min(150, 100 * 900 / c.measureText('YOUR MAIL DESERVES').width); c.font = '400 ' + fs + 'px ' + BLACKFACE;
-  ['YOUR MAIL DESERVES', 'A MEDAL.'].forEach((w, i) => { const u = easeOut(seg(t, 0.1 + i * 0.16, 0.6 + i * 0.16)); c.save(); c.globalAlpha = u; c.fillText(w, 110, 500 + i * fs * 0.9 + (1 - u) * 60); c.restore(); });
+  c.font = '400 100px ' + BLACKFACE; const fs = Math.min(200, 100 * 1010 / c.measureText('YOUR MAIL DESERVES').width); c.font = '400 ' + fs + 'px ' + BLACKFACE;
+  ['YOUR MAIL DESERVES', 'A MEDAL.'].forEach((w, i) => { const u = easeOut(seg(t, 0.1 + i * 0.16, 0.6 + i * 0.16)); c.save(); c.globalAlpha = u; c.fillText(w, 110, 520 + i * fs * 0.9 + (1 - u) * 60); c.restore(); });
   c.letterSpacing = '0px';
-  c.save(); c.translate(1040, 150); c.scale(0.9, 0.9); drawMascot(c, 1000, 930, t + 1); c.restore();
+  c.save(); c.translate(1140, 220); c.scale(0.8, 0.8); drawMascot(c, 1000, 930, t + 1); c.restore();
 }
 function sceneB(c, t) {
   c.fillStyle = BLACK; c.fillRect(0, 0, VW, VH);
