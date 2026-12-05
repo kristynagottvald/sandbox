@@ -1,5 +1,14 @@
 [
   {
+    "id": "postmark-social-post-mockup",
+    "title": "Postmark Social Post Mockup",
+    "category": "Mockup",
+    "url": "postmark-social-post-mockup/",
+    "thumbnail": "postmark-social-post-mockup/thumb.png",
+    "preview": "postmark-social-post-mockup/thumb.webp",
+    "alt": "A LinkedIn style post from Lob announcing the Postmark Awards winners, with a swipeable carousel that opens on the black cover with the white Postmark Awards 2026 logotype and a swaying glass porcupine award, then swipes through the Standout Mailpiece Design and Mail for Good award slides to the lavender slide of the black porcupine holding a purple card."
+  },
+  {
     "id": "postmark-awards-case-study",
     "title": "Postmark Awards Case Study",
     "category": "Mini Site",
