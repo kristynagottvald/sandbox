@@ -185,7 +185,7 @@ let GCLK = 0; // free-running clock (seconds), so the ticker never jumps when a 
 const rowRand = (i, salt) => { const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return x - Math.floor(x); };
 function star5(c, x, y, r, rot) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = rot - Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.4 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } c.closePath(); c.fill(); }
 function slide2(c, t) {
-  const K = SZ / 414, size = 33 * K, lineH = 30 * K, PH = 'MAIL THAT STICKS.';
+  const K = SZ / 414, size = 33 * K, lineH = 30 * K, PH = 'MAIL THAT STICKS';
   c.fillStyle = RED; c.fillRect(0, 0, SZ, SZ);
   c.font = '400 ' + size + 'px ' + BLACKFACE; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
   try { c.letterSpacing = (1.5 * K) + 'px'; c.wordSpacing = (-3 * K) + 'px'; } catch (e) {}
