@@ -81,7 +81,7 @@ STAMPS.forEach((s, i) => {
   s.kind = 'r' + aw.toFixed(2) + 'k' + e + 'n' + bestN;
 });
 const pathFlat = (ctx, a) => { ctx.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]); ctx.closePath(); };
-function drawMascot(ctx, W, H, t) {
+function drawMascot(ctx, W, H, t, o = {}) {
   ctx.fillStyle = WHITE; ctx.fillRect(0, 0, W, H);
   const ph = TAU * t / PERIOD, bob = 2.6 * Math.sin(ph * 2) + 1.1 * Math.sin(ph * 4 + 0.8); // a slow, slight plod
   ctx.save(); ctx.translate(0, bob);
@@ -100,6 +100,17 @@ function drawMascot(ctx, W, H, t) {
     const sw = 0.022 * Math.sin(ph * 3 + i * 2.1) + 0.015 * Math.sin(ph * 5 + i * 4.3) + 0.009 * Math.sin(ph * 8 + i * 1.7);
     ctx.save(); ctx.translate(s.bx, s.by); ctx.rotate(sw); ctx.translate(-s.bx, -s.by);
     ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, STEMS[i]); ctx.fill();
+    if (o.single) { // one quill (the middle one) carries three stamps, skewered along it; every other quill stays bare
+      if (i === 3) { // one long tapered quill, running down into the body, with three stamps skewered on it
+        const BX = 500, BY = 372, TIP = 40, quill = () => { ctx.save(); ctx.fillStyle = BLACK; ctx.beginPath(); ctx.moveTo(BX - 44, BY + 70); ctx.lineTo(BX + 3, TIP); ctx.lineTo(BX + 44, BY + 70); ctx.closePath(); ctx.fill(); ctx.restore(); };
+        quill();
+        [[330, 1.0, PURPLE, -0.2], [222, 0.95, RED, 0.22], [116, 0.9, PURPLE, -0.12]].forEach(([y, k, col, rot], n) => {
+          ctx.save(); ctx.translate(BX + 4 + (n - 1) * 3, y); ctx.rotate(rot); ctx.scale(s.hh * k, s.hh * k); ctx.fillStyle = col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
+        });
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1000, 62); ctx.clip(); quill(); ctx.restore(); // the quill tip pokes out of the top stamp
+      }
+      ctx.restore(); return;
+    }
     ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.scale(s.hh, s.hh); ctx.fillStyle = s.col; ctx.beginPath(); poly(ctx, shape(s.kind)); ctx.fill(); ctx.restore();
     ctx.fillStyle = BLACK; ctx.beginPath(); pathFlat(ctx, s.notch); ctx.fill();
     ctx.restore();
@@ -194,8 +205,8 @@ function slide3(c, t) {
 /* 4. The black porcupine holds up the ebook; the stamps on its quills pop in */
 function slide4(c, t) {
   c.fillStyle = WHITE; c.fillRect(0, 0, SZ, SZ);
-  c.save(); c.translate(60, 10); c.scale(0.92, 0.92); c.translate(0, -30);
-  drawMascot(c, 1000, 930, t + 0.6);   // the brand-visuals mascot, black on white
+  c.save(); c.translate(60, 20); c.scale(0.92, 0.92); c.translate(0, 0);
+  drawMascot(c, 1000, 930, t + 0.6, { single: true });   // the brand-visuals mascot, black on white
   c.restore();
   bar(c, 86, 900, 560, 'GET THE EBOOK', BLACK, WHITE);
 }
