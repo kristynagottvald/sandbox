@@ -180,15 +180,28 @@ const bar = (c, x, y, w, label, bg, fg) => { c.fillStyle = bg; c.fillRect(x, y, 
 /* 1. Four outlined 2026s, the zero a perforated stamp in red, white, purple and white (drawYear) */
 function slide1(c, t) { drawYear(c, SZ, SZ, t); }
 
-/* 2. "Mail that sticks.": big type, stamps slapped on in turn */
+/* 2. "Mail that sticks." as a diagonal ticker (the p5 ticker banner ported to canvas): rows rotated -32 degrees, outlined type, every other row solid with a spinning 5-pointed star; rows scroll in alternating directions at their own speeds */
+let GCLK = 0; // free-running clock (seconds), so the ticker never jumps when a post's own loop wraps
+const rowRand = (i, salt) => { const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return x - Math.floor(x); };
+function star5(c, x, y, r, rot) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = rot - Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.4 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } c.closePath(); c.fill(); }
 function slide2(c, t) {
+  const K = SZ / 414, size = 33 * K, lineH = 30 * K, PH = 'MAIL THAT STICKS.';
   c.fillStyle = RED; c.fillRect(0, 0, SZ, SZ);
-  c.fillStyle = BLACK; c.font = '400 196px ' + BLACKFACE; c.letterSpacing = '-7px'; c.textBaseline = 'alphabetic';
-  ['MAIL', 'THAT', 'STICKS.'].forEach((w, i) => { const u = easeOut(seg(t, 0.1 + i * 0.18, 0.55 + i * 0.18)); c.save(); c.globalAlpha = u; c.fillText(w, 70, 330 + i * 165 + (1 - u) * 80); c.restore(); });
-  c.letterSpacing = '0px';
-  [[880, 455, 92, -0.2, 'square', WHITE, 1.25], [640, 850, 104, 0.1, 'wide', PURPLE, 1.6]].forEach(([x, y, R, r, k, col, t0]) => {
-    const s = slam(t, t0); if (s.a) { c.save(); c.globalAlpha = s.a; fillStamp(c, x, y, R * s.k, r + s.r, k, col); c.restore(); }
-  });
+  c.font = '400 ' + size + 'px ' + BLACKFACE; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
+  try { c.letterSpacing = (1.5 * K) + 'px'; c.wordSpacing = (-3 * K) + 'px'; } catch (e) {}
+  const spaceW = c.measureText('A A').width - c.measureText('AA').width, phraseW = c.measureText(PH).width, iconW = size * 0.85, iconGap = size * 0.3;
+  const plainUnit = phraseW + spaceW, iconUnit = phraseW + iconGap * 2 + iconW, diag = Math.hypot(SZ, SZ), rows = Math.ceil(diag / lineH) + 2, mid = Math.floor(rows / 2);
+  c.save(); c.translate(SZ / 2, SZ / 2); c.rotate(-32 * Math.PI / 180);
+  for (let i = 0; i < rows; i++) {
+    const y = (i - mid) * lineH, dir = i % 2 === 0 ? -1 : 1, speed = 40 * 0.35 * (1 + (rowRand(i, 2) * 2 - 1) * 0.3), filled = (i - mid) % 2 === 0, unitW = filled ? iconUnit : plainUnit;
+    const offset = (((rowRand(i, 1) * unitW + dir * speed * K * GCLK) % unitW) + unitW) % unitW;
+    c.fillStyle = BLACK; c.strokeStyle = BLACK; c.lineWidth = 1 * K;
+    for (let x = -diag / 2 - unitW + offset; x < diag / 2 + unitW; x += unitW) {
+      if (filled) { c.fillText(PH, x, y); star5(c, x + phraseW + iconGap + iconW / 2, y, iconW / 2, GCLK * 25 * Math.PI / 180); } else c.strokeText(PH, x, y);
+    }
+  }
+  c.restore();
+  try { c.letterSpacing = '0px'; c.wordSpacing = '0px'; } catch (e) {}
 }
 
 /* 3. The number: counts up to 2 billion; every line is one size (fitted to the full number, so the digits never resize) and the stamp is still */
@@ -202,16 +215,16 @@ function slide3(c, t) {
   c.fillText(txt, 80, 250 + fs * 1.55); c.fillText('PIECES OF', 80, 250 + fs * 2.75); c.fillText('MAIL SENT.', 80, 250 + fs * 3.85); c.letterSpacing = '0px';
 }
 
-/* 4. One quill rises from the bottom edge with three stamps skewered on it; the quill tip punctures each stamp */
+/* 4. One quill rises from the bottom edge with three stacked stamps skewered on it; the quill tip punctures the top stamp */
 function slide4(c, t) {
   c.fillStyle = WHITE; c.fillRect(0, 0, SZ, SZ);
   const sway = 0.018 * Math.sin(TAU * t / HOLD);
   c.save(); c.translate(540, SZ + 60); c.rotate(sway);
-  c.fillStyle = BLACK; c.beginPath(); c.moveTo(-95, 0); c.lineTo(4, -1030); c.lineTo(95, 0); c.closePath(); c.fill();
-  [[-330, PURPLE, -0.16, 0], [-565, RED, 0.2, 1], [-800, PURPLE, -0.1, 2]].forEach(([y, col, rot, n]) => {
+  c.fillStyle = BLACK; c.beginPath(); c.moveTo(-95, 0); c.lineTo(4, -990); c.lineTo(95, 0); c.closePath(); c.fill();
+  [[-400, PURPLE, -0.16, 0], [-575, RED, 0.2, 1], [-750, PURPLE, -0.1, 2]].forEach(([y, col, rot, n]) => {
     const bob = 6 * Math.sin(TAU * t / HOLD + n * 1.7);
     c.save(); c.translate(6 * (n - 1), y + bob); c.rotate(rot); c.scale(150, 150); c.fillStyle = col; c.beginPath(); poly(c, shape('stamp')); c.fill();
-    c.fillStyle = BLACK; c.beginPath(); c.moveTo(-0.11, 0.42); c.lineTo(0.1, 0.34); c.lineTo(-0.02, -0.38); c.closePath(); c.fill(); // the quill tip pokes through the stamp
+    if (n === 2) { c.fillStyle = BLACK; c.beginPath(); c.moveTo(-0.11, 0.42); c.lineTo(0.1, 0.34); c.lineTo(-0.02, -0.38); c.closePath(); c.fill(); } // the quill tip punctures only the top stamp
     c.restore();
   });
   c.restore();
@@ -231,7 +244,7 @@ let clock = HP.has('from') ? +HP.get('from') : 0, last = performance.now();
 function loop(now) {
   const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; if (!reduce) clock += dt;
   const t = reduce ? 2.6 : clock % LOOP;
-  ctx.setTransform(cv.width / SZ, 0, 0, cv.width / SZ, 0, 0); frame(t);
+  GCLK = reduce ? 2.6 : clock; ctx.setTransform(cv.width / SZ, 0, 0, cv.width / SZ, 0, 0); frame(t);
   requestAnimationFrame(loop);
 }
 document.fonts.load('400 100px "Archivo Black"'); document.fonts.ready.then(() => 0); document.fonts.load('700 100px "Archivo"'); document.fonts.load('600 100px "Archivo"');
