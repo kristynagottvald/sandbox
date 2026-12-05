@@ -229,6 +229,8 @@ const APPS = {
   // the porcupine under perforated purple and red bands sweeping in different directions, with three whip zooms (eye, quills, feet) per 6 s loop; starts on the wide shot
   'porcupine-glitch': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#from=-1.8', ready: 1000, q: 55, run: async (p) => { await sleep(5800); } },
   // Postmark Awards unboxing in 3D: kraft mailer with the lid open, the purple box in its black die-cut slip sleeve lifts out and lands, the sleeve slides off, the lid lifts away and the stamp award rises out of its pocket in a burst of light, then it rewinds to the open mailer. p5 WEBGL, so p5: true; antialiasing is off in #clip so software GL keeps ~10 fps; __rewind() zeroes the loop clock when recording starts
+  // Postmark Awards case study: the black logotype hero, then the page scrolls down past the overview into the embedded brand visuals sketch
+  'postmark-awards-case-study': { vp: [1280, 792], crop: [0, 72, 1280, 720], http: true, ready: 1800, q: 55, run: async (p) => { const t0 = Date.now(); await at(t0, 1200, () => p.evaluate(() => window.scrollTo({ top: 700, behavior: 'smooth' }))); await at(t0, 3800, () => p.evaluate(() => window.scrollTo({ top: 1500, behavior: 'smooth' }))); await sleep(2400); } },
   'postmark-awards-unboxing': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, p5: true, q: 68, run: async (p) => { await p.evaluate(() => window.__rewind && window.__rewind()); await sleep(6000); } },
   'postmark-ebook-lander': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 2200, q: 28,
     // ebook lander scrolls from the red hero and sign-up card to the ebook cover and the winner cards
