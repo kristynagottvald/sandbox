@@ -169,8 +169,6 @@ function sceneA(c, t) {
   c.fillStyle = BLACK; c.font = '400 128px ' + BLACKFACE; c.letterSpacing = '-5px'; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   ['YOUR MAIL', 'DESERVES A', 'MEDAL.'].forEach((w, i) => { const u = easeOut(seg(t, 0.1 + i * 0.16, 0.6 + i * 0.16)); c.save(); c.globalAlpha = u; c.fillText(w, 110, 430 + i * 112 + (1 - u) * 60); c.restore(); });
   c.letterSpacing = '0px';
-  const ub = easeOut(seg(t, 0.8, 1.3)); c.save(); c.globalAlpha = ub; c.translate(0, (1 - ub) * 24);
-  btn(c, 110, 700, 340, 84, 'ENTER THE AWARDS', BLACK, WHITE, 19, 4); btn(c, 474, 700, 300, 84, 'READ THE RULES', BLACK, WHITE, 19, 4); c.restore();
   c.save(); c.translate(1040, 150); c.scale(0.9, 0.9); drawMascot(c, 1000, 930, t + 1); c.restore();
 }
 function sceneB(c, t) {
