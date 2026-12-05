@@ -500,13 +500,6 @@ function typeSvg(kind,W,H){
    inner+=`<g class="col">${s}</g>`;anims.push([i,pitch*.07*(i%2?1:-1)])}
   return {svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0">${inner}</svg>`,drift:'y',anims,sel:'.col'}
  }
- if(kind==='C'){
-  const fr=[.05,.11,.11,.46,.11,.11,.05],ws=fr.map(f=>f*W);let x0=0;
-  ws.forEach((w,j)=>{const sc=w*.97/333,sy=j===3?H/3.15/585:sc,pitch=(j===3?H/3.15*1.07:640*sc),start=j===3?0:1+(j%3),y0=j===3?H*.01:-pitch*.35*(j+1)%pitch;let s='';
-   for(let k=0;k<Math.ceil(H/pitch)+2;k++)s+=P(word[(start+k)%8],`translate(${(w-333*sc)/2},${y0+k*pitch}) scale(${sc},${sy})`);
-   inner+=`<clipPath id="cc${j}"><rect x="${x0}" y="0" width="${w}" height="${H}"/></clipPath><g clip-path="url(#cc${j})"><g class="col" transform="translate(${x0},0)">${s}</g></g>`;anims.push([j,pitch*.06*(j%2?1:-1)]);x0+=w});
-  return {svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0">${inner}</svg>`,drift:'y',anims,sel:'.col'}
- }
  const rows=3,h=H/rows*.9,sc=h/585,pitch=383*sc;
  for(let r=0;r<rows;r++){let s='';const y=r*(H/rows)+H/rows*.05;for(let i=0;i<Math.ceil(W/pitch)+2;i++)s+=P(word[i%8],`translate(${i*pitch},${y}) scale(${sc})`);
   inner+=`<g class="col">${s}</g>`;anims.push([r,-pitch*.5*(r%2?-1:1)])}
@@ -520,7 +513,7 @@ function flip(fn,color,dir,idx){
  const D=p=>(p[0]-C[0])*ux+(p[1]-C[1])*uy;
  const clip=(poly,g)=>{const o=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ga=g(a),gb=g(b);if(ga>=0)o.push(a);if((ga>=0)!==(gb>=0)){const k=ga/(ga-gb);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k])}}return o};
  const rect=[[0,0],[W,0],[W,H],[0,H]],poly=P=>P.length<3?'polygon(0 0,0 0,0 0)':'polygon('+P.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
- const kind='ABCD'[((idx==null?FLIPN:idx)%4+4)%4];FLIPN++;
+ const kind='ABD'[((idx==null?FLIPN:idx)%3+3)%3];FLIPN++;
  const TY=typeSvg(kind,W,H);pg.innerHTML=TY.svg;pg.style.opacity=1;pg.style.clipPath='none';
  f.style.setProperty('--fc',color||'#febe29');f.classList.remove('top');f.classList.add('on');
  const groups=[...pg.querySelectorAll(TY.sel)];
