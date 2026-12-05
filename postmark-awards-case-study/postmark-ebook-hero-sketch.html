@@ -171,13 +171,7 @@ footer span{opacity:.55}
 <style>/* portfolio embed: the sandbox project bar is hidden (its controls stay in the DOM for the page scripts) */
 nav.back, nav.back.sb-panel { display: none !important; }
 </style>
-<style>
-/* demo mode: the page runs itself and cannot be touched */
-html{overflow:hidden;scroll-behavior:auto}
-body{pointer-events:none;user-select:none;cursor:default;transition:opacity .7s ease}
-body.out{opacity:0}body.hold{transition:none}
-.form input.typing{outline:3px solid #7A4BFF;outline-offset:-3px}
-</style>
+<style>html,body{overflow:hidden;background:#0B0B0B}</style>
 </head>
 <body>
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Postmark Ebook Lander</b></nav>
@@ -203,68 +197,6 @@ body.out{opacity:0}body.hold{transition:none}
   </form>
  </div>
 </header>
-
-<section class="inside" id="inside">
- <div>
-  <div class="tag lab">01 / The ebook</div>
-  <h2 class="big cond">Build a winning playbook<br>in 6 days.</h2>
-  <p class="sub">The strategies, tactics, and lessons behind this year's winning programs, delivered straight to your inbox.</p>
-  <div class="crit">
-   <div><span class="n lab">Day 1 to 6</span><h4>Strategies</h4><p>The thinking behind this year's winning mail programs, from the best of the best.</p></div>
-   <div><span class="n lab">Day 1 to 6</span><h4>Tactics</h4><p>What the truly innovative, impactful, and ROI-driving programs actually did.</p></div>
-   <div><span class="n lab">Day 1 to 6</span><h4>Lessons</h4><p>What every winner learned sending mail at scale, ready to borrow for your own program.</p></div>
-  </div>
- </div>
- <div class="cover-wrap"><canvas class="mbook" id="cMascot" role="img" aria-label="A flat black porcupine holding up the ebook on a single quill: a purple perforated booklet with the Postmark Awards 2026 lockup in its top left corner"></canvas></div>
-</section>
-
-<section class="cats" id="winners">
- <div class="lab">Postmark Awards 2026</div>
- <h2 class="cond">This year's winners</h2>
- <div class="grid">
-  <article class="win" style="--pb:var(--purple);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm a">L'Occitane<small>En Provence</small></div></div>
-   <div class="body"><h3 class="cond">Standout Mailpiece Design Award</h3><p>For dynamic, audience-driven design that boosts engagement and conversion.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
-  </article>
-  <article class="win" style="--pb:var(--ink);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm b">SimpliSafe</div></div>
-   <div class="body"><h3 class="cond">Top Omnichannel Integration Award</h3><p>For the company that most effectively weaves direct mail into its broader marketing program.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
-  </article>
-  <article class="win" style="--pb:var(--red);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm c">LetsGet<br>Checked</div></div>
-   <div class="body"><h3 class="cond">Mail for Good Award</h3><p>For a mail program that drives real benefit for the recipient, especially hard-to-reach demos.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
-  </article>
-  <article class="win" style="--pb:var(--purple);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm d">ramp</div></div>
-   <div class="body"><h3 class="cond">Growth Award</h3><p>For a company that extended its impact by exponentially increasing the number of households it reaches year over year.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
-  </article>
-  <article class="win" style="--pb:var(--blue);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm e">blue apron</div></div>
-   <div class="body"><h3 class="cond">Best Campaign Personalization Award</h3><p>For dynamic, industry-driven personalization tied directly to campaign goals.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
-  </article>
-  <article class="win" style="--pb:var(--ink);--pf:#fff">
-   <div class="panel"><span class="pill lab"><svg viewBox="0 0 772 478" aria-hidden="true"><path d="M0 478L222 402L112 155L308 349L385 0L466 349L716 138L558 392L772 478Z"/></svg>Winner</span><div class="wm f">sweetgreen</div></div>
-   <div class="body"><h3 class="cond">Envelope Pusher Award</h3><p>For a company that overcame unique challenges with innovative direct mail solutions.</p><a class="more lab" href="#">Learn more<span class="arrow">→</span></a></div>
-  </article>
- </div>
-</section>
-
-<section class="close" id="enter">
- <div>
-  <h2 class="cond">Experience industry-leading print and delivery infrastructure</h2>
-  <div class="btns"><a class="btn k" href="#">Book a demo</a><a class="btn" href="#">Get started for free<span class="arrow">→</span></a></div>
- </div>
- <div class="badges">
-  <div class="badge" style="--c:var(--ink)"><div><small>Fall 2025</small><b>Highest User Adoption</b><i></i></div></div>
-  <div class="badge" style="--c:var(--red)"><div><small>Fall 2025</small><b>Fastest Implementation</b><i></i></div></div>
-  <div class="badge" style="--c:var(--blue)"><div><small>Fall 2025</small><b>Best Est. ROI</b><i></i></div></div>
-  <div class="badge" style="--c:#0f9d8a"><div><small>Fall 2025</small><b>Easiest To Do Business With</b><i></i></div></div>
- </div>
-</section>
-
-<footer>
- <span>© 2026 Lob</span><a href="#">Terms and Conditions</a><a href="#">Privacy Policy</a>
-</footer>
 
 <script>
 
@@ -424,7 +356,6 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('600 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
-surface(document.getElementById('cMascot'), 1000, 930, (c, W, H, t) => { c.save(); c.translate(0, 40); c.scale(1, 1); drawMascot(c, W, H, t, { ink: BLACK, book: true }); c.restore(); });
 surface(document.getElementById('cLogo'), 1000, 620, (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, still: STILL_O }));
 addEventListener('resize', () => surfaces.forEach((x) => x.fit()));
 requestAnimationFrame(loop);
@@ -439,43 +370,6 @@ requestAnimationFrame(loop);
 </script>
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');nav.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
-</script>
-<script>
-/* Demo mode: the lander plays itself. It types into the sign-up form and submits it, then scrolls top to bottom, pausing at each stop, fades out and starts over.
-   Nothing here listens to the pointer; the embedding page also locks the frame. */
-(function(){
-  var root=document.scrollingElement||document.documentElement, form=document.getElementById('get');
-  var name=form.querySelector('[name=name]'), email=form.querySelector('[name=email]');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, visible=true;
-  var ease=function(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
-  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
-  async function alive(ms){ var end=0; while(ms>0){ var step=Math.min(100,ms); await sleep(step); if(visible&&!document.hidden) ms-=step; } }
-  async function type(el,txt){ el.classList.add('typing'); for(var i=1;i<=txt.length;i++){ el.value=txt.slice(0,i); await alive(65); } await alive(250); el.classList.remove('typing'); }
-  function scrollTo(y,dur){ return new Promise(function(res){ var from=root.scrollTop,t=0; (function f(){ if(visible&&!document.hidden) t+=16; var p=Math.min(1,t/dur); root.scrollTop=from+(y-from)*ease(p); p<1?setTimeout(f,16):res(); })(); }); }
-  function stops(){
-    var vh=innerHeight, max=Math.max(0,root.scrollHeight-vh), out=[];
-    ['#inside','#winners','#enter','footer'].forEach(function(sel){
-      var el=document.querySelector(sel); if(!el) return;
-      var top=el.getBoundingClientRect().top+scrollY, bot=top+el.offsetHeight, y=top, first=true;
-      while(first||y<Math.min(bot-vh*.35,max)){ y=Math.min(y,max); if(!out.length||y>out[out.length-1]+40) out.push(y); first=false; y+=vh*.8; if(y>=max) break; }
-    });
-    if(!out.length||out[out.length-1]<max-40) out.push(max);
-    return out;
-  }
-  async function cycle(){
-    form.classList.remove('sent'); name.value=''; email.value=''; root.scrollTop=0;
-    await alive(1800);
-    await type(name,'Jordan Lee'); await type(email,'jordan@example.com'); await alive(500);
-    form.dispatchEvent(new Event('submit',{cancelable:true})); await alive(2600);
-    var s=stops(); for(var i=0;i<s.length;i++){ await scrollTo(s[i],Math.min(2600,Math.max(1300,Math.abs(s[i]-root.scrollTop)*2.1))); await alive(2600); }
-    document.body.classList.add('out'); await alive(800);
-    document.body.classList.add('hold'); root.scrollTop=0; void document.body.offsetWidth; document.body.classList.remove('hold','out');
-  }
-  async function run(){ await (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()); await sleep(400); if(reduce) return; for(;;) await cycle(); }
-  addEventListener('load',run);
-  addEventListener('message',function(e){ if(e.data&&e.data.type==='demo-visible') visible=!!e.data.visible; });
-  ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
-})();
 </script>
 </body>
 </html>
