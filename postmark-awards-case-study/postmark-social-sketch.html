@@ -202,13 +202,19 @@ function slide3(c, t) {
   c.fillText(txt, 80, 250 + fs * 1.55); c.fillText('PIECES OF', 80, 250 + fs * 2.75); c.fillText('MAIL SENT.', 80, 250 + fs * 3.85); c.letterSpacing = '0px';
 }
 
-/* 4. The black porcupine holds up the ebook; the stamps on its quills pop in */
+/* 4. One quill rises from the bottom edge with three stamps skewered on it; the quill tip punctures each stamp */
 function slide4(c, t) {
   c.fillStyle = WHITE; c.fillRect(0, 0, SZ, SZ);
-  c.save(); c.translate(60, 20); c.scale(0.92, 0.92); c.translate(0, 0);
-  drawMascot(c, 1000, 930, t + 0.6, { single: true });   // the brand-visuals mascot, black on white
+  const sway = 0.018 * Math.sin(TAU * t / HOLD);
+  c.save(); c.translate(540, SZ + 60); c.rotate(sway);
+  c.fillStyle = BLACK; c.beginPath(); c.moveTo(-95, 0); c.lineTo(4, -1030); c.lineTo(95, 0); c.closePath(); c.fill();
+  [[-330, PURPLE, -0.16, 0], [-565, RED, 0.2, 1], [-800, PURPLE, -0.1, 2]].forEach(([y, col, rot, n]) => {
+    const bob = 6 * Math.sin(TAU * t / HOLD + n * 1.7);
+    c.save(); c.translate(6 * (n - 1), y + bob); c.rotate(rot); c.scale(150, 150); c.fillStyle = col; c.beginPath(); poly(c, shape('stamp')); c.fill();
+    c.fillStyle = BLACK; c.beginPath(); c.moveTo(-0.11, 0.42); c.lineTo(0.1, 0.34); c.lineTo(-0.02, -0.38); c.closePath(); c.fill(); // the quill tip pokes through the stamp
+    c.restore();
+  });
   c.restore();
-  bar(c, 86, 900, 560, 'GET THE EBOOK', BLACK, WHITE);
 }
 
 const DRAW = [slide1, slide2, slide3, slide4], GAP = 12, CELL = (SZ - GAP) / 2, OFF = [0, 1.1, 2.2, 3.3];
