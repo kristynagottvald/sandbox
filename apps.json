@@ -1,5 +1,14 @@
 [
   {
+    "id": "postmark-awards-case-study",
+    "title": "Postmark Awards Case Study",
+    "category": "Mini Site",
+    "url": "postmark-awards-case-study/",
+    "thumbnail": "postmark-awards-case-study/thumb.png",
+    "preview": "postmark-awards-case-study/thumb.webp",
+    "alt": "A dark portfolio case study page for the Postmark Awards 2026 that opens on the white and purple logotype on black, then scrolls past the Mail that sticks headline and the client and role details into the embedded animated brand visuals."
+  },
+  {
     "id": "new-this-season",
     "title": "New This Season",
     "category": "Mini Site",
