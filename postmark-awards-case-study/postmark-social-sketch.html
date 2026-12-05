@@ -215,15 +215,15 @@ function slide3(c, t) {
   c.fillText(txt, 80, 250 + fs * 1.55); c.fillText('PIECES OF', 80, 250 + fs * 2.75); c.fillText('MAIL SENT.', 80, 250 + fs * 3.85); c.letterSpacing = '0px';
 }
 
-/* 4. One quill rises from the bottom edge with three stacked stamps skewered on it; the quill tip punctures the top stamp */
+/* 4. One quill rises from the bottom edge with one stamp skewered on it; the quill tip punctures the stamp */
 function slide4(c, t) {
   c.fillStyle = WHITE; c.fillRect(0, 0, SZ, SZ);
   const sway = 0.018 * Math.sin(TAU * t / HOLD);
   c.save(); c.translate(540, SZ + 60); c.rotate(sway);
-  c.fillStyle = BLACK; c.beginPath(); c.moveTo(-95, 0); c.lineTo(4, -990); c.lineTo(95, 0); c.closePath(); c.fill();
-  [[-400, PURPLE, -0.16, 0], [-575, RED, 0.2, 1], [-750, PURPLE, -0.1, 2]].forEach(([y, col, rot, n]) => {
+  c.fillStyle = BLACK; c.beginPath(); c.moveTo(-95, 0); c.lineTo(4, -960); c.lineTo(95, 0); c.closePath(); c.fill();
+  [[-640, PURPLE, -0.12, 2]].forEach(([y, col, rot, n]) => {
     const bob = 6 * Math.sin(TAU * t / HOLD + n * 1.7);
-    c.save(); c.translate(6 * (n - 1), y + bob); c.rotate(rot); c.scale(150, 150); c.fillStyle = col; c.beginPath(); poly(c, shape('stamp')); c.fill();
+    c.save(); c.translate(6 * (n - 1), y + bob); c.rotate(rot); c.scale(200, 200); c.fillStyle = col; c.beginPath(); poly(c, shape('stamp')); c.fill();
     if (n === 2) { c.fillStyle = BLACK; c.beginPath(); c.moveTo(-0.11, 0.42); c.lineTo(0.1, 0.34); c.lineTo(-0.02, -0.38); c.closePath(); c.fill(); } // the quill tip punctures only the top stamp
     c.restore();
   });
