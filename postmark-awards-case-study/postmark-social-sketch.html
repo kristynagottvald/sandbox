@@ -224,7 +224,8 @@ function slide4(c, t) {
   [[-640, PURPLE, -0.12, 2]].forEach(([y, col, rot, n]) => {
     const bob = 6 * Math.sin(TAU * t / HOLD + n * 1.7);
     c.save(); c.translate(6 * (n - 1), y + bob); c.rotate(rot); c.scale(200, 200); c.fillStyle = col; c.beginPath(); poly(c, shape('stamp')); c.fill();
-    if (n === 2) { c.fillStyle = BLACK; c.beginPath(); c.moveTo(-0.11, 0.42); c.lineTo(0.1, 0.34); c.lineTo(-0.02, -0.38); c.closePath(); c.fill(); } // the quill tip punctures only the top stamp
+    c.restore();
+    c.save(); c.beginPath(); c.rect(-400, -1100, 800, 400); c.clip(); c.fillStyle = BLACK; c.beginPath(); c.moveTo(-95, 0); c.lineTo(4, -960); c.lineTo(95, 0); c.closePath(); c.fill(); // one continuous quill: its tip comes out of the stamp and runs down into it
     c.restore();
   });
   c.restore();
