@@ -173,9 +173,9 @@ function slide1(c, t) { drawYear(c, SZ, SZ, t); }
 function slide2(c, t) {
   c.fillStyle = RED; c.fillRect(0, 0, SZ, SZ);
   c.fillStyle = BLACK; c.font = '400 196px ' + BLACKFACE; c.letterSpacing = '-7px'; c.textBaseline = 'alphabetic';
-  ['MAIL', 'THAT', 'STICKS.'].forEach((w, i) => { const u = easeOut(seg(t, 0.1 + i * 0.18, 0.55 + i * 0.18)); c.save(); c.globalAlpha = u; c.fillText(w, 70, 300 + i * 212 + (1 - u) * 80); c.restore(); });
+  ['MAIL', 'THAT', 'STICKS.'].forEach((w, i) => { const u = easeOut(seg(t, 0.1 + i * 0.18, 0.55 + i * 0.18)); c.save(); c.globalAlpha = u; c.fillText(w, 70, 330 + i * 165 + (1 - u) * 80); c.restore(); });
   c.letterSpacing = '0px';
-  [[820, 200, 118, 0.18, 'stamp', PURPLE, 0.9], [880, 455, 92, -0.2, 'square', WHITE, 1.25], [640, 850, 104, 0.1, 'wide', PURPLE, 1.6]].forEach(([x, y, R, r, k, col, t0]) => {
+  [[880, 455, 92, -0.2, 'square', WHITE, 1.25], [640, 850, 104, 0.1, 'wide', PURPLE, 1.6]].forEach(([x, y, R, r, k, col, t0]) => {
     const s = slam(t, t0); if (s.a) { c.save(); c.globalAlpha = s.a; fillStamp(c, x, y, R * s.k, r + s.r, k, col); c.restore(); }
   });
 }
@@ -189,7 +189,6 @@ function slide3(c, t) {
   c.fillStyle = WHITE; c.font = '700 26px ' + SANS; c.letterSpacing = '6px'; c.fillText('SINCE FOUNDING LOB IN 2013', 86, 250);
   c.font = '400 ' + fs + 'px ' + BLACKFACE; c.letterSpacing = '-4px';
   c.fillText(txt, 80, 250 + fs * 1.55); c.fillText('PIECES OF', 80, 250 + fs * 2.75); c.fillText('MAIL SENT.', 80, 250 + fs * 3.85); c.letterSpacing = '0px';
-  ringStamp(c, 905, 200, 105, -0.14, shape('stamp'), RED, 1.28);
 }
 
 /* 4. The black porcupine holds up the ebook; the stamps on its quills pop in */
