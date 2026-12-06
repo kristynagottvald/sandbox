@@ -180,10 +180,10 @@ const bar = (c, x, y, w, label, bg, fg) => { c.fillStyle = bg; c.fillRect(x, y, 
 /* 1. Four outlined 2026s, the zero a perforated stamp in red, white, purple and white (drawYear) */
 function slide1(c, t) { drawYear(c, SZ, SZ, t); }
 
-/* 2. "Mail that sticks." as a diagonal ticker (the p5 ticker banner ported to canvas): rows rotated -32 degrees, outlined type, every other row solid with a spinning 5-pointed star; rows scroll in alternating directions at their own speeds */
+/* 2. "Mail that sticks." as a diagonal ticker (the p5 ticker banner ported to canvas): rows rotated -32 degrees, outlined type, every other row solid with a spinning 8-pointed star; rows scroll in alternating directions at their own speeds */
 let GCLK = 0; // free-running clock (seconds), so the ticker never jumps when a post's own loop wraps
 const rowRand = (i, salt) => { const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return x - Math.floor(x); };
-function star5(c, x, y, r, rot) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = rot - Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.4 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } c.closePath(); c.fill(); }
+function star8(c, x, y, r, rot) { c.beginPath(); for (let k = 0; k < 16; k++) { const a = rot - Math.PI / 2 + k * Math.PI / 8, rr = k % 2 ? r * 0.42 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } c.closePath(); c.fill(); }
 function slide2(c, t) {
   const K = SZ / 414, size = 33 * K, lineH = 30 * K, PH = 'MAIL THAT STICKS';
   c.fillStyle = RED; c.fillRect(0, 0, SZ, SZ);
@@ -197,7 +197,7 @@ function slide2(c, t) {
     const offset = (((rowRand(i, 1) * unitW + dir * speed * K * GCLK) % unitW) + unitW) % unitW;
     c.fillStyle = BLACK; c.strokeStyle = BLACK; c.lineWidth = 1 * K;
     for (let x = -diag / 2 - unitW + offset; x < diag / 2 + unitW; x += unitW) {
-      if (filled) { c.fillText(PH, x, y); star5(c, x + phraseW + iconGap + iconW / 2, y, iconW / 2, GCLK * 25 * Math.PI / 180); } else c.strokeText(PH, x, y);
+      if (filled) { c.fillText(PH, x, y); star8(c, x + phraseW + iconGap + iconW / 2, y, iconW / 2, GCLK * 25 * Math.PI / 180); } else c.strokeText(PH, x, y);
     }
   }
   c.restore();
