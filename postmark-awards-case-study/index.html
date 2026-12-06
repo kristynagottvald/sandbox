@@ -19,6 +19,7 @@ main{max-width:1500px;margin:0 auto;padding:14px 14px 80px;display:grid;gap:14px
 .txt{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding:34px 16px}.txt h2{font:400 32px/1.15 "Barlow Condensed",sans-serif}.txt p{color:#bbb}
 .frame{width:100%;position:relative;overflow:hidden}.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .aside{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}.aside h3{font:400 18px Inter;margin-bottom:12px;padding-left:16px}.aside p{color:#bbb;padding:0 40px 0 16px}
+.frame iframe[data-desktop]{width:1440px;height:810px;inset:auto;left:0;top:0;transform-origin:0 0}
 @media(max-width:800px){.intro,.txt,.aside{grid-template-columns:1fr;gap:16px}}
 </style></head><body>
 <nav class="back"><a href="../">Sandbox</a><span>/</span><b>Postmark Awards Case Study</b></nav>
@@ -29,8 +30,8 @@ main{max-width:1500px;margin:0 auto;padding:14px 14px 80px;display:grid;gap:14px
 <div><span class="lbl">Overview</span><p>The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping. For the 2026 edition I art directed the whole identity and its first applications: the mascot, the logotype, the landing page, the ebook lander, the recipient unboxing, plus social and video built in code.</p></div></section>
 <div class="frame" style="aspect-ratio:16 / 9;background:#000"><iframe src="postmark-brand-visuals-sketch.html" title="Postmark Awards 2026 brand visuals" loading="lazy" allow="autoplay"></iframe></div>
 <section class="txt"><h2>One stamp, stamped everywhere</h2><div><p>The identity starts with the thing that proves mail was sent. A thick, perforated postage stamp is the O in the logotype, the zero in 2026, and the flag on every quill of a flat black porcupine, a mascot that holds its own among the awards’ black, red and purple. One shape, built once in code, so it can lift, stamp down and morph between portrait, square and landscape stamps wherever the brand shows up.</p></div></section>
-<div class="frame" style="aspect-ratio:16 / 9;background:#000"><iframe src="postmark-landing-hero-sketch.html" title="Postmark Awards landing page hero" loading="lazy" allow="autoplay"></iframe></div>
-<div class="frame" style="aspect-ratio:16 / 9;background:#0B0B0B"><iframe src="postmark-ebook-hero-sketch.html" title="Postmark Awards ebook lander hero" loading="lazy" allow="autoplay"></iframe></div>
+<div class="frame" style="aspect-ratio:16 / 9;background:#000"><iframe data-desktop src="postmark-landing-hero-sketch.html" title="Postmark Awards landing page hero" loading="lazy" allow="autoplay"></iframe></div>
+<div class="frame" style="aspect-ratio:16 / 9;background:#0B0B0B"><iframe data-desktop src="postmark-ebook-hero-sketch.html" title="Postmark Awards ebook lander hero" loading="lazy" allow="autoplay"></iframe></div>
 <div class="frame" style="aspect-ratio:16 / 9;background:#2A1568"><iframe src="postmark-unboxing-sketch.html" title="Postmark Awards recipient unboxing" loading="lazy" allow="autoplay" tabindex="-1" style="pointer-events:none"></iframe></div>
 <section class="txt"><h2>An unboxing that sells the vision</h2><div><p>Winners get a box worth opening, so we needed an unboxing video that could quickly bring the whole team to the same vision, show why the award had to be glass, and get the vendor on board to implement the look fast, from materials and texture to printing considerations.</p></div></section>
 <section class="aside" style="grid-template-columns:1fr"><div class="frame" style="aspect-ratio:1 / 1;background:#0B0B0B;width:min(100%,780px);margin:0 auto"><iframe src="postmark-social-sketch.html" title="Postmark Awards social carousel" loading="lazy" allow="autoplay"></iframe></div></section>
@@ -39,4 +40,8 @@ main{max-width:1500px;margin:0 auto;padding:14px 14px 80px;display:grid;gap:14px
 <div class="frame" style="aspect-ratio:16 / 9;background:#0B0B0B"><iframe src="postmark-award-frame-sketch.html#a=0" title="Standout Design Award type animation" loading="lazy" allow="autoplay"></iframe></div>
 <div class="frame" style="aspect-ratio:16 / 9;background:#F2442E"><iframe src="postmark-award-frame-sketch.html#a=1" title="Most Personal Award type animation" loading="lazy" allow="autoplay"></iframe></div>
 <div class="frame" style="aspect-ratio:16 / 9;background:#7A4BFF"><iframe src="postmark-award-frame-sketch.html#a=2" title="Mail for Good Award type animation" loading="lazy" allow="autoplay"></iframe></div>
-</main></body></html>
+</main><script>
+/* the landing hero frames always render at desktop width (1440 x 810) and scale down to fit, so a phone sees the desktop layout */
+(function(){var fs=document.querySelectorAll('iframe[data-desktop]');function fit(){fs.forEach(function(f){f.style.transform='scale('+f.parentNode.clientWidth/1440+')'})}fit();addEventListener('resize',fit);addEventListener('load',fit)})();
+</script>
+</body></html>
