@@ -282,6 +282,14 @@ const APPS = {
     await at(t0, 3600, () => to('.blk:nth-child(2)', 40));
     await at(t0, 5000, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
   } },
+  // the five badges sway on their own; the Hexagon badge is picked, then the Ink ground, then back to Yellow with the Shield picked
+  'thread-badges': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, q: 55, run: async (p) => {
+    const t0 = Date.now(), k = (sel) => domClick(p, sel);
+    await at(t0, 1300, () => k('#bdShape [data-v="hexagon"]'));
+    await at(t0, 2800, () => k('#bdTheme [data-v="ink"]'));
+    await at(t0, 4300, () => k('#bdTheme [data-v="yellow"]'));
+    await at(t0, 4400, () => k('#bdShape [data-v="shield"]'));
+  } },
   // starts on the tile mosaic hero, then opens the Badges tile (it grows to fill the screen), the Thread logo shrinks it back, and the Motion tile opens and shrinks back
   'thread-brand-guidelines': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1800, q: 55, run: async (p) => {
     const t0 = Date.now(), k = (sel) => domClick(p, sel);
