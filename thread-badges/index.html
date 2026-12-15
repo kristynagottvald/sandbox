@@ -55,7 +55,7 @@ nav.back.sb-panel .grp{flex-wrap:wrap;justify-content:center}nav.back.sb-panel>d
 .display{font:400 6.1cqw/.9 var(--serif);letter-spacing:-.0174em;margin-top:1.3cqw}
 .slide{display:block;width:calc(100% / 1.16);transform:scaleX(1.16);transform-origin:0 0;white-space:nowrap}
 .lede{font:500 1.06cqw/1.4 var(--sans);width:26.5cqw;flex:none;padding-bottom:.6cqw}
-.stage{position:relative;flex:1;min-height:0;margin-top:2.2cqw;border:max(1px,.1cqw) solid var(--fg);background:var(--bg);transition:background .5s var(--ease)}
+.stage{position:absolute;inset:0}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 .rules{list-style:none;padding:0;margin-top:1.8cqw;display:grid;grid-template-columns:repeat(4,1fr);border-top:max(1px,.1cqw) solid var(--fg)}
 .rules li{padding:1cqw 1.6cqw 0 0}
@@ -76,20 +76,7 @@ body.clip .pad{padding:0}body.clip .frame{width:min(100%,calc((100vh - 72px) * 1
   <button class="chip save" id="bdSave">Download PNG</button>
 </div></nav>
 <div class="pad"><main class="frame" id="frame">
-  <i class="hl v"></i><i class="hl t"></i><i class="hl b"></i>
-  <div class="in">
-    <div class="head">
-      <div><span class="tag">07 · Badges</span><h1 class="display"><span class="slide">A badge for every pass.</span></h1></div>
-      <p class="lede">Five badge shapes say what kind of ticket, talk or session something is. Each one carries a big calligraphic capital with a yellow extrusion, a divider with two stars, and its name in Title Case on a single line. Pick one, rename it, save it.</p>
-    </div>
-    <div class="stage"><canvas id="bdCv" role="img" aria-label="Five Thread badge shapes"></canvas></div>
-    <ul class="rules">
-      <li><b>1 Outline</b><span>A two-line keyline: a heavy outer edge, a thin one just inside. Sharp corners, always.</span></li>
-      <li><b>2 Capital</b><span>The first letter of the name in Pinyon Script, stepped back into a yellow extrusion with hairline contours.</span></li>
-      <li><b>3 Divider</b><span>A hairline at two-thirds height with a small star at each end.</span></li>
-      <li><b>4 Name</b><span>Instrument Serif, Title Case, one line. It shrinks to fit, it never wraps.</span></li>
-    </ul>
-  </div>
+  <div class="stage"><canvas id="bdCv" role="img" aria-label="Five Thread badge shapes"></canvas></div>
 </main></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -192,14 +179,14 @@ function chipGroup(sel, init, cb) {
   const g = $(sel), set = (v) => { $$('[data-v]', g).forEach((b) => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); cb(v); };
   g.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) set(b.dataset.v); }); set(init); return set;
 }
-const cv = $('#bdCv'), ctx = cv.getContext('2d'), W = 2000, H = 520;
+const cv = $('#bdCv'), ctx = cv.getContext('2d'), W = 1560, H = 878;
 let clock = +(HP.get('t') || 0), last = performance.now(), frozen = HP.has('t');
 function fit() { const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); if (!r.width) return; const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
 function draw(t) {
   fit(); const th = THEMES[BD.theme], k = Math.min(cv.width / W, cv.height / H);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.setTransform(k, 0, 0, k, (cv.width - W * k) / 2, (cv.height - H * k) / 2);
-  SHAPES.forEach((sh, i) => { const sel = sh === BD.shape, hv = i === BD.hover, hh = 330 * (sel ? 1.1 : 1) * (hv ? 1.04 : 1); drawBadge(ctx, th, sh, W * (i + 0.5) / 5, H / 2 + 5 * sway(t, i * 1.3), hh, (hv ? 0.05 : 0) * sway(t * 2, i) + 0.015 * sway(t, i), sel ? BD.name : SHAPE_DEFAULTS[sh], 9); });
+  SHAPES.forEach((sh, i) => { const sel = sh === BD.shape, hv = i === BD.hover, hh = 262 * (sel ? 1.1 : 1) * (hv ? 1.04 : 1); drawBadge(ctx, th, sh, W * (i + 0.5) / 5, H / 2 + 5 * sway(t, i * 1.3), hh, (hv ? 0.05 : 0) * sway(t * 2, i) + 0.015 * sway(t, i), sel ? BD.name : SHAPE_DEFAULTS[sh], 9); });
 }
 function loop(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!reduce && !frozen) clock += dt; draw(frozen ? clock : reduce ? STILL_T : clock); requestAnimationFrame(loop); }
 const setShape = chipGroup('#bdShape', 'arch', (v) => { if (v !== BD.shape && Object.values(SHAPE_DEFAULTS).includes(BD.name)) { BD.name = SHAPE_DEFAULTS[v]; $('#bdName').value = BD.name; } BD.shape = v; });
