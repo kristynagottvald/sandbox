@@ -282,6 +282,9 @@ const APPS = {
     await at(t0, 3600, () => to('.blk:nth-child(2)', 40));
     await at(t0, 5000, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
   } },
+  // static p5 social posts: nothing moves, the clip is the still
+  'no-code-post-merge-fields': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1500, q: 62, run: async () => {} },
+  'no-code-post-print-mail-measure': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1500, q: 62, run: async () => {} },
   // the five badges sway on their own; the Hexagon badge is picked, then the Ink ground, then back to Yellow with the Shield picked
   'thread-badges': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, q: 55, run: async (p) => {
     const t0 = Date.now(), k = (sel) => domClick(p, sel);

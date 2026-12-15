@@ -82,6 +82,8 @@ ICONS = {
     'sander-troubleshoot': ('#2f7cf6', P('M8 10H56V42H30L18 54V42H8Z', '#ffffff') + R(16, 20, 28, 5, '#2f7cf6') + R(16, 30, 18, 5, '#2f7cf6')),
     'thread-brand-visuals': ('#fff07a', R(12, 12, 40, 40, '#111111') + R(24, 24, 16, 16, '#fff07a')),
     'thread-conference-landing': ('#f7f1d4', L('M14 44C14 22 50 22 50 40C50 54 30 52 30 38C30 28 44 28 44 36', '#111111', 5)),
+    'no-code-post-merge-fields': ('#E6EA9C', R(10, 10, 30, 30, '#A18BFF') + R(26, 26, 30, 30, '#DF5FF0')),
+    'no-code-post-print-mail-measure': ('#3F30F2', R(34, 6, 22, 22, '#FF6F5B') + R(34, 28, 22, 22, '#E6EA9C') + R(8, 28, 26, 22, '#E6EA9C')),
     'thread-badges': ('#fff07a', P('M18 54V28a14 14 0 0 1 28 0v26z', '#111111') + P('M23 49V29a9 9 0 0 1 18 0v20z', '#fff07a') + R(23, 40, 18, 2, '#111111')),
     'thread-brand-guidelines': ('#fff07a', R(8, 8, 24, 24, '#111111') + R(32, 32, 24, 24, '#111111') + R(32, 8, 24, 24, '#ffffff') + R(8, 32, 24, 24, '#ffffff')),
     'thread-always-on-reel': ('#141414', R(18, 6, 28, 52, '#fff383') + R(24, 14, 16, 3, '#141414') + R(24, 38, 16, 12, '#141414')),

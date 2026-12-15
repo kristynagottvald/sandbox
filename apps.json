@@ -1,5 +1,23 @@
 [
   {
+    "id": "no-code-post-print-mail-measure",
+    "title": "No-Code Post: Print Mail Measure",
+    "category": "Mockup",
+    "url": "no-code-post-print-mail-measure/",
+    "thumbnail": "no-code-post-print-mail-measure/thumb.png",
+    "preview": "no-code-post-print-mail-measure/thumb.webp",
+    "alt": "A static square social post on a blue ground with the white headline Print. Mail. Measure. and a column of coral, yellow and pink brace and Aa cells down the right edge with selection handles, a big yellow cell stepping out to the left, and the No-Code Design Suite footer."
+  },
+  {
+    "id": "no-code-post-merge-fields",
+    "title": "No-Code Post: Merge Fields",
+    "category": "Mockup",
+    "url": "no-code-post-merge-fields/",
+    "thumbnail": "no-code-post-merge-fields/thumb.png",
+    "preview": "no-code-post-merge-fields/thumb.webp",
+    "alt": "A static square social post on a yellow ground with the navy headline Merge fields, meet design and two slightly overlapping selected cells, a lavender Aa cell and a pink brace cell, above the No-Code Design Suite footer."
+  },
+  {
     "id": "thread-badges",
     "title": "Thread Badges",
     "category": "Mini Site",
