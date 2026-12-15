@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Code Design Suite: merge fields post</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23E6EA9C%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%2230%22 height=%2230%22 fill=%22%23A18BFF%22/%3E%3Crect x=%2226%22 y=%2226%22 width=%2230%22 height=%2230%22 fill=%22%23DF5FF0%22/%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;background:#E6EA9C;overflow:hidden}
+body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,calc(100vh - 72px))!important;height:min(100vw,calc(100vh - 72px))!important}
+/* sandbox project bar */
+nav.back{display:flex;position:relative;z-index:1}
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+html body nav.back.sb-panel{position:static;height:auto;min-height:0;padding:12px 20px;justify-content:center;flex-wrap:wrap;border-bottom:0;border-top:1px solid rgba(255,255,255,.1);white-space:normal;overflow:visible;z-index:auto}
+html body nav.back.sb-panel>div{margin:0;flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0}
+html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-panel):not(:has(>div))>span{display:block}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head><body>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>No-Code Post: Merge Fields</b></nav>
+<main></main>
+<script>
+/* Static social post drawn in code: 880 x 880 canvas on a 22 x 22 grid, one unit = 40px. */
+const C = { navy: "#16183A", panel: "#1F2461", coral: "#FF6F5B", pink: "#DF5FF0", yellow: "#E6EA9C", lavender: "#A18BFF", blue: "#3F30F2", ink: "#16183A", white: "#FFFFFF" };
+const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+function R(x, y, w, h, c) { noStroke(); fill(c); rect(x, y, w, h); }
+
+// ordered-dither tile: fg dots on bg, thinning out in direction `dir`
+function dither(x, y, w, h, bg, fg, dir, res) {
+  noStroke(); fill(bg); rect(x, y, w, h); fill(fg);
+  const cols = ceil(w / res), rows = ceil(h / res);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const u = c / cols, v = r / rows;
+    let fade;
+    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "T") fade = 1.0 - v * 1.05; else if (dir === "B") fade = v * 1.05; else if (dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
+    const th = bayer[r % 4][c % 4] / 16;
+    if (fade > th + 0.04) { const px = x + c * res, py = y + r * res; rect(px, py, min(res, x + w - px), min(res, y + h - py)); }
+  }
+}
+
+// selection box with four corner handles
+function selector(x, y, w, h) {
+  const n = 10;
+  noFill(); stroke("#FFFFFF"); strokeWeight(2); strokeJoin(MITER); rect(x, y, w, h);
+  fill(C.white); stroke(C.ink); strokeWeight(1.5);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + w - n / 2, y - n / 2, n, n); rect(x - n / 2, y + h - n / 2, n, n); rect(x + w - n / 2, y + h - n / 2, n, n);
+}
+
+// a line of text whose size is solved so the line is exactly `targetW` wide (keeps the post's type scale on any machine)
+function fitSize(str, weight, targetW) {
+  const ctx = drawingContext; ctx.save(); ctx.font = weight + " 100px " + SANS; const w = ctx.measureText(str).width; ctx.restore();
+  return 100 * targetW / w;
+}
+function label(str, x, y, size, weight, spacing, color) {
+  const ctx = drawingContext; ctx.save();
+  ctx.font = weight + " " + size + "px " + SANS; ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = spacing + "px";
+  ctx.fillText(str, x, y); ctx.restore();
+}
+function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] on one baseline
+  const ctx = drawingContext; ctx.save(); ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  let px = x;
+  for (const [t, it] of parts) { ctx.font = (it ? "italic " : "") + "300 " + size + "px " + SANS; ctx.fillText(t, px, y); px += ctx.measureText(t).width; }
+  ctx.restore();
+}
+
+const G = 40;
+const SERIF = "Georgia, 'Times New Roman', serif";
+
+// a letter / bracket tile: solid fill, centred type, clipped to the tile
+function tile(x, y, w, h, bg, fg, text, serif, fs) {
+  noStroke(); fill(bg); rect(x, y, w, h);
+  const ctx = drawingContext, s = Math.min(w, h); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.font = serif ? "italic normal " + s * fs + "px " + SERIF : "bold " + s * fs + "px Arial, Helvetica, sans-serif";
+  ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  const brace = text.indexOf("{") >= 0;
+  ctx.fillText(text, x + w / 2, y + h / 2 + s * fs * (brace ? 0.3 : 0.35)); ctx.restore();
+}
+// selection box: ink outline with white corner handles
+function sel(x, y, w, h) {
+  const n = 14;
+  noFill(); stroke(C.ink); strokeWeight(2); strokeJoin(MITER); rect(x, y, w, h);
+  fill(C.white); stroke(C.ink); strokeWeight(2);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + w - n / 2, y - n / 2, n, n); rect(x - n / 2, y + h - n / 2, n, n); rect(x + w - n / 2, y + h - n / 2, n, n);
+}
+// the No-Code Design Suite mark: pink square with a yellow dither
+function mark(x, y, size) {
+  noStroke(); fill(C.pink); rect(x, y, size, size); fill(C.yellow);
+  const res = size / 6;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const fade = (1.0 - c / 6) * 0.55 + (r / 6) * 0.55;
+    if (fade > bayer[r % 4][c % 4] / 16 + 0.04) rect(Math.round(x + c * res), Math.round(y + r * res), Math.round(res), Math.round(res));
+  }
+}
+function footer(color) {
+  const fy = 20 * G, fs = 18, capMid = fy - fs * 0.36, sq = 16;
+  mark(2.5 * G, Math.round(capMid - sq / 2), sq);
+  label("NO-CODE DESIGN SUITE", 2.5 * G + sq + 12, fy, fs, 500, 2.4, color);
+}
+function setup() { const cv = createCanvas(880, 880); cv.parent(document.querySelector('main')); pixelDensity(2); noLoop(); }
+
+function draw() {
+  background(C.yellow);
+  // eyebrow + headline, left edge on 2.5 units
+  label("FIELD MAPPING", 2.5 * G, 5.2 * G, 15, 700, 2.4, C.ink);
+  const s = fitSize("Merge fields,", 300, 400), lx = 2.5 * G;
+  headline([["Merge fields,", false]], lx, 7.3 * G, s, C.ink);
+  headline([["meet design", false]], lx, 7.3 * G + 1.8 * G, s, C.ink);
+  // two offset cells that overlap slightly: Aa, then the bracket cell on top
+  tile(10.5 * G, 10.5 * G, 5.5 * G, 5.5 * G, C.lavender, C.blue, "Aa", true, 0.8);
+  sel(10.5 * G, 10.5 * G, 5.5 * G, 5.5 * G);
+  tile(15 * G, 15 * G, 5.5 * G, 5.5 * G, C.pink, C.blue, "{}", true, 0.95);
+  sel(15 * G, 15 * G, 5.5 * G, 5.5 * G);
+  footer(C.ink);
+}
+</script></body></html>
