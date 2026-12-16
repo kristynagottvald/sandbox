@@ -1,6 +1,6 @@
 ---
 name: brand-system-page
-description: Turn a brand's visual language (type, colour, grid, geometry, motion) into CSS tokens and an on-brand guidelines or landing page in the sandbox style. Use for Thread, Clearco, Grubclub, Postmark, Lob style brand pages, guidelines, visuals or conference landers.
+description: Turn a brand's visual language (type, colour, grid, geometry, motion) into CSS tokens and an on-brand guidelines or landing page in the sandbox style. Use for Thread, Clearco, Grubclub, Postmark, Lób style brand pages, guidelines, visuals or conference landers.
 ---
 
 # Brand system page

@@ -43,7 +43,7 @@ const APPS = {
     await at(t0, 5600, () => p.evaluate(() => window.__gc.hero()));
     await sleep(900);
   } },
-  // Lob's Thanksgiving product update email: opens on the indigo bar and stamp header, then scrolls through the plum section banner and feature rows, the how-to cards and the access cards, and back to the top
+  // Lób's Thanksgiving product update email: opens on the indigo bar and stamp header, then scrolls through the plum section banner and feature rows, the how-to cards and the access cards, and back to the top
   'lob-thanksgiving-email': { vp: [1280, 792], crop: [0, 72, 1280, 720], ready: 1200, q: 55, run: async (p) => {
     const t0 = Date.now(), to = (sel, off) => p.evaluate(([s, o]) => window.scrollTo({ top: document.querySelector(s).getBoundingClientRect().top + scrollY - 90 + o, behavior: 'smooth' }), [sel, off]);
     await at(t0, 900, () => to('.sec', 0));
@@ -51,7 +51,7 @@ const APPS = {
     await at(t0, 3500, () => to('.cards', 0));
     await at(t0, 4800, () => p.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })));
   } },
-  // Lob Thanksgiving, the 1200x1200 LinkedIn post: the leaves, turkey and pie stamps each lift off the page and are pressed back down in turn, then the post rests as designed
+  // Lób Thanksgiving, the 1200x1200 LinkedIn post: the leaves, turkey and pie stamps each lift off the page and are pressed back down in turn, then the post rests as designed
   'lob-thanksgiving': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, q: 62, run: async (p) => {
     const t0 = Date.now();
     await at(t0, 700, () => p.evaluate(() => window.__tg.play()));
@@ -65,7 +65,7 @@ const APPS = {
     await at(t0, 5200, () => p.evaluate(() => window.__sl.tab('home')));
     await sleep(900);
   } },
-  // Lob Mail Call Engravings, the Mail Call front page in three versions side by side, each with a different engraving in the postage stamp (printer, train, type case): level at first, then each page lifts in turn
+  // Lób Mail Call Engravings, the Mail Call front page in three versions side by side, each with a different engraving in the postage stamp (printer, train, type case): level at first, then each page lifts in turn
   'lob-mail-call-engravings': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 2500, q: 42, run: async (p) => {
     const t0 = Date.now(), show = (i) => p.evaluate((n) => window.__ev.show(n), i);
     await at(t0, 1700, () => show(0));
@@ -74,7 +74,7 @@ const APPS = {
     await at(t0, 5700, () => show(-1));
     await sleep(900);
   } },
-  // Lob Mail Call, a folded four page newspaper (Christmas market ticket sheet style, periwinkle stock) in 3D on royal blue: starts closed on the front page, the cover opens to the inside spread, the right leaf turns over to the back page, then it runs back through the inside spread to the closed front page
+  // Lób Mail Call, a folded four page newspaper (Christmas market ticket sheet style, periwinkle stock) in 3D on royal blue: starts closed on the front page, the cover opens to the inside spread, the right leaf turns over to the back page, then it runs back through the inside spread to the closed front page
   'lob-mail-call': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 2000, q: 34, run: async (p) => {
     const t0 = Date.now(), go = (d, ms) => p.evaluate(([a, b]) => window.__np.go(a, b), [d, ms]);
     await at(t0, 700, () => go(1, 1100));
@@ -106,7 +106,7 @@ const APPS = {
     await p.evaluate(() => window.__rb.play({ from: 26.1, speed: 1.3, loop: false }));
     await sleep(1500);
   } },
-  // Lob Get Started mockup on dark navy: "build your way" around the cycling mail collage, then the page scrolls into the five stacked templates and the middle one opens into the full template preview
+  // Lób Get Started mockup on dark navy: "build your way" around the cycling mail collage, then the page scrolls into the five stacked templates and the middle one opens into the full template preview
   'lob-get-started': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1200, q: 62, run: async (p) => {
     await p.evaluate(() => window.__rb.play());
     await sleep(2500);
@@ -118,21 +118,21 @@ const APPS = {
     }));
     await sleep(500);
   } },
-  // Lob Visual Editor, a 16:9 motion piece in the Go from idea to mailbox faster style: Build your way on purple, then the Visual Editor builds a postcard from scratch and imports a new design (starts on the finished Build your way title; timeline runs at 1.5x)
+  // Lób Visual Editor, a 16:9 motion piece in the Go from idea to mailbox faster style: Build your way on purple, then the Visual Editor builds a postcard from scratch and imports a new design (starts on the finished Build your way title; timeline runs at 1.5x)
   'lob-visual-editor': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, q: 62, run: async (p) => {
     await p.evaluate(() => window.__rb.seek(1.6));
     await sleep(700);
     await p.evaluate(() => window.__rb.play({ from: 1.6, speed: 1.5, loop: false }));
     await sleep(5800);
   } },
-  // Lob 12 Days Unwrap, a 1:1 Day 1 advent post: the purple gift box's bow unties, the ribbon is pulled off, the doors swing open into side panels and the 1962 Christmas stamp drops onto a dotted card with the mail fact (starts on the closed, ribboned box; timeline runs at 1.55x)
+  // Lób 12 Days Unwrap, a 1:1 Day 1 advent post: the purple gift box's bow unties, the ribbon is pulled off, the doors swing open into side panels and the 1962 Christmas stamp drops onto a dotted card with the mail fact (starts on the closed, ribboned box; timeline runs at 1.55x)
   'lob-12-days-unwrap': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 600, q: 62, run: async (p) => {
     await p.evaluate(() => window.__rb.seek(0));
     await sleep(700);
     await p.evaluate(() => window.__rb.play({ from: 0, speed: 1.55, loop: false }));
     await sleep(5800);
   } },
-  // Lob 12 Days on LinkedIn: the post sits in a dimmed feed, day 1 (tangible) settles, then the post steps to day 2 and day 3, the caption swapping to the story behind each word (the live page holds each day for 4 seconds)
+  // Lób 12 Days on LinkedIn: the post sits in a dimmed feed, day 1 (tangible) settles, then the post steps to day 2 and day 3, the caption swapping to the story behind each word (the live page holds each day for 4 seconds)
   'lob-12-days-linkedin': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, q: 62, run: async (p) => {
     const t0 = Date.now();
     await at(t0, 1500, () => p.evaluate(() => window.__li.go(1)));
@@ -149,11 +149,11 @@ const APPS = {
     await at(t0, 5600, () => b('sec', 'results'));
     await sleep(1000);
   } },
-  // Lob 12 Days advent, a 1:1 motion post: the wrapped door pops in, the bow lifts away, the doors swing open on the day's illustration and title, then close on the next day's number
+  // Lób 12 Days advent, a 1:1 motion post: the wrapped door pops in, the bow lifts away, the doors swing open on the day's illustration and title, then close on the next day's number
   'lob-12-days': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 600, q: 62, run: async (p) => { await sleep(6500); } },
-  // Lob 12 Days Stamps, a 1:1 motion post: real US Christmas stamps from 1962 to 2021 fly onto a square perforated mount one a day, with the year and value top right
+  // Lób 12 Days Stamps, a 1:1 motion post: real US Christmas stamps from 1962 to 2021 fly onto a square perforated mount one a day, with the year and value top right
   'lob-12-days-stamps': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, q: 62, run: async (p) => { await sleep(6500); } },
-  // Lob Unwrapped, a full-screen 16:9 reel of concentric flat geometry: the intro stamp presses in and sends waves out, then dots stream in to build the US map, the trail of fading rectangles, the offset squares and the mandala persona
+  // Lób Unwrapped, a full-screen 16:9 reel of concentric flat geometry: the intro stamp presses in and sends waves out, then dots stream in to build the US map, the trail of fading rectangles, the offset squares and the mandala persona
   'lob-unwrapped': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1200, q: 62, run: async (p) => {
     const t0 = Date.now(), g = (n) => p.evaluate((i) => window.__lu.go(i), n);
     await at(t0, 1700, () => g(2));
@@ -230,7 +230,7 @@ const APPS = {
   'porcupine-glitch': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#from=-1.8', ready: 1000, q: 55, run: async (p) => { await sleep(5800); } },
   // Postmark Awards unboxing in 3D: kraft mailer with the lid open, the purple box in its black die-cut slip sleeve lifts out and lands, the sleeve slides off, the lid lifts away and the stamp award rises out of its pocket in a burst of light, then it rewinds to the open mailer. p5 WEBGL, so p5: true; antialiasing is off in #clip so software GL keeps ~10 fps; __rewind() zeroes the loop clock when recording starts
   // Postmark Awards case study: the black logotype hero, then the page scrolls down past the overview into the embedded brand visuals sketch
-  // Postmark Awards social post mockup: a LinkedIn style post from Lob, the carousel opens on the logotype and swaying glass award, then swipes to the award slides and the ebook mascot, and back to the cover
+  // Postmark Awards social post mockup: a LinkedIn style post from Lób, the carousel opens on the logotype and swaying glass award, then swipes to the award slides and the ebook mascot, and back to the cover
   'postmark-social-post-mockup': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', http: true, p5: true, ready: 2200, q: 60, run: async (p) => { const t0 = Date.now(), go = (i) => p.evaluate((n) => window.__sp.go(n), i); await at(t0, 1300, () => go(1)); await at(t0, 2700, () => go(2)); await at(t0, 4100, () => go(3)); await at(t0, 5400, () => go(0)); await sleep(900); } },
   'postmark-awards-case-study': { vp: [1280, 792], crop: [0, 72, 1280, 720], http: true, ready: 1800, q: 55, run: async (p) => { const t0 = Date.now(); await at(t0, 1200, () => p.evaluate(() => window.scrollTo({ top: 700, behavior: 'smooth' }))); await at(t0, 3800, () => p.evaluate(() => window.scrollTo({ top: 1500, behavior: 'smooth' }))); await sleep(2400); } },
   'postmark-awards-unboxing': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1800, p5: true, q: 68, run: async (p) => { await p.evaluate(() => window.__rewind && window.__rewind()); await sleep(6000); } },
@@ -435,7 +435,7 @@ const APPS = {
     } },
   'portfolio-light-tab': { vp: [1280, 769], crop: [0, 49, 1280, 720], hash: '#home', ready: 800, q: 42, run: async (p) => { await sleep(5000); } },
   'portfolio-light': { vp: [1280, 769], crop: [0, 49, 1280, 720], hash: '#home', ready: 2500, q: 62, run: async (p) => {
-    // light mode portfolio: home, then the Lob project page, then About
+    // light mode portfolio: home, then the Lób project page, then About
     const t0 = Date.now();
     await at(t0, 1800, () => p.evaluate(() => { location.hash = '#case'; }));
     await at(t0, 3300, () => p.evaluate(() => scrollTo(0, 560)));
