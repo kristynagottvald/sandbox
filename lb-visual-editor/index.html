@@ -610,5 +610,6 @@ Promise.all([fontsReady, logoReady]).then(() => {
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
 </script>
+<script src="../lb-dot.js"></script>
 </body>
 </html>

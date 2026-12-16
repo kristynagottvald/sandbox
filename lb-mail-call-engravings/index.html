@@ -548,13 +548,13 @@ function crossword(){
   return `<div class="cwg" style="grid-template-columns:repeat(${c1-c0+1},1fr);aspect-ratio:${c1-c0+1}/${r1-r0+1}">${cells}</div>`}
 
 /* the front page of The Mail Call; scene(v) is the picture in the stamp */
-const foot=(n,t)=>`<div class="folio"><span>The Mail Call · ${t}</span><span>lob.com</span><span>${String(n).padStart(2,'0')}</span></div>`;
+const foot=(n,t)=>`<div class="folio"><span>The Mail Call · ${t}</span><span>lọb.com</span><span>${String(n).padStart(2,'0')}</span></div>`;
 const trys=(title,items,cls='panel')=>`<div class="${cls}">${title?`<div class="tbh tc">${title} ${arw()}</div>`:''}<div class="tb">${items.map(t=>`<div><div class="ic">${typeof t[0]=='function'?t[0]():icon(t[0])}</div><h4>${t[1]}</h4><div class="tx">${t[2]}</div></div>`).join('')}</div></div>`;
 const sec=(n,head,fs)=>`<div class="sech${n===3?' s3':''}">${num(n)}<div class="an"${fs?` style="font-size:${fs}px"`:''}>${head}</div></div>`;
 const stat=(big,lab,cls='rcard')=>`<div class="${cls} st"><div class="stat">${big}</div><div class="hr"></div><div class="tc">${lab}</div></div>`;
 const dtk=(art,big,lab,cw,v)=>`<div class="perf dtk${v?' v':''}"${cw?` style="--cw:${cw}px"`:''}><div class="in"><div class="cell">${art}</div><div class="txt"><div class="stat">${big}</div><div class="tc">${lab}</div></div></div></div>`;
 const tile=(art,big,cap,shape='scal')=>`<div class="fig"><div class="${shape} il">${art}</div><div class="fc">${big?`<b>${big}</b>`:''}${cap}</div></div>`;
-const FRONT=(v)=>`<div class="meta"><span>Free limited edition printed issue</span><span>State of Direct Mail 2026</span><span>lob.com</span></div>
+const FRONT=(v)=>`<div class="meta"><span>Free limited edition printed issue</span><span>State of Direct Mail 2026</span><span>lọb.com</span></div>
 <div class="mast">${monoStamp()}<div class="sf c" style="font-size:80px;line-height:1">The Mail Call</div><div style="width:118px;height:106px">${triStamp('ISSUE','No. 1')}</div></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:22px">
   <div class="fl">
@@ -614,4 +614,5 @@ render();
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
 </script>
+<script src="../lb-dot.js"></script>
 </body>

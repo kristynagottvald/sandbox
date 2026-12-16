@@ -544,7 +544,7 @@ function crossword(){
 
 /* ---------- the four pages (Lọb's State of Direct Mail 2026 article) ----------
    Every page is a grid: 12px between bands, 10px between boxes, 16px between columns, one 1.3px hairline, one row that absorbs the slack. */
-const foot=(n,t)=>`<div class="folio"><span>The Mail Call · ${t}</span><span>lob.com</span><span>${String(n).padStart(2,'0')}</span></div>`;
+const foot=(n,t)=>`<div class="folio"><span>The Mail Call · ${t}</span><span>lọb.com</span><span>${String(n).padStart(2,'0')}</span></div>`;
 const trys=(title,items,cls='panel')=>`<div class="${cls}">${title?`<div class="tbh tc">${title} ${arw()}</div>`:''}<div class="tb">${items.map(t=>`<div><div class="ic">${typeof t[0]=='function'?t[0]():icon(t[0])}</div><h4>${t[1]}</h4><div class="tx">${t[2]}</div></div>`).join('')}</div></div>`;
 const sec=(n,head,fs)=>`<div class="sech${n===3?' s3':''}">${num(n)}<div class="an"${fs?` style="font-size:${fs}px"`:''}>${head}</div></div>`;
 const stat=(big,lab,cls='rcard')=>`<div class="${cls} st"><div class="stat">${big}</div><div class="hr"></div><div class="tc">${lab}</div></div>`;
@@ -553,7 +553,7 @@ const tile=(art,big,cap,shape='scal')=>`<div class="fig"><div class="${shape} il
 const PG=[
 /* 1 · front page */
 ()=>`
-<div class="meta"><span>Free limited edition printed issue</span><span>State of Direct Mail 2026</span><span>lob.com</span></div>
+<div class="meta"><span>Free limited edition printed issue</span><span>State of Direct Mail 2026</span><span>lọb.com</span></div>
 <div class="mast">${monoStamp()}<div class="sf c" style="font-size:80px;line-height:1">The Mail Call</div><div style="width:118px;height:106px">${triStamp('ISSUE','No. 1')}</div></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:22px">
   <div class="fl">
@@ -649,7 +649,7 @@ ${foot(3,'Page three')}`,
   <div style="grid-column:span 4;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:center;gap:0;border-top:var(--hl) solid var(--ink);border-bottom:var(--hl) solid var(--ink)">
     <div class="tc c" style="padding:15px 8px;font-size:11.5px;display:flex;justify-content:center;gap:10px;align-items:center">For all direct mail dilemmas ${arw()}</div>
     <div style="height:52px;border-left:var(--hl) solid var(--ink);border-right:var(--hl) solid var(--ink);padding:6px 10px">${art('gallop','A sketch of a galloping horse')}</div>
-    <div class="tc c" style="padding:15px 8px;font-size:11.5px;display:flex;justify-content:center;gap:10px;align-items:center">Mail us · lob.com ${arw(1)}</div>
+    <div class="tc c" style="padding:15px 8px;font-size:11.5px;display:flex;justify-content:center;gap:10px;align-items:center">Mail us · lọb.com ${arw(1)}</div>
   </div>
 </div>
 ${foot(4,'Back page')}`
@@ -740,5 +740,6 @@ window.__np={set:d=>{cancelAnimationFrame(st.anim);st.th=d},go:(d,ms)=>{st.tgt=M
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
 </script>
+<script src="../lb-dot.js"></script>
 </body>
 </html>

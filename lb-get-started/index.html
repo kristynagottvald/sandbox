@@ -512,12 +512,12 @@ footer nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
         <div class="adr"><i style="width:120px"></i><i style="width:150px"></i><i style="width:96px"></i></div>
         <div class="qrw" id="qrw"><div class="q" id="qr2"></div><div class="beam" id="beam"></div></div>
         <div class="scan" id="scanT">SCAN TO CLAIM</div>
-        <div class="purl" id="purl"><small>OR VISIT</small><b>lob.com/jordan</b></div>
+        <div class="purl" id="purl"><small>OR VISIT</small><b>lọb.com/jordan</b></div>
         <div class="cpn" id="cpn"><small>USE CODE</small><b>SPRING20</b></div>
       </div>
       <div class="phone" id="phone"><div class="scr"><div class="notch"></div>
         <div class="cam" id="cam"><div class="vf"><div class="mini" id="qr3"></div><span class="marks"><i></i><i></i><i></i><i></i></span></div>
-          <div class="ntf" id="ntf"><i><img src="assets/logo.png" alt=""></i><div><b>QR code</b><br>Open lob.com/jordan</div></div>
+          <div class="ntf" id="ntf"><i><img src="assets/logo.png" alt=""></i><div><b>QR code</b><br>Open lọb.com/jordan</div></div>
           <div class="clock">PHOTO</div></div>
         <div class="land" id="land"><div class="url"><span id="urlT"></span><span class="car"></span></div><div class="lh"></div>
           <h5>Welcome back, Jordan</h5><p>Your spring offer is ready. Your code is already applied.</p>
@@ -617,7 +617,7 @@ function drawEl(i, t){
   cx.restore();
 }
 function checkMark(x, y, s){ cx.save(); cx.translate(x, y); cx.scale(s, s); cx.fillStyle = WHITE; cx.beginPath(); cx.arc(0, 0, 12, 0, Math.PI * 2); cx.fill(); cx.strokeStyle = PU; cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(-5, 0); cx.lineTo(-1.5, 3.5); cx.lineTo(5, -3.5); cx.stroke(); cx.restore(); }
-// the LobHealth design: panel wipe, photo, headline, checks, QR card, URL, logo; then each goes high fidelity
+// the LọbHealth design: panel wipe, photo, headline, checks, QR card, URL, logo; then each goes high fidelity
 function drawDesign(t){
   const ew = easeIO(span(t, 5.2, 5.8));
   if (ew > 0) { cx.fillStyle = PU; cx.fillRect(0, 0, 500 * ew, 321); }
@@ -695,7 +695,7 @@ function drawDesign(t){
   if (pp > 0) {
     const fillp = span(t, 10.0, 10.3);
     cx.save(); cx.translate(200, 428); cx.scale(pp, pp);
-    const res = t >= 13.0, U = res ? 'lobhealth.com/you' : '{{URL}}';
+    const res = t >= 13.0, U = res ? 'lọbhealth.com/you' : '{{URL}}';
     cx.font = res ? '600 18px Inter, Helvetica, Arial, sans-serif' : '600 18px ui-monospace, Menlo, monospace';
     const pw = Math.max(150, cx.measureText(U).width + 52);
     rr(0, -24, pw, 48, 24); cx.fillStyle = 'rgba(65,49,241,' + fillp + ')'; cx.fill(); cx.strokeStyle = PU; cx.lineWidth = 4; cx.stroke();
@@ -703,10 +703,10 @@ function drawDesign(t){
     if (un > 0) { cx.fillStyle = WHITE; cx.textBaseline = 'middle'; cx.fillText(U.slice(0, un), 26, 1); }
     cx.restore();
   }
-  // logo block: a white bar, later the LobHealth wordmark
+  // logo block: a white bar, later the LọbHealth wordmark
   const lb = easeIO(span(t, 6.1, 6.5)), lt = span(t, 10.6, 10.9);
   if (lb > 0 && lt < 1) { cx.save(); cx.globalAlpha = 1 - lt; cx.fillStyle = WHITE; rr(662, 429, 115 * lb, 13, 6.5); cx.fill(); cx.restore(); }
-  if (lt > 0) { cx.save(); cx.globalAlpha = lt; cx.fillStyle = WHITE; cx.font = '700 30px Inter, Helvetica, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('+ LobHealth', 720, 436); cx.restore(); }
+  if (lt > 0) { cx.save(); cx.globalAlpha = lt; cx.fillStyle = WHITE; cx.font = '700 30px Inter, Helvetica, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('+ LọbHealth', 720, 436); cx.restore(); }
 }
 function drawCard(t){
   const grow = popIn(t / .5);
@@ -972,7 +972,7 @@ function tplUpdate(P, SW, SH){
 
 /* ---------- 3 CTAs ---------- */
 const ctaSteps = [...document.querySelectorAll('#ctaSteps b')];
-const URL_T = 'lob.com/jordan', CODE_T = 'SPRING20';
+const URL_T = 'lọb.com/jordan', CODE_T = 'SPRING20';
 function ctaUpdate(p, SW, SH){
   const mob = SW < 700;
   const rise = easeIO(seg(p, 0, .12));
@@ -1019,7 +1019,7 @@ const row = $('#row');
 // Postal IQ: five tracked pieces fly by; each one reports its routing event as it crosses the middle
 const EVENTS = [['Sent to printer', 'Mon 9:14 AM'], ['Commingled', 'Tue 6:02 AM'], ['Arrived in Houston area', 'Wed 4:47 PM'], ['Out for delivery', 'Thu 8:31 AM'], ['QR code scanned', 'Thu 6:12 PM']];
 const PIECES = [['mail-3', '#e4ee5c'], ['mail-8', '#d045dc'], ['mail-9', '#a99cff'], ['mail-11', '#ffc94d'], ['mail-1', '#e4ee5c']];
-row.innerHTML = PIECES.map((l, i) => '<div class="lc" style="background:' + l[1] + ';transform:translateY(' + [8, -4, 10, -6, 6][i] + 'px);z-index:' + (i + 1) + '"><div class="ltoast"><b></b><span>' + EVENTS[i][0] + '</span><small>' + EVENTS[i][1] + '</small></div><div class="im" style="background-image:url(assets/' + l[0] + '.webp)"></div><span class="tid">ID LOB-' + (48213 + i * 7) + '</span></div>').join('');
+row.innerHTML = PIECES.map((l, i) => '<div class="lc" style="background:' + l[1] + ';transform:translateY(' + [8, -4, 10, -6, 6][i] + 'px);z-index:' + (i + 1) + '"><div class="ltoast"><b></b><span>' + EVENTS[i][0] + '</span><small>' + EVENTS[i][1] + '</small></div><div class="im" style="background-image:url(assets/' + l[0] + '.webp)"></div><span class="tid">ID LỌB-' + (48213 + i * 7) + '</span></div>').join('');
 $('#route').querySelector('.rl').insertAdjacentHTML('beforeend', EVENTS.map((e, i) => '<span class="rs" style="left:' + (i * 25) + '%"><i></i><em>' + e[0] + '</em></span>').join(''));
 const lcs = [...row.querySelectorAll('.lc')], ltoasts = [...row.querySelectorAll('.ltoast')], rss = [...document.querySelectorAll('#route .rs')];
 function lineUpdate(p, SW, SH){
@@ -1064,5 +1064,7 @@ function frame(){
 requestAnimationFrame(frame);
 })();
 </script>
+<script src="../lb-canvas.js"></script>
+<script src="../lb-dot.js"></script>
 </body>
 </html>

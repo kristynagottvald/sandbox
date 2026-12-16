@@ -338,7 +338,7 @@ function stack(inner,n,z0,dz,front){
   /* the raised part: ring lettering, dots and the link, shared by every layer of the stack */
   var raised=function(f){
     return '<text '+txt+'><textPath href="#pTop" startOffset="25%">POWER YOUR DIRECT MAIL</textPath></text>'+
-     '<text '+txt+'><textPath href="#pCcw" startOffset="50%">TRUSTED LOB INTEGRATION</textPath></text>'+dots;
+     '<text '+txt+'><textPath href="#pCcw" startOffset="50%">TRUSTED LO<tspan font-size="0">&#803;</tspan>B INTEGRATION</textPath></text>'+dots;
   };
   var defs='<defs>'+
    '<linearGradient id="bt" class="gx" data-c="200 200" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="340" y2="340"><stop offset="0" stop-color="#ffffff"/><stop offset=".14" stop-color="#b9bfce"/><stop offset=".3" stop-color="#5e6477"/><stop offset=".44" stop-color="#f4f7fd"/><stop offset=".58" stop-color="#9aa1b3"/><stop offset=".72" stop-color="#ffffff"/><stop offset=".86" stop-color="#6c7387"/><stop offset="1" stop-color="#e6eaf2"/></linearGradient>'+
@@ -377,7 +377,7 @@ var bM=document.getElementById('bMuted'), bC=document.getElementById('bColour');
 function setLook(l){document.body.dataset.look=l;bM.setAttribute('aria-pressed',l!=='colour');bC.setAttribute('aria-pressed',l==='colour')}
 bM.onclick=function(){setLook('muted')}; bC.onclick=function(){setLook('colour')};
 setLook(/colou?r/.test(location.hash)?'colour':'muted');
-window.__lob={setLook:setLook};
+window.__lb={setLook:setLook};
 
 /* ---------- motion: the badge turns about its vertical axis; the pointer tips it; reflections slide with the angle ---------- */
 var badge=document.getElementById('badge'), gx=[].slice.call(document.querySelectorAll('.gx'));
@@ -405,5 +405,6 @@ requestAnimationFrame(frame);
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
 </script>
+<script src="../lb-dot.js"></script>
 </body>
 </html>

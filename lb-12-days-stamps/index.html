@@ -213,18 +213,19 @@ function sync(){[...dEl.children].forEach((b,i)=>b.classList.toggle('on',i===day
 function go(i){day=((i%12)+12)%12;lt=0;sync()}
 lab.oninput=()=>{label=lab.value;build()};
 const pp=document.getElementById('pp');pp.onclick=()=>{playing=!playing;pp.textContent=playing?'Pause':'Play'};
-document.getElementById('png').onclick=()=>{draw();const a=document.createElement('a');a.download='lob-12-days-stamps-day-'+(day+1)+'.png';a.href=cv.toDataURL('image/png');a.click()};
+document.getElementById('png').onclick=()=>{draw();const a=document.createElement('a');a.download='lb-12-days-stamps-day-'+(day+1)+'.png';a.href=cv.toDataURL('image/png');a.click()};
 document.getElementById('rec').onclick=function(){
   if(!window.MediaRecorder){alert('Recording is not supported in this browser.');return}
   const b=this;b.disabled=true;b.textContent='Recording…';go(day);playing=true;const keep=speed;speed=1;
   const st=cv.captureStream(30),mr=new MediaRecorder(st,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm',videoBitsPerSecond:12e6}),ch=[];
   mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
-  mr.onstop=()=>{const a=document.createElement('a');a.download='lob-12-days-stamps-day-'+(day+1)+'.webm';a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.click();speed=keep;b.disabled=false;b.textContent='Record day (WebM)'};
+  mr.onstop=()=>{const a=document.createElement('a');a.download='lb-12-days-stamps-day-'+(day+1)+'.webm';a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.click();speed=keep;b.disabled=false;b.textContent='Record day (WebM)'};
   mr.start();setTimeout(()=>mr.stop(),D*1000-60)};
 addEventListener('keydown',e=>{if(e.target===lab)return;if(e.key==='ArrowRight')go(day+1);if(e.key==='ArrowLeft')go(day-1);if(e.key===' '){e.preventDefault();pp.click()}});
 window.__ad={go,play(){playing=true},pause(){playing=false},seek(d,t){day=d;lt=t;playing=false;sync()},D};
 sync();requestAnimationFrame(tick);
 })();
 </script>
+<script src="../lb-dot.js"></script>
 </body>
 </html>

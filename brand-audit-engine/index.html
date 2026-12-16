@@ -183,7 +183,7 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
     <!-- AUDIT -->
     <section class="scene" id="aud" aria-label="Audit engine">
       <div class="eng">
-        <div class="ehead"><span>lob-nocode_1x1_v2.png</span><span id="estatus">Scanning</span></div>
+        <div class="ehead"><span>lb-nocode_1x1_v2.png</span><span id="estatus">Scanning</span></div>
         <div class="imgarea" id="imgarea">
           <div class="imgwrap" id="imgwrap"><canvas id="post"></canvas><canvas id="fx"></canvas></div>
           <svg class="lines" id="lines"></svg>
@@ -340,13 +340,13 @@ const items = [];
     items.push({
       post, asp, file: post ? null : 'assets/a' + String(k).padStart(2, '0') + '-' + asp + '.webp',
       status: post ? 'needs' : STATUS[i], ver: ver[i], camp: camp[i % 4],
-      name: post ? 'LOB_NoCode_1x1_v2.png' : `LOB_${['Hero','Post','Story','Mail'][i % 4]}_${asp}_v${ver[i]}.png`
+      name: post ? 'LB_NoCode_1x1_v2.png' : `LB_${['Hero','Post','Story','Mail'][i % 4]}_${asp}_v${ver[i]}.png`
     });
   }
 }
 /* the two real campaign posts shared for the library replace two generated tiles */
-Object.assign(items[0], {file: 'assets/b01-1x1.webp', asp: '1x1', name: 'LOB_Connector_1x1_v3.png'});
-Object.assign(items[3], {file: 'assets/b02-1x1.webp', asp: '1x1', name: 'LOB_HeadStart_1x1_v3.png'});
+Object.assign(items[0], {file: 'assets/b01-1x1.webp', asp: '1x1', name: 'LB_Connector_1x1_v3.png'});
+Object.assign(items[3], {file: 'assets/b02-1x1.webp', asp: '1x1', name: 'LB_HeadStart_1x1_v3.png'});
 const statusAt = (it, t) => it.post && t >= 18000 ? 'changes' : it.status;
 const countsAt = t => { const c = {all:items.length, scan:0, needs:0, changes:0, approved:0}; items.forEach(it => { const s = statusAt(it, t); if(s === 'queued' || s === 'scanning') c.scan++; else c[s]++; }); return c; };
 
@@ -603,5 +603,6 @@ Promise.all([document.fonts.ready, ...imgs.map(i => i.decode().catch(() => {}))]
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');var at=(nav.dataset.panelAfter&&document.querySelector(nav.dataset.panelAfter))||nav.nextElementSibling;at.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
 </script>
+<script src="../lb-dot.js"></script>
 </body>
 </html>
