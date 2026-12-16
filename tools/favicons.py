@@ -1,5 +1,5 @@
 """Writes a favicon <link> into every app page: the home page gets the sandbox cube, Brickanta Enterprise its brick,
-and every other app a small flat glyph taken from what that app itself shows (Klir's drop, Lób's stamp, Thread's loop ...).
+and every other app a small flat glyph taken from what that app itself shows (Klir's drop, Lọb's stamp, Thread's loop ...).
 Run: python3 tools/favicons.py   then python3 tools/sync-lob-reel.py (the reel is a generated copy of lob-unwrapped).
 To give a new app an icon, add a line to ICONS: id -> (background, svg shapes on a 64 x 64 grid)."""
 import json
