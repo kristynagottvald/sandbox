@@ -15,4 +15,4 @@ open a pull request into the default branch, merge it, and confirm the Pages dep
 
 **Skills Library is a page, not an app tile.** `skills-library/` has its own "Skills Library" item in the sandbox header nav (on `/index.html` and on the library itself), uses `../styles.css` with the home page's header, 2-column project grid and contact footer, and is not in `apps.json` or `tools/record-clips.js`. Add new skills to its `SKILLS` / `D` data.
 
-**Lób Unwrapped Reel is a generated copy.** `lob-unwrapped-reel/index.html` is built from `lob-unwrapped/index.html` by `tools/sync-lob-reel.py`. Whenever `lob-unwrapped/` changes (any session), run that script, re-record the reel clip, and ship both together. Never hand-edit the reel's index.html.
+**Lọb Unwrapped Reel is a generated copy.** `lob-unwrapped-reel/index.html` is built from `lob-unwrapped/index.html` by `tools/sync-lob-reel.py`. Whenever `lob-unwrapped/` changes (any session), run that script, re-record the reel clip, and ship both together. Never hand-edit the reel's index.html.

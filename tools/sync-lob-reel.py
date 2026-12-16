@@ -12,8 +12,8 @@ def rep(a, b):
 rep('.stage{position:relative;flex:none;width:min(100vw,calc((100dvh - 72px)*16/9));height:min(calc(100dvh - 72px),calc(100vw*9/16));',
     '.stage{position:relative;flex:none;width:min(100vw,calc((100dvh - 72px)*9/16));height:min(calc(100dvh - 72px),calc(100vw*16/9));')
 rep('@media(max-aspect-ratio:1/1){.stage{width:100vw;height:calc(100dvh - 72px)}}\n', '')
-rep('<title>Lób Unwrapped</title>', '<title>Lób Unwrapped Reel</title>')
-rep('<b>Lób Unwrapped</b></nav>', '<b>Lób Unwrapped Reel</b></nav>')
+rep('<title>Lọb Unwrapped</title>', '<title>Lọb Unwrapped Reel</title>')
+rep('<b>Lọb Unwrapped</b></nav>', '<b>Lọb Unwrapped Reel</b></nav>')
 rep('lob-unwrapped/thumb.png', 'lob-unwrapped-reel/thumb.png')
 rep('.clip .toast{display:none}', '.clip .toast{display:none}\n/* standalone reel: just the 9:16 picture and its progress bars */\n#hShare,.dock{display:none!important}\nbody{align-items:center}')
 # slide 1 subtitle on three lines

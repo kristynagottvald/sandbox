@@ -393,7 +393,7 @@ async function analyse(src, extract) {
   toast('Guide analysed: ' + counts().n + ' items to review');
 }
 
-const sample = () => analyse({ name: 'Lób Brand Guide v4.pdf', ext: 'PDF', meta: '38 pages · sample guide', real: false });
+const sample = () => analyse({ name: 'Lọb Brand Guide v4.pdf', ext: 'PDF', meta: '38 pages · sample guide', real: false });
 
 function fromFile(f) {
   const ext = (f.name.split('.').pop() || 'file').toUpperCase().slice(0, 4);
@@ -707,7 +707,7 @@ if (load()) {
   document.body.classList.add('learned'); $('#src').classList.add('on'); $('#srcExt').textContent = SRC.ext; $('#srcName').textContent = SRC.name; $('#srcMeta').textContent = SRC.meta + (SRC.note ? ' · ' + SRC.note : '');
   renderAll();
 } else {
-  D = SAMPLE(); SRC = { name: 'Lób Brand Guide v4.pdf', ext: 'PDF', meta: '38 pages · sample guide', real: false };
+  D = SAMPLE(); SRC = { name: 'Lọb Brand Guide v4.pdf', ext: 'PDF', meta: '38 pages · sample guide', real: false };
   document.body.classList.add('learned'); $('#src').classList.add('on'); $('#srcExt').textContent = SRC.ext; $('#srcName').textContent = SRC.name; $('#srcMeta').textContent = SRC.meta;
   renderAll();
 }
