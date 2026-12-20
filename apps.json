@@ -1,5 +1,14 @@
 [
   {
+    "id": "slub-collector-pack",
+    "title": "Slub Collector Pack",
+    "category": "Email",
+    "url": "slub-collector-pack/",
+    "thumbnail": "slub-collector-pack/thumb.png",
+    "preview": "slub-collector-pack/thumb.webp",
+    "alt": "A black email header with a holographic foil collector pack that reads Your Top 5 Personas with a lime COLLECTOR PACK label and the SLUB wordmark, its top seal rips off, and five trading cards for prompt personas, The Tinkerer, The Remixer, The Minimalist, The Director and the black Worldbuilder with chrome sparkles, stack up and flip through before the pack returns."
+  },
+  {
     "id": "reprise-order-icons",
     "title": "Reprise Order Icons",
     "category": "Motion",
