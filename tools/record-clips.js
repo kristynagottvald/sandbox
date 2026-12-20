@@ -25,6 +25,11 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  'slub-collector-pack': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 1500, q: 34, run: async (p) => {
+    // the foil pack rips open, the five persona cards stack up and flip through; the clip ends as the pack returns, so it loops
+    await p.evaluate(() => __rb.play({ from: 0, speed: 1.25, loop: false }));
+    await sleep(6200);
+  } },
   'mulberry-glow': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, q: 30, run: async (p) => {
     // start on the rounded-card frame, slide the arc to the full-bleed frame, then back so the clip loops
     const t0 = Date.now();
