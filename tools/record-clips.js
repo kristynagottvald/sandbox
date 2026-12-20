@@ -502,6 +502,7 @@ const APPS = {
     await at(t0, 700, () => p.evaluate(() => window.__bk.play()));
     await sleep(5800);
   } },
+  'reprise-order-icons': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 600, run: async (p) => { await sleep(6000); } },
   'prompt-demos': { vp: [1280, 792], crop: [19, 82, 1242, 699], ready: 2200, p5: true, run: async () => {} },
   'lifecycle-image-engine': { vp: [1280, 792], crop: [0, 72, 1280, 720], run: async (p) => {
     const t0 = Date.now();
