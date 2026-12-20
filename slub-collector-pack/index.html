@@ -175,13 +175,13 @@ function drawPack(g,q,t,tl){
   /* clear seals */
   drawSeal(g);g.save();g.translate(0,1000);g.scale(1,-1);drawSeal(g);g.restore();
   /* wordmark */
-  if(logo.complete&&logo.naturalWidth){var lw=118,lh=lw*248/316;g.drawImage(tinted(logo,'#000',Math.round(lw*q*1.6),Math.round(lh*q*1.6)),268,212-lh/2,lw,lh)}
+  if(logo.complete&&logo.naturalWidth){var lw=118,lh=lw*248/316;g.drawImage(tinted(logo,'#000',Math.round(lw*q*1.6),Math.round(lh*q*1.6)),350-lw/2,212-lh/2,lw,lh)}
   /* 2026 REPLAY: wide italic techno caps */
   g.fillStyle='#000';g.textAlign='center';g.textBaseline='alphabetic';
   var px=130;g.font='italic 900 '+px+'px TomorrowSB, sans-serif';while(g.measureText('REPLAY').width>530&&px>40){px-=2;g.font='italic 900 '+px+'px TomorrowSB, sans-serif'}
   g.lineJoin='miter';g.lineWidth=5;g.strokeStyle='#000';g.strokeText('2026',350,424);g.strokeText('REPLAY',350,540);g.fillText('2026',350,424);g.fillText('REPLAY',350,540);
   /* silver collector's sticker over the wordmark's edge */
-  g.save();g.translate(500,236);g.rotate(-.2);g.beginPath();
+  g.save();g.translate(488,244);g.rotate(-.2);g.beginPath();
   for(i=0;i<44;i++){var ang=i/44*Math.PI*2,rad=i%2?76:98;g.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad)}g.closePath();
   var sb=g.createLinearGradient(-100,-100,100,100);sb.addColorStop(0,'#ffffff');sb.addColorStop(.22,'#9aa6b6');sb.addColorStop(.42,'#f3f6fa');sb.addColorStop(.58,'#d8cfb8');sb.addColorStop(.74,'#f1f2f4');sb.addColorStop(1,'#8e98a6');
   g.fillStyle=sb;g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=14*q;g.shadowOffsetY=4*q;g.fill();g.shadowBlur=0;g.shadowOffsetY=0;
