@@ -25,6 +25,7 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
+  'mulberry-glow': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, run: async (p) => { await sleep(6000); } },
   'new-this-season': { vp: [1280, 792], crop: [160, 72, 960, 540], ready: 800, run: async (p) => {
     // sweep the pointer across the four template cards so each photo eases in
     const t0 = Date.now();

@@ -1,5 +1,14 @@
 [
   {
+    "id": "mulberry-glow",
+    "title": "Mulberry Glow",
+    "category": "Mockup",
+    "url": "mulberry-glow/",
+    "thumbnail": "mulberry-glow/thumb.png",
+    "preview": "mulberry-glow/thumb.webp",
+    "alt": "A large rounded quote card on a near-black ground with a deep mulberry gradient, soft white light pouring down the left from the top edge and a pink bloom in the top-right corner, white lorem ipsum quote text and a small name and role at the bottom left, the light slowly swaying."
+  },
+  {
     "id": "no-code-post-print-mail-measure",
     "title": "No-Code Post: Print Mail Measure",
     "category": "Mockup",
