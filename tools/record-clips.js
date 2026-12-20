@@ -25,8 +25,13 @@ const domClick = (p, sel) => p.evaluate((s) => document.querySelector(s).click()
 /* vp: viewport, crop: [x, y, w, h] in css px (16:9, becomes 960x540), run: timeline of actions (ms after the page is ready).
    Apps that move on their own just wait; the others are driven the way a visitor would use them. */
 const APPS = {
-  'mulberry-band': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, run: async (p) => { await sleep(6000); } },
-  'mulberry-glow': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, run: async (p) => { await sleep(6000); } },
+  'mulberry-glow': { vp: [1280, 792], crop: [0, 72, 1280, 720], hash: '#clip', ready: 900, q: 30, run: async (p) => {
+    // start on the rounded-card frame, slide the arc to the full-bleed frame, then back so the clip loops
+    const t0 = Date.now();
+    await at(t0, 1300, () => p.evaluate(() => __mg.set(1, 1500)));
+    await at(t0, 3900, () => p.evaluate(() => __mg.set(0, 1500)));
+    await sleep(5600);
+  } },
   'new-this-season': { vp: [1280, 792], crop: [160, 72, 960, 540], ready: 800, run: async (p) => {
     // sweep the pointer across the four template cards so each photo eases in
     const t0 = Date.now();

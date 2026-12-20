@@ -12,29 +12,20 @@
 html,body{min-height:100%}
 body{background:#101114;color:#fff;font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
 nav.back{display:flex;height:72px;background:#181716}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 24px}
-
-/* the card: deep mulberry base lit by one big circle of light whose right side runs off the card edge: its left rim is the pale column,
-   its top rim the glow along the top, and a second circle sits half off the top-right corner */
-.card{position:relative;width:min(1180px,100%);aspect-ratio:16/9;border-radius:clamp(28px,5.2vw,64px);overflow:hidden;isolation:isolate;container-type:inline-size;
-  background:linear-gradient(180deg,#3f0a28 0%,#2e0620 50%,#24041a 100%)}
-.card>i{position:absolute;display:block;pointer-events:none;z-index:-1;border-radius:50%}
-.ring{--r:60cqw;left:calc(75cqw - var(--r));top:calc(36cqw - var(--r));width:calc(var(--r)*2);height:calc(var(--r)*2);
-  background:radial-gradient(closest-side,rgba(120,40,86,0) 72%,rgba(200,140,180,.38) 83%,rgba(248,222,238,.95) 89%,rgba(200,140,180,.1) 94%,transparent 98%);
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 20%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.5) 100%);mask-image:linear-gradient(180deg,#000 0,#000 20%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.5) 100%);
-  filter:blur(clamp(16px,3.6cqw,46px));animation:drift 6s ease-in-out infinite}
-.corner{left:72%;top:-34%;width:56%;height:84%;background:radial-gradient(closest-side,rgba(222,160,196,.75),rgba(160,80,120,.3) 60%,transparent 100%);filter:blur(clamp(12px,2.4cqw,30px));animation:bloom 6s ease-in-out infinite}
-@keyframes drift{0%,100%{translate:0 0}50%{translate:2cqw 0}}
-@keyframes bloom{0%,100%{opacity:.85}50%{opacity:1}}
-
-.in{position:absolute;inset:0;padding:clamp(24px,4.2cqw,50px) clamp(22px,3.6cqw,44px);display:flex;flex-direction:column;justify-content:space-between}
-blockquote{font-size:clamp(17px,3.85cqw,46px);line-height:1.1;letter-spacing:-.035em;font-weight:400;max-width:88%;text-wrap:pretty}
-.by{font-size:clamp(12px,1.9cqw,23px);line-height:1.25;letter-spacing:-.01em}
+main{flex:1;display:flex;align-items:center;justify-content:center;background:#101114;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+/* a 16:9 stage; the card inside it is inset and rounded for one gradient and full-bleed for the other, and tweens between them */
+.stage{position:relative;width:min(100%,calc((100vh - 72px)*16/9));aspect-ratio:16/9;container-type:inline-size}
+.card{position:absolute;inset:calc(var(--i,0)*1%);border-radius:calc(var(--r,0)*1cqw);overflow:hidden;container-type:inline-size;background:#2b0620}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.in{position:absolute;inset:0;padding:3.2cqw;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+blockquote{font-size:3.55cqw;line-height:1.07;letter-spacing:-.042em;font-weight:400;max-width:86%;text-wrap:pretty}
+.by{font-size:2.1cqw;line-height:1.2;letter-spacing:-.025em}
 .by b{display:block;font-weight:400}
 .by span{color:rgba(255,255,255,.55)}
-@media(max-width:640px){main{padding:20px 14px}.card{aspect-ratio:3/4}blockquote{font-size:6.2cqw;max-width:100%}.by{font-size:3.6cqw}}
-@media(prefers-reduced-motion:reduce){.card>i{animation:none}}
-.clip main{padding:28px 0}
+.hint{position:fixed;left:0;right:0;bottom:12px;text-align:center;font:400 11px/1 "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);pointer-events:none}
+.clip .hint{display:none}
+.clip main{cursor:default}
+@media(max-width:640px){.stage{width:100%;aspect-ratio:3/4}blockquote{font-size:6.4cqw;max-width:100%}.by{font-size:3.8cqw}.in{padding:6cqw}}
 /* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
 html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
 html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
@@ -54,15 +45,66 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 </head>
 <body>
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Mulberry Glow</b></nav>
-<main>
-  <section class="card" aria-label="Quote card">
-    <i class="corner"></i><i class="ring"></i>
-    <div class="in">
-      <blockquote>&ldquo;Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor.&rdquo;</blockquote>
-      <div class="by"><b>Lorem Ipsumson</b><span>VP of Dolor Sit, Amet &amp; Co</span></div>
-    </div>
-  </section>
+<main id="main" aria-label="Click to shuffle the gradient arc">
+  <div class="stage" id="stage">
+    <section class="card" id="card" aria-label="Quote card">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="in">
+        <blockquote>&ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit.&rdquo;</blockquote>
+        <div class="by"><b>Lorem Ipsumson</b><span>VP of Dolor Sit, Amet &amp; Co</span></div>
+      </div>
+    </section>
+  </div>
 </main>
-<script>if(/clip/.test(location.hash))document.documentElement.classList.add('clip');</script>
+<div class="hint">Click to shuffle the arc &middot; 1 / 2 for the reference frames</div>
+<script>
+if(/clip/.test(location.hash))document.documentElement.classList.add('clip');
+/* The light is a field of circular arcs, fitted to two reference frames (see PRESETS). Each ring is a circle (centre cx,cy, radius R, in card-widths)
+   with a soft rim (width win inside, wout outside, shape pw), amplitude A and an angular mask (bright toward angle th, concentration kap). */
+var NP=9,NR=3;
+var PRESETS=[{p:[35.7282, 2.1835, -21.5351, 0.6891, 0.4062, 0.5652, 0.0454, 0.054, 111.9688, -3.1194, 2.314, 1.9609, 0.592, 0.4535, 0.4861, 0.0616, 0.1092, 86.3573, -2.0018, 6.0257, 1.7002, 0.789, 0.3111, 0.3478, 0.049, 0.04, 75.0787, -1.1269, 3.3463, 1.1955],i:4,r:5.3},{p:[23.6356, 5.2517, 20.1991, 0.0186, 0.2155, 0.8228, 0.0875, 0.1119, 73.7199, 0.457, 1.1769, 2.0222, 0.1779, 1.1632, 0.6209, 0.04, 0.04, 21.8598, -1.5699, 11.9997, 4.0, -0.897, -0.0912, 1.6698, 0.0946, 0.0893, 63.1129, 0.0634, 5.2858, 1.9684],i:0,r:0}];
+var RAMP=[[15,38,4,20],[25,46,6,26],[30,52,8,31],[36,60,10,38],[42,69,12,45],[62,86,34,64],[84,111,55,87],[110,134,82,110],[132,154,108,132],[141,164,116,141],[165,180,150,167],[199,208,187,202],[255,240,225,235]];
+var LUT=new Uint8ClampedArray(256*3);
+(function(){for(var l=0;l<256;l++){var k=0;while(k<RAMP.length-2&&l>RAMP[k+1][0])k++;var a=RAMP[k],b=RAMP[k+1],t=Math.max(0,Math.min(1,(l-a[0])/(b[0]-a[0])));
+ for(var c=0;c<3;c++)LUT[l*3+c]=a[1+c]+(b[1+c]-a[1+c])*t}})();
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),card=document.getElementById('card'),stage=document.getElementById('stage');
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var CW=256,CH=144,img=null,cur=PRESETS[0].p.slice(),frame={i:PRESETS[0].i,r:PRESETS[0].r},tw=null,t0=performance.now(),manualT=null;
+function size(){var r=stage.getBoundingClientRect(),ar=(r.height||9)/(r.width||16);CH=Math.max(60,Math.round(CW*ar));cv.width=CW;cv.height=CH;img=ctx.createImageData(CW,CH);draw()}
+function draw(){
+  var t=(manualT==null?(performance.now()-t0)/1000:manualT),w=reduce?0:Math.sin(t/6*6.2832),p=cur,d=img.data,ar=CH/CW,X,Y,v,k=0;
+  var rc=[];for(var i=0;i<NR;i++){var o=3+NP*i;rc.push({cx:p[o]+0.012*w*(i%2?-1:1),cy:p[o+1],R:p[o+2],wi:p[o+3],wo:p[o+4],A:p[o+5],c:Math.cos(p[o+6]),s:Math.sin(p[o+6]),kap:p[o+7],pw:p[o+8]})}
+  for(var y=0;y<CH;y++){Y=(y+.5)/CH*ar;for(var x=0;x<CW;x++){X=(x+.5)/CW;v=p[0]+p[1]*X+p[2]*Y;
+    for(i=0;i<NR;i++){var q=rc[i];if(q.A<.5)continue;var dx=X-q.cx,dy=Y-q.cy,dd=Math.sqrt(dx*dx+dy*dy)+1e-9,u=dd-q.R,ww=u<0?q.wi:q.wo,g=Math.exp(-.5*Math.pow(Math.abs(u/ww),q.pw));
+      v+=q.A*g*Math.exp(q.kap*((dx*q.c+dy*q.s)/dd-1))}
+    v=v<0?0:v>255?255:v|0;d[k++]=LUT[v*3];d[k++]=LUT[v*3+1];d[k++]=LUT[v*3+2];d[k++]=255}}
+  ctx.putImageData(img,0,0);card.style.setProperty('--i',frame.i);card.style.setProperty('--r',frame.r)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function lerpA(a,b,t){var d=b-a;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*t}
+function tweenTo(P,ms){var from=cur.slice(),ff={i:frame.i,r:frame.r};if(reduce||ms===0){cur=P.p.slice();frame={i:P.i,r:P.r};tw=null;draw();return}
+  tw={t:performance.now(),ms:ms||1500,from:from,to:P.p,ff:ff,ft:{i:P.i,r:P.r}}}
+function step(){if(tw){var t=Math.min(1,(performance.now()-tw.t)/tw.ms),e=ease(t);
+    for(var j=0;j<cur.length;j++){var th=j>=3&&(j-3)%NP===6;cur[j]=th?lerpA(tw.from[j],tw.to[j],e):tw.from[j]+(tw.to[j]-tw.from[j])*e}
+    frame.i=tw.ff.i+(tw.ft.i-tw.ff.i)*e;frame.r=tw.ff.r+(tw.ft.r-tw.ff.r)*e;if(t>=1)tw=null}
+  draw();if(!reduce||tw)requestAnimationFrame(step)}
+/* shuffle: take one of the two fitted frames, mirror it at random, then move its circles around, resize and re-aim them */
+function rnd(a,b){return a+Math.random()*(b-a)}
+function randomPreset(){
+  var base=PRESETS[Math.random()<.5?0:1],p=base.p.slice(),amt=Math.random(),fx=Math.random()<.5,fy=Math.random()<.5,ymax=9/16;
+  if(fx){p[0]+=p[1];p[1]=-p[1]}if(fy){p[0]+=p[2]*ymax;p[2]=-p[2]}
+  for(var i=0;i<NR;i++){var o=3+NP*i;
+    if(fx){p[o]=1-p[o];p[o+6]=Math.PI-p[o+6]}if(fy){p[o+1]=ymax-p[o+1];p[o+6]=-p[o+6]}
+    p[o]+=rnd(-.3,.3)*amt;p[o+1]+=rnd(-.22,.22)*amt;p[o+2]*=1+rnd(-.28,.35)*amt;p[o+3]*=1+rnd(-.3,.5)*amt;p[o+4]*=1+rnd(-.3,.5)*amt;
+    p[o+6]+=rnd(-.9,.9)*amt;p[o+5]*=1+rnd(-.15,.2)*amt}
+  return{p:p,i:base.i,r:base.r}}
+function shuffle(){tweenTo(randomPreset(),1500)}
+function setRef(n){tweenTo(PRESETS[n],1500)}
+document.getElementById('main').addEventListener('click',shuffle);
+addEventListener('keydown',function(e){if(e.key==='1')setRef(0);else if(e.key==='2')setRef(1);else if(e.key===' '||e.key==='Enter'){e.preventDefault();shuffle()}});
+addEventListener('resize',size);
+/* recorder / audit hooks */
+window.__mg={set:function(n,ms){tweenTo(PRESETS[n],ms==null?1500:ms)},shuffle:shuffle,still:function(n){manualT=0;tweenTo(PRESETS[n],0)},free:function(){manualT=null}};
+size();requestAnimationFrame(step);
+</script>
 </body>
 </html>
