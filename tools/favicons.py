@@ -35,7 +35,6 @@ DROP = 'M32 8C32 8 16 28 16 40a16 16 0 0 0 32 0C48 28 32 8 32 8Z'
 STAR8 = ''.join(L('M32 8V56', '#e8f066', 7) if False else '' for _ in range(1))
 
 ICONS = {
-    'mulberry-band': ('#3a0a26', P('M24 6H44L58 58H6Z', '#d4a8c6')),
     'mulberry-glow': ('#3a0a26', R(22, 8, 20, 48, '#e9c4da') + C(32, 12, 14, '#f4dce9')),
     'portfolio-light-tab': ('#f8f4f3', R(8, 14, 48, 36, '#2f0a21') + R(8, 34, 30, 16, '#f8f4f3')),
     'portfolio-light': ('#f3f1ec', R(14, 10, 36, 44, '#181716') + R(24, 19, 5, 26, '#f3f1ec') + P('M29 32L42 19H48L35 32L48 45H42Z', '#f3f1ec')),
