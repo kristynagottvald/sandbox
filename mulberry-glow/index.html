@@ -14,22 +14,18 @@ body{background:#101114;color:#fff;font-family:"Inter","Helvetica Neue",Helvetic
 nav.back{display:flex;height:72px;background:#181716}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 24px}
 
-/* the card: deep mulberry base, soft white light pouring down from the top edge, a pink bloom in the top-right corner */
+/* the card: deep mulberry base lit by one big circle of light whose right side runs off the card edge: its left rim is the pale column,
+   its top rim the glow along the top, and a second circle sits half off the top-right corner */
 .card{position:relative;width:min(1180px,100%);aspect-ratio:16/9;border-radius:clamp(28px,5.2vw,64px);overflow:hidden;isolation:isolate;container-type:inline-size;
-  background:
-    radial-gradient(120% 90% at 30% 0%,#4a0f2f 0%,transparent 60%),
-    linear-gradient(180deg,#450c2c 0%,#2f0620 45%,#25041a 100%)}
-.card>i{position:absolute;display:block;pointer-events:none;z-index:-1}
-/* upper light column, widest and brightest where it meets the top edge */
-.l1{left:20%;top:-12%;width:20%;height:72%;background:linear-gradient(180deg,rgba(255,236,246,.95),rgba(236,196,220,.55) 45%,rgba(180,110,150,0) 100%);filter:blur(clamp(18px,3.6cqw,46px));transform:rotate(3deg);transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
-/* lower column, slimmer and further left, carries the light to the bottom edge */
-.l2{left:15%;top:25%;width:11%;height:90%;background:linear-gradient(180deg,rgba(240,205,226,0),rgba(236,200,222,.62) 35%,rgba(230,190,216,.5) 100%);filter:blur(clamp(14px,2.6cqw,32px));animation:sway 6s ease-in-out infinite reverse}
-/* corner bloom, top right */
-.l3{right:-6%;top:-16%;width:46%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,150,186,.7),rgba(150,70,110,.28) 60%,transparent);filter:blur(clamp(16px,3cqw,40px));animation:bloom 6s ease-in-out infinite}
-/* a wash that lifts the left edge so the light feels like it spills across the card */
-.l4{left:-10%;top:30%;width:45%;height:75%;background:radial-gradient(closest-side,rgba(190,120,160,.28),transparent);filter:blur(30px)}
-@keyframes sway{0%,100%{translate:0 0}50%{translate:2.4cqw 0}}
-@keyframes bloom{0%,100%{opacity:.85;scale:1}50%{opacity:1;scale:1.08}}
+  background:linear-gradient(180deg,#3f0a28 0%,#2e0620 50%,#24041a 100%)}
+.card>i{position:absolute;display:block;pointer-events:none;z-index:-1;border-radius:50%}
+.ring{--r:60cqw;left:calc(75cqw - var(--r));top:calc(36cqw - var(--r));width:calc(var(--r)*2);height:calc(var(--r)*2);
+  background:radial-gradient(closest-side,rgba(120,40,86,0) 72%,rgba(200,140,180,.38) 83%,rgba(248,222,238,.95) 89%,rgba(200,140,180,.1) 94%,transparent 98%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 20%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.5) 100%);mask-image:linear-gradient(180deg,#000 0,#000 20%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.5) 100%);
+  filter:blur(clamp(16px,3.6cqw,46px));animation:drift 6s ease-in-out infinite}
+.corner{left:72%;top:-34%;width:56%;height:84%;background:radial-gradient(closest-side,rgba(222,160,196,.75),rgba(160,80,120,.3) 60%,transparent 100%);filter:blur(clamp(12px,2.4cqw,30px));animation:bloom 6s ease-in-out infinite}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:2cqw 0}}
+@keyframes bloom{0%,100%{opacity:.85}50%{opacity:1}}
 
 .in{position:absolute;inset:0;padding:clamp(24px,4.2cqw,50px) clamp(22px,3.6cqw,44px);display:flex;flex-direction:column;justify-content:space-between}
 blockquote{font-size:clamp(17px,3.85cqw,46px);line-height:1.1;letter-spacing:-.035em;font-weight:400;max-width:88%;text-wrap:pretty}
@@ -60,7 +56,7 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Mulberry Glow</b></nav>
 <main>
   <section class="card" aria-label="Quote card">
-    <i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i>
+    <i class="corner"></i><i class="ring"></i>
     <div class="in">
       <blockquote>&ldquo;Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor.&rdquo;</blockquote>
       <div class="by"><b>Lorem Ipsumson</b><span>VP of Dolor Sit, Amet &amp; Co</span></div>
